@@ -7,23 +7,25 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#f2f2f2}
-header{background:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;box-shadow:0 2px 5px rgba(0,0,0,.1)}
+header{background:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 5px rgba(0,0,0,.1)}
 .logo{font-size:22px;font-weight:900;color:#0a7a3a}.logo span{color:#f5a800}
 .lang button{border:none;padding:7px 12px;border-radius:20px;font-weight:bold;cursor:pointer}
 .lang .on{background:#0a7a3a;color:#fff}.lang .off{background:#fff;color:#0a7a3a;border:1px solid #0a7a3a}
-nav{background:#fff;display:flex;justify-content:space-around;padding:10px 5px;position:sticky;top:58px;z-index:9}
-nav button{border:none;background:none;font-size:30px;cursor:pointer;padding:8px 12px;border-radius:15px}
+nav{background:#fff;display:flex;justify-content:space-around;padding:12px 2px;position:sticky;top:0;z-index:20;border-bottom:1px solid #eee}
+nav button{border:none;background:none;font-size:28px;cursor:pointer;padding:10px 8px;border-radius:15px;min-width:44px}
 nav button.active{background:#eafff0;border-bottom:4px solid #f5a800}
 .container{max-width:520px;margin:auto;padding:12px}
 .card{background:#fff;border-radius:15px;padding:15px;margin-bottom:12px}
 .avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid #0a7a3a}
 .avatar-letra{width:52px;height:52px;border-radius:50%;background:#0a7a3a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:bold;flex-shrink:0}
+.avatar-big{width:100px;height:100px;border-radius:50%;background:#0a7a3a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:50px;font-weight:bold;margin:10px auto;border:4px solid #f5a800}
 .badge{background:#FFD700;padding:3px 10px;border-radius:15px;font-size:12px;font-weight:bold}
 input,select,textarea{width:100%;padding:13px;border-radius:25px;border:1px solid #ddd;margin-top:10px;font-size:15px;outline:none}
 textarea{border-radius:15px}
 .btn-yellow{background:#f5a800;border:none;width:100%;padding:14px;border-radius:25px;font-weight:900;font-size:16px;margin-top:12px;cursor:pointer}
 .btn-green{background:#0a7a3a;color:#fff;border:none;width:100%;padding:14px;border-radius:25px;font-weight:900;font-size:16px;margin-top:10px;cursor:pointer}
 .btn-white{background:#fff;color:#0a7a3a;border:2px solid #0a7a3a;width:100%;padding:12px;border-radius:25px;font-weight:900;font-size:16px;margin-top:10px;cursor:pointer}
+.btn-red{background:#ff3b30;color:#fff;border:none;width:100%;padding:12px;border-radius:25px;font-weight:900;font-size:15px;margin-top:10px;cursor:pointer}
 .stories{display:flex;gap:10px;overflow-x:auto;margin-top:12px}
 .story{min-width:95px;height:150px;border-radius:15px;background:linear-gradient(180deg,#0a7a3a,#f5a800);color:#fff;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;font-weight:bold;font-size:13px;cursor:pointer}
 .post{border-top:1px solid #eee;padding-top:12px;margin-top:12px}
@@ -45,13 +47,15 @@ textarea{border-radius:15px}
 <div class="lang"><button class="on">PT 🇲🇿</button> <button class="off" onclick="alert('English soon!')">EN 🇬🇧</button></div>
 </header>
 
+<!-- 7 ÍCONES - AGORA COM PROFILE 👤 -->
 <nav>
-<button class="active" onclick="mudarAba('home',this)">🏠</button>
-<button onclick="mudarAba('explore',this)">🔍</button>
-<button onclick="mudarAba('comunidades',this)">👥</button>
-<button onclick="mudarAba('mensagens',this)">💬</button>
-<button onclick="mudarAba('eventos',this)">📅</button>
-<button onclick="mudarAba('oport',this)">💰</button>
+<button type="button" class="active" onclick="mudarAba('home',this)">🏠</button>
+<button type="button" onclick="mudarAba('explore',this)">🔍</button>
+<button type="button" onclick="mudarAba('comunidades',this)">👥</button>
+<button type="button" onclick="mudarAba('mensagens',this)">💬</button>
+<button type="button" onclick="mudarAba('eventos',this)">📅</button>
+<button type="button" onclick="mudarAba('oport',this)">💰</button>
+<button type="button" onclick="mudarAba('profile',this)">👤</button>
 </nav>
 
 <div class="container">
@@ -81,4 +85,140 @@ textarea{border-radius:15px}
 <div class="item" onclick="abrirChat('Amélia','https://i.pravatar.cc/100?img=47')"><img class="avatar" src="https://i.pravatar.cc/100?img=47"><div><b>Amélia - Matola 🇲🇿</b><p>Estudante • Gestão</p></div></div>
 <div class="item" onclick="abrirChat('Chidi','https://i.pravatar.cc/100?img=12')"><img class="avatar" src="https://i.pravatar.cc/100?img=12"><div><b>Chidi - Lagos 🇳🇬</b><p>Empresário • Tech</p></div></div>
 <div class="item" onclick="abrirChat('Sarah','https://i.pravatar.cc/100?img=32')"><img class="avatar" src="https://i.pravatar.cc/100?img=32"><div><b>Sarah - Londres 🇬🇧</b><p>Investidora</p></div></div>
-<div class="item" onclick="abrirChat('Garicha','https://i.pravatar.cc/100?img=68')"><img class="avatar" src="https://i.pravatar.cc/100?img=68"><div><b>Garicha - Tete 🇲🇿</b><p>CEO • AfriRise</p></div></div
+<div class="item" onclick="abrirChat('Garicha','https://i.pravatar.cc/100?img=68')"><img class="avatar" src="https://i.pravatar.cc/100?img=68"><div><b>Garicha - Tete 🇲🇿</b><p>CEO • AfriRise</p></div></div>
+</div>
+</div>
+
+<div id="page-comunidades" class="page">
+<div class="card"><h2>👥 Comunidades</h2><p style="color:#555;margin-top:5px">Escolhe a tua comunidade e entra!</p>
+<div class="item" onclick="entrarComunidade('Empresários')"><div class="avatar-letra" style="background:#f5a800">💼</div><div><b>Empresários</b><p>1.2k membros • Tete, Moçambique</p></div><b style="margin-left:auto;color:#0a7a3a">Entrar ›</b></div>
+<div class="item" onclick="entrarComunidade('Estudantes')"><div class="avatar-letra">🎓</div><div><b>Estudantes</b><p>3.4k membros • Bolsas e estudos</p></div><b style="margin-left:auto;color:#0a7a3a">Entrar ›</b></div>
+<div class="item" onclick="entrarComunidade('Investidores')"><div class="avatar-letra" style="background:#000">💰</div><div><b>Investidores</b><p>890 membros • Dinheiro para projetos</p></div><b style="margin-left:auto;color:#0a7a3a">Entrar ›</b></div>
+<div class="item" onclick="entrarComunidade('Organizações')"><div class="avatar-letra" style="background:#6a00ff">🏢</div><div><b>Organizações</b><p>450 membros • ONGs, Associações</p></div><b style="margin-left:auto;color:#0a7a3a">Entrar ›</b></div>
+<div class="item" onclick="entrarComunidade('Emprego')"><div class="avatar-letra" style="background:#ff3b30">💼</div><div><b>Emprego & Trabalho</b><p>2.1k membros • Vagas em Tete</p></div><b style="margin-left:auto;color:#0a7a3a">Entrar ›</b></div>
+<div class="item" onclick="entrarComunidade('Artistas')"><div class="avatar-letra" style="background:#ff00aa">🎨</div><div><b>Artistas & Cultura</b><p>780 membros • Música, Arte</p></div><b style="margin-left:auto;color:#0a7a3a">Entrar ›</b></div>
+</div>
+</div>
+
+<div id="page-mensagens" class="page">
+<div class="card"><h2>💬 Mensagens</h2><p style="color:#777;font-size:13px;margin-top:4px">As tuas conversas</p>
+<div class="item" onclick="abrirChat('Amélia','https://i.pravatar.cc/100?img=47')"><img class="avatar" src="https://i.pravatar.cc/100?img=47"><div><b>Amélia</b><p>Olá, vi o teu post! 👋</p></div><span style="margin-left:auto;color:#0a7a3a;font-size:20px">●</span></div>
+<div class="item" onclick="abrirChat('Chidi','https://i.pravatar.cc/100?img=12')"><img class="avatar" src="https://i.pravatar.cc/100?img=12"><div><b>Chidi</b><p>Quero investir no teu projeto!</p></div><span style="margin-left:auto;color:#0a7a3a;font-size:20px">●</span></div>
+<div class="item" onclick="abrirChat('Sarah','https://i.pravatar.cc/100?img=32')"><img class="avatar" src="https://i.pravatar.cc/100?img=32"><div><b>Sarah</b><p>Vamos falar sobre Tete?</p></div></div>
+</div>
+<div id="chatBox" class="card" style="display:none">
+<div style="display:flex;gap:10px;align-items:center"><button onclick="fecharChat()" style="border:none;background:none;font-size:20px">⬅️</button><img id="chatFoto" class="avatar" src=""><div><b id="chatNome">Nome</b><p style="font-size:12px;color:#0a7a3a">● Online</p></div></div>
+<div id="chatMsgs"></div>
+<input id="chatInput" placeholder="Escreve uma mensagem..." onkeyup="if(event.key==='Enter') enviarChat()">
+<button class="btn-green" onclick="enviarChat()">Enviar 💬</button>
+</div>
+</div>
+
+<div id="page-eventos" class="page">
+<div class="card"><h2>📅 Eventos</h2>
+<div class="item" onclick="alert('Feira de Emprego - Tete - Sábado 10h')"><div class="avatar-letra" style="background:#f5a800">📅</div><div><b>Feira de Emprego - Tete</b><p>Sábado • 10h • Tete</p></div><b style="margin-left:auto">Ver ›</b></div>
+<div class="item" onclick="alert('Encontro de Empresários - Domingo 15h Online')"><div class="avatar-letra">🤝</div><div><b>Encontro de Empresários</b><p>Domingo • 15h • Online</p></div><b style="margin-left:auto">Ver ›</b></div>
+</div></div>
+
+<div id="page-oport" class="page">
+<div class="card"><h2>💰 Oportunidades</h2>
+<div class="item" onclick="alert('Vaga: Assistente - Tete - 15.000 MT')"><div class="avatar-letra" style="background:#ff3b30">💼</div><div><b>Vaga: Assistente - Tete</b><p>15.000 MT • Candidata-te!</p></div><b style="margin-left:auto">Ver ›</b></div>
+<div class="item" onclick="alert('Bolsa: Bolsa de Estudo - Lisboa - 100% paga')"><div class="avatar-letra">🎓</div><div><b>Bolsa de Estudo - Lisboa</b><p>100% paga • Inscrições abertas</p></div><b style="margin-left:auto">Ver ›</b></div>
+<div class="item" onclick="alert('Investimento: 50.000 MT para projeto em Tete')"><div class="avatar-letra" style="background:#000">💰</div><div><b>Investimento: Projeto Tete</b><p>50.000 MT disponíveis</p></div><b style="margin-left:auto">Ver ›</b></div>
+</div></div>
+
+<!-- PROFILE NOVO -->
+<div id="page-profile" class="page">
+<div class="card" style="text-align:center">
+<div class="avatar-big" id="profileLetra">G</div>
+<h2 id="profileNome">Garicha Patrício Alguineiro</h2>
+<p id="profileTipo" style="color:#0a7a3a;font-weight:bold;margin-top:4px">💼 Empresários</p>
+<p id="profileEmail" style="color:#555;margin-top:6px">milianogaricha@gmail.com</p>
+<p id="profileTel" style="color:#555">+258842075429</p>
+<span class="badge">🇲🇿 MOÇAMBIQUE • Tete</span>
+<button class="btn-yellow" onclick="alert('Editar perfil em breve! Podes criar nova conta para mudar o nome.')">✏️ Editar Perfil</button>
+<button class="btn-white" onclick="abrirConta()">➕ Criar Outra Conta</button>
+<button class="btn-red" onclick="sairConta()">🚪 Sair da Conta</button>
+</div>
+<div class="card"><h3>📊 O Teu Perfil</h3>
+<div class="item"><div><b>📝 Publicações</b><p id="profilePosts">0 publicações</p></div></div>
+<div class="item"><div><b>👥 Comunidades</b><p>Empresários • Estudantes</p></div></div>
+<div class="item"><div><b>📍 Localização</b><p>Tete, Moçambique</p></div></div>
+</div>
+</div>
+
+<div class="card" style="text-align:center"><b style="color:#0a7a3a">AFRIRISE CONNECT</b><p style="font-size:13px;color:#555;margin-top:5px">Juntos, subimos mais alto!<br>Matola 🇲🇿 • Lagos 🇳🇬 • Londres 🇬🇧 • Lisboa 🇵🇹</p></div>
+</div>
+
+<div id="modal"><div id="modalBox">
+<div style="font-size:40px">🌍</div><h2 style="color:#0a7a3a">AfriRise <span style="color:#f5a800">Connect</span></h2><p>Juntos, subimos mais alto!</p>
+<h3 style="color:#0a7a3a;margin-top:12px;text-align:left">✨ Criar Conta Grátis</h3>
+<input id="nome" placeholder="Nome completo - Ex: Garicha Patrício Alguineiro">
+<input id="email" placeholder="Email - Ex: milianogaricha@gmail.com">
+<input id="telefone" placeholder="Telefone - Ex: +258842075429">
+<select id="tipo"><option>💼 Empresários</option><option>🎓 Estudantes</option><option>💰 Investidores</option><option>🏢 Organizações</option><option>💼 Procuro Emprego</option><option>🎨 Artistas</option></select>
+<input id="senha" type="password" placeholder="Cria uma senha ....">
+<button class="btn-green" onclick="criarConta()">CRIAR MINHA CONTA 🚀</button>
+<button class="btn-white" onclick="entrarVisitante()">Entrar como Visitante 👀</button>
+<p class="small">100% Grátis • Sem pagar nada<br>Matola 🇲🇿 • Lagos 🇳🇬 • Londres 🇬🇧 • Lisboa 🇵🇹</p>
+<button onclick="fecharConta()" style="border:none;background:none;color:#888;margin-top:8px">Fechar ✕</button>
+</div></div>
+
+<script>
+let user = JSON.parse(localStorage.getItem('afririse_user') || 'null');
+let posts = JSON.parse(localStorage.getItem('afririse_posts') || '[]');
+if(posts.length===0){ posts=[{nome:'G-P-A',cidade:'Tete, Moçambique',texto:'Peço trabalho',cat:'Emprego',likes:0}]; }
+let chatAtual='';
+function mudarAba(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+  var pg=document.getElementById('page-'+id);
+  if(pg) pg.classList.add('show');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  window.scrollTo(0,0);
+  if(id==='profile') atualizarProfile();
+}
+function atualizarProfile(){
+  if(!user){ document.getElementById('profileNome').innerText='Visitante'; document.getElementById('profileEmail').innerText='Cria conta para veres o teu perfil'; document.getElementById('profileTel').innerText=''; return; }
+  document.getElementById('profileNome').innerText=user.nome;
+  document.getElementById('profileEmail').innerText=user.email||'';
+  document.getElementById('profileTel').innerText=user.telefone||'';
+  document.getElementById('profileTipo').innerText=user.tipo||'';
+  document.getElementById('profileLetra').innerText=user.nome.charAt(0).toUpperCase();
+  document.getElementById('profilePosts').innerText=posts.length+' publicações';
+}
+function entrarComunidade(nome){ alert('Entraste na comunidade: '+nome+'! 🎉'); document.getElementById('textoPost').value='Olá comunidade '+nome+'! Sou de Tete! '; mudarAba('home',document.querySelector('nav button')); }
+function abrirChat(nome,foto){
+  mudarAba('mensagens',document.querySelectorAll('nav button')[3]);
+  chatAtual=nome;
+  document.getElementById('chatBox').style.display='block';
+  document.getElementById('chatNome').innerText=nome;
+  document.getElementById('chatFoto').src=foto;
+  document.getElementById('chatMsgs').innerHTML='<div class="chat-msg"><b>'+nome+':</b> Olá! Vi o teu post! 👋</div><div class="chat-msg"><b>'+nome+':</b> Sou de '+ (nome==='Amélia'?'Matola':nome==='Chidi'?'Lagos':'Londres') +'! Quero falar contigo!</div>';
+  setTimeout(()=>{ window.scrollTo(0,document.getElementById('chatBox').offsetTop); },100);
+}
+function fecharChat(){ document.getElementById('chatBox').style.display='none'; }
+function enviarChat(){
+  let v=document.getElementById('chatInput').value.trim(); if(!v) return;
+  document.getElementById('chatMsgs').innerHTML+='<div class="chat-msg chat-me"><b>Tu:</b> '+v+'</div>';
+  document.getElementById('chatInput').value='';
+  setTimeout(()=>{ document.getElementById('chatMsgs').innerHTML+='<div class="chat-msg"><b>'+chatAtual+':</b> Boa! Vou responder já! 👍</div>'; },800);
+}
+function mostrarUser(){ if(user){ document.getElementById('welcomeNome').innerText='Olá, '+user.nome.split(' ')[0]+'! Bem-vindo ao AfriRise!'; document.getElementById('avatarLetra').innerText=user.nome.charAt(0).toUpperCase(); } }
+function render(){
+  let feed=document.getElementById('feed');
+  feed.innerHTML=posts.map((p,i)=>`<div class="post"><div style="display:flex;gap:10px;align-items:center"><div class="avatar-letra" style="width:40px;height:40px;font-size:18px">${p.nome.charAt(0)}</div><div><b>${p.nome}</b><br><span style="font-size:12px;color:#888">${p.cidade} • ${p.cat}</span></div></div><p style="margin-top:8px">${p.texto}</p><div class="actions"><button onclick="curtir(${i})">❤️ Like ${p.likes}</button><button onclick="alert('Comenta em breve!')">💬 Comentar</button><button onclick="alert('Partilhado!')">↗️ Partilhar</button><button onclick="apagar(${i})">🗑️</button></div></div>`).join('');
+}
+function publicar(){ let t=document.getElementById('textoPost').value.trim(); if(!t){ alert('Escreve alguma coisa!'); return; } posts.unshift({nome:user?user.nome:'G-P-A',cidade:'Tete, Moçambique',texto:t,cat:document.getElementById('categoria').value,likes:0}); localStorage.setItem('afririse_posts',JSON.stringify(posts)); document.getElementById('textoPost').value=''; render(); alert('Publicado! 🌍'); }
+function curtir(i){ posts[i].likes++; localStorage.setItem('afririse_posts',JSON.stringify(posts)); render(); }
+function apagar(i){ if(confirm('Apagar?')){ posts.splice(i,1); localStorage.setItem('afririse_posts',JSON.stringify(posts)); render(); } }
+function abrirConta(){ document.getElementById('modal').style.display='flex'; }
+function fecharConta(){ document.getElementById('modal').style.display='none'; }
+function criarConta(){ let nome=document.getElementById('nome').value.trim(); let email=document.getElementById('email').value.trim(); if(!nome||!email){ alert('Preenche nome e email!'); return; } user={nome:nome,email:email,telefone:document.getElementById('telefone').value,tipo:document.getElementById('tipo').value}; localStorage.setItem('afririse_user',JSON.stringify(user)); mostrarUser(); fecharConta(); alert('Conta criada! Bem-vindo, '+nome+'!'); }
+function entrarVisitante(){ fecharConta(); alert('Entraste como Visitante!'); }
+function sairConta(){ if(confirm('Queres sair da conta?')){ localStorage.removeItem('afririse_user'); user=null; alert('Saíste da conta!'); location.reload(); } }
+mostrarUser(); render(); atualizarProfile();
+if(!user){ setTimeout(abrirConta,600); }
+</script>
+</body>
+</html>
