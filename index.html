@@ -77,12 +77,10 @@ textarea{border-radius:15px}
 <div class="card"><b style="color:#0a7a3a">🔥 Publicações - Todos</b><div id="feed"></div></div>
 </div>
 <div id="page-explore" class="page">
-<div class="card"><h2>🔍 Explore</h2><p style="margin-top:8px;color:#555">Descobre pessoas de Tete, Moçambique e do mundo!</p>
-<input placeholder="🔍 Pesquisar pessoas, comunidades..." onkeyup="if(event.key==='Enter') abrirDetalhe('Pesquisa','Resultado para: '+this.value,'OK','info')">
-<div class="item" onclick="abrirChat('Amélia','https://i.pravatar.cc/100?img=47')"><img class="avatar" src="https://i.pravatar.cc/100?img=47"><div><b>Amélia - Matola 🇲🇿</b><p>Estudante • Gestão</p></div></div>
-<div class="item" onclick="abrirChat('Chidi','https://i.pravatar.cc/100?img=12')"><img class="avatar" src="https://i.pravatar.cc/100?img=12"><div><b>Chidi - Lagos 🇳🇬</b><p>Empresário • Tech</p></div></div>
-<div class="item" onclick="abrirChat('Sarah','https://i.pravatar.cc/100?img=32')"><img class="avatar" src="https://i.pravatar.cc/100?img=32"><div><b>Sarah - Londres 🇬🇧</b><p>Investidora</p></div></div>
-<div class="item" onclick="abrirChat('Garicha','https://i.pravatar.cc/100?img=68')"><img class="avatar" src="https://i.pravatar.cc/100?img=68"><div><b>Garicha - Tete 🇲🇿</b><p>CEO • AfriRise</p></div></div>
+<div class="card"><h2>🔍 Explore - Pessoas Reais</h2><p style="margin-top:8px;color:#555">Quem criar conta aparece aqui de verdade!</p>
+<div style="background:#eafff0;border-radius:12px;padding:12px;margin-top:10px;text-align:center"><b id="totalPessoas">4 pessoas no AfriRise</b><p style="font-size:12px;color:#555;margin-top:4px">Partilha o link para mais amigos aparecerem aqui!</p><button class="btn-green" onclick="convidarAmigo()">📲 Convidar Amigo pelo WhatsApp</button></div>
+<input id="pesquisaExplore" placeholder="🔍 Pesquisar pessoas..." onkeyup="renderExplore(this.value)">
+<div id="listaPessoas"></div>
 </div>
 </div>
 <div id="page-comunidades" class="page">
@@ -188,7 +186,14 @@ let user = JSON.parse(localStorage.getItem('afririse_user') || 'null');
 let posts = JSON.parse(localStorage.getItem('afririse_posts') || '[]');
 let stories = JSON.parse(localStorage.getItem('afririse_stories') || '[]');
 let candidaturas = JSON.parse(localStorage.getItem('afririse_candidaturas') || '[]');
+let todasPessoas = JSON.parse(localStorage.getItem('afririse_all_users') || '[]');
 if(posts.length===0){ posts=[{nome:'G-P-A',cidade:'Tete, Moçambique',texto:'Peço trabalho',cat:'Emprego',likes:0}]; }
+// Pessoas de exemplo que já existiam
+let pessoasExemplo = [
+  {nome:'Amélia', cidade:'Matola 🇲🇿', tipo:'🎓 Estudantes', foto:'https://i.pravatar.cc/100?img=47', real:false},
+  {nome:'Chidi', cidade:'Lagos 🇳🇬', tipo:'💼 Empresários', foto:'https://i.pravatar.cc/100?img=12', real:false},
+  {nome:'Sarah', cidade:'Londres 🇬🇧', tipo:'💰 Investidores', foto:'https://i.pravatar.cc/100?img=32', real:false}
+];
 let chatAtual=''; let detalheAtual=''; let detalheTipo=''; let fotoHistoria='';
 function mudarAba(id,btn){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
@@ -197,6 +202,35 @@ function mudarAba(id,btn){
   if(btn) btn.classList.add('active'); window.scrollTo(0,0);
   if(id==='profile') atualizarProfile();
   if(id==='oport') atualizarContador();
+  if(id==='explore') renderExplore('');
+}
+function renderExplore(filtro){
+  let lista = document.getElementById('listaPessoas');
+  if(!lista) return;
+  let filtroLower = (filtro||'').toLowerCase();
+  // Junta pessoas reais + exemplo
+  let todas = [...todasPessoas, ...pessoasExemplo];
+  // Se houver user logado e não está na lista, mostra também
+  if(user && !todas.find(p=>p.email===user.email)){
+    todas.unshift({nome:user.nome, cidade:'Tete 🇲🇿', tipo:user.tipo||'💼 Empresários', foto:user.foto||'', real:true, email:user.email, telefone:user.telefone});
+  }
+  let filtradas = todas.filter(p=> p.nome.toLowerCase().includes(filtroLower) || (p.tipo||'').toLowerCase().includes(filtroLower) || (p.cidade||'').toLowerCase().includes(filtroLower));
+  document.getElementById('totalPessoas').innerText = todas.length + ' pessoas no AfriRise';
+  if(filtradas.length===0){ lista.innerHTML='<p style="text-align:center;color:#888;margin-top:12px">Ninguém encontrado com "'+filtro+'"</p>'; return; }
+  lista.innerHTML = filtradas.map(p=>{
+    let fotoHtml = p.foto ? '<img class="avatar" src="'+p.foto+'">' : '<div class="avatar-letra">'+p.nome.charAt(0).toUpperCase()+'</div>';
+    let selo = p.real ? '<span class="badge" style="background:#0a7a3a;color:#fff">✅ REAL</span>' : '<span class="badge">Exemplo</span>';
+    return '<div class="item" onclick="verPessoa(\''+p.nome.replace(/'/g,'')+'\',\''+(p.foto||'')+'\',\''+(p.tipo||'')+'\',\''+(p.cidade||'')+'\')">'+fotoHtml+'<div><b>'+p.nome+' '+selo+'</b><p>'+p.tipo+' • '+p.cidade+'</p></div><b style="margin-left:auto;color:#0a7a3a">Ver ›</b></div>';
+  }).join('');
+}
+function verPessoa(nome,foto,tipo,cidade){
+  abrirDetalhe('👤 '+nome, '<b>Nome:</b> '+nome+'<br><b>Tipo:</b> '+tipo+'<br><b>Cidade:</b> '+cidade+'<br><br>Esta pessoa faz parte do AfriRise! Podes falar com ela nas mensagens!', 'Falar com '+nome, 'pessoa');
+  // Guarda a pessoa para abrir chat quando clicar em Falar
+  chatAtual = nome; window._fotoChatTemp = foto;
+}
+function convidarAmigo(){
+  let texto = encodeURIComponent('Olá! Entra no AfriRise Connect! 🌍 Cria a tua conta grátis e aparece no Explore! Juntos, subimos mais alto! 🇲🇿 https://g-p-a.github.io');
+  window.open('https://wa.me/?text='+texto,'_blank');
 }
 function atualizarContador(){
   let el=document.getElementById('contadorCandidaturas');
@@ -223,11 +257,13 @@ function abrirDetalhe(titulo,texto,botao,tipo){
 function fecharDetalhe(){ document.getElementById('detalhe').style.display='none'; }
 function confirmarDetalhe(){
   if(detalheTipo==='parabens' || detalheAtual.startsWith('Parabéns')){ fecharDetalhe(); return; }
+  if(detalheTipo==='pessoa'){
+    let nome = detalheAtual.replace('👤 ',''); fecharDetalhe(); abrirChat(nome, window._fotoChatTemp || 'https://i.pravatar.cc/100?img=68'); return;
+  }
   let titulo=detalheAtual;
   fecharDetalhe();
   let msg='';
   if(detalheTipo==='oport'){
-    // GUARDAR CANDIDATURA DE VERDADE
     let agora = new Date();
     let dataStr = agora.getDate()+'/'+(agora.getMonth()+1)+'/'+agora.getFullYear()+' às '+agora.getHours()+':'+(agora.getMinutes()<10?'0':'')+agora.getMinutes();
     candidaturas.unshift({vaga:titulo, nome:user?user.nome:'Visitante', email:user?user.email:'', telefone:user?user.telefone:'', data:dataStr});
@@ -279,7 +315,10 @@ function mudarFoto(event){
   let reader=new FileReader();
   reader.onload=function(e){
     if(!user){ user={nome:'Garicha P. Alguineiro',email:'milianogaricha@gmail.com',telefone:'842075429',tipo:'💼 Empresários'}; }
-    user.foto=e.target.result; localStorage.setItem('afririse_user',JSON.stringify(user)); atualizarProfile();
+    user.foto=e.target.result; localStorage.setItem('afririse_user',JSON.stringify(user));
+    // Atualiza também na lista de todas as pessoas
+    let idx = todasPessoas.findIndex(p=>p.email===user.email); if(idx>=0){ todasPessoas[idx].foto=user.foto; localStorage.setItem('afririse_all_users',JSON.stringify(todasPessoas)); }
+    atualizarProfile(); renderExplore('');
     abrirDetalhe('Foto mudada! 📸','A tua foto nova já está no perfil! ✅','OK','parabens');
   }; reader.readAsDataURL(file);
 }
@@ -321,11 +360,17 @@ function criarConta(){
   let nome=document.getElementById('nome').value.trim(); let email=document.getElementById('email').value.trim();
   if(!nome||!email){ abrirDetalhe('Falta preencher!','Preenche nome e email!','OK','info'); return; }
   let fotoAntiga=user?user.foto:''; user={nome:nome,email:email,telefone:document.getElementById('telefone').value,tipo:document.getElementById('tipo').value,foto:fotoAntiga};
-  localStorage.setItem('afririse_user',JSON.stringify(user)); mostrarUser(); atualizarProfile(); fecharConta(); abrirDetalhe('Bem-vindo, '+nome+'! 🎉','A tua conta foi criada! Agora podes usar tudo! ✅','Começar','parabens');
+  localStorage.setItem('afririse_user',JSON.stringify(user));
+  // GUARDAR NA LISTA DE TODAS AS PESSOAS REAIS
+  let existe = todasPessoas.findIndex(p=>p.email===email);
+  let novaPessoa = {nome:nome, cidade:'Tete 🇲🇿', tipo:document.getElementById('tipo').value, foto:fotoAntiga, real:true, email:email, telefone:document.getElementById('telefone').value};
+  if(existe>=0) todasPessoas[existe]=novaPessoa; else todasPessoas.unshift(novaPessoa);
+  localStorage.setItem('afririse_all_users',JSON.stringify(todasPessoas));
+  mostrarUser(); atualizarProfile(); renderExplore(''); fecharConta(); abrirDetalhe('Bem-vindo, '+nome+'! 🎉','A tua conta foi criada! Agora já apareces no 🔍 Explore como pessoa REAL com selo ✅ REAL! Vai lá ver!','Ver no Explore','parabens');
 }
 function entrarVisitante(){ fecharConta(); abrirDetalhe('Visitante 👀','Entraste como Visitante! Podes ver tudo!','OK','info'); }
 function sairConta(){ if(confirm('Queres sair da conta?')){ localStorage.removeItem('afririse_user'); user=null; abrirDetalhe('Saíste!','Saíste da conta! Volta sempre! 👋','OK','info'); setTimeout(()=>location.reload(),1000); } }
-mostrarUser(); render(); renderStories(); atualizarProfile(); atualizarContador();
+mostrarUser(); render(); renderStories(); atualizarProfile(); atualizarContador(); renderExplore('');
 if(!user){ setTimeout(abrirConta,600); }
 </script>
 </body>
