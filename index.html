@@ -47,7 +47,6 @@ textarea{border-radius:15px}
 <div class="lang"><button class="on">PT 🇲🇿</button> <button class="off" onclick="alert('English soon!')">EN 🇬🇧</button></div>
 </header>
 
-<!-- 7 ÍCONES - AGORA COM PROFILE 👤 -->
 <nav>
 <button type="button" class="active" onclick="mudarAba('home',this)">🏠</button>
 <button type="button" onclick="mudarAba('explore',this)">🔍</button>
@@ -127,7 +126,6 @@ textarea{border-radius:15px}
 <div class="item" onclick="alert('Investimento: 50.000 MT para projeto em Tete')"><div class="avatar-letra" style="background:#000">💰</div><div><b>Investimento: Projeto Tete</b><p>50.000 MT disponíveis</p></div><b style="margin-left:auto">Ver ›</b></div>
 </div></div>
 
-<!-- PROFILE NOVO -->
 <div id="page-profile" class="page">
 <div class="card" style="text-align:center">
 <div class="avatar-big" id="profileLetra">G</div>
@@ -136,7 +134,7 @@ textarea{border-radius:15px}
 <p id="profileEmail" style="color:#555;margin-top:6px">milianogaricha@gmail.com</p>
 <p id="profileTel" style="color:#555">+258842075429</p>
 <span class="badge">🇲🇿 MOÇAMBIQUE • Tete</span>
-<button class="btn-yellow" onclick="alert('Editar perfil em breve! Podes criar nova conta para mudar o nome.')">✏️ Editar Perfil</button>
+<button class="btn-yellow" onclick="editarPerfil()">✏️ Editar Perfil</button>
 <button class="btn-white" onclick="abrirConta()">➕ Criar Outra Conta</button>
 <button class="btn-red" onclick="sairConta()">🚪 Sair da Conta</button>
 </div>
@@ -151,14 +149,14 @@ textarea{border-radius:15px}
 </div>
 
 <div id="modal"><div id="modalBox">
-<div style="font-size:40px">🌍</div><h2 style="color:#0a7a3a">AfriRise <span style="color:#f5a800">Connect</span></h2><p>Juntos, subimos mais alto!</p>
-<h3 style="color:#0a7a3a;margin-top:12px;text-align:left">✨ Criar Conta Grátis</h3>
+<div style="font-size:40px">🌍</div><h2 style="color:#0a7a3a">AfriRise <span style="color:#f5a800">Connect</span></h2><p id="modalTitulo">Juntos, subimos mais alto!</p>
+<h3 id="modalSub" style="color:#0a7a3a;margin-top:12px;text-align:left">✨ Criar Conta Grátis</h3>
 <input id="nome" placeholder="Nome completo - Ex: Garicha Patrício Alguineiro">
 <input id="email" placeholder="Email - Ex: milianogaricha@gmail.com">
 <input id="telefone" placeholder="Telefone - Ex: +258842075429">
 <select id="tipo"><option>💼 Empresários</option><option>🎓 Estudantes</option><option>💰 Investidores</option><option>🏢 Organizações</option><option>💼 Procuro Emprego</option><option>🎨 Artistas</option></select>
 <input id="senha" type="password" placeholder="Cria uma senha ....">
-<button class="btn-green" onclick="criarConta()">CRIAR MINHA CONTA 🚀</button>
+<button id="btnSalvarConta" class="btn-green" onclick="criarConta()">CRIAR MINHA CONTA 🚀</button>
 <button class="btn-white" onclick="entrarVisitante()">Entrar como Visitante 👀</button>
 <p class="small">100% Grátis • Sem pagar nada<br>Matola 🇲🇿 • Lagos 🇳🇬 • Londres 🇬🇧 • Lisboa 🇵🇹</p>
 <button onclick="fecharConta()" style="border:none;background:none;color:#888;margin-top:8px">Fechar ✕</button>
@@ -212,9 +210,32 @@ function render(){
 function publicar(){ let t=document.getElementById('textoPost').value.trim(); if(!t){ alert('Escreve alguma coisa!'); return; } posts.unshift({nome:user?user.nome:'G-P-A',cidade:'Tete, Moçambique',texto:t,cat:document.getElementById('categoria').value,likes:0}); localStorage.setItem('afririse_posts',JSON.stringify(posts)); document.getElementById('textoPost').value=''; render(); alert('Publicado! 🌍'); }
 function curtir(i){ posts[i].likes++; localStorage.setItem('afririse_posts',JSON.stringify(posts)); render(); }
 function apagar(i){ if(confirm('Apagar?')){ posts.splice(i,1); localStorage.setItem('afririse_posts',JSON.stringify(posts)); render(); } }
-function abrirConta(){ document.getElementById('modal').style.display='flex'; }
+function abrirConta(){
+  document.getElementById('modalTitulo').innerText='Juntos, subimos mais alto!';
+  document.getElementById('modalSub').innerText='✨ Criar Conta Grátis';
+  document.getElementById('btnSalvarConta').innerText='CRIAR MINHA CONTA 🚀';
+  document.getElementById('modal').style.display='flex';
+}
+function editarPerfil(){
+  if(!user){ alert('Cria conta primeiro!'); abrirConta(); return; }
+  document.getElementById('modalTitulo').innerText='Edita os teus dados e guarda!';
+  document.getElementById('modalSub').innerText='✏️ Editar Perfil';
+  document.getElementById('btnSalvarConta').innerText='GUARDAR MUDANÇAS ✅';
+  document.getElementById('nome').value=user.nome;
+  document.getElementById('email').value=user.email||'';
+  document.getElementById('telefone').value=user.telefone||'';
+  document.getElementById('tipo').value=user.tipo||'💼 Empresários';
+  document.getElementById('modal').style.display='flex';
+}
 function fecharConta(){ document.getElementById('modal').style.display='none'; }
-function criarConta(){ let nome=document.getElementById('nome').value.trim(); let email=document.getElementById('email').value.trim(); if(!nome||!email){ alert('Preenche nome e email!'); return; } user={nome:nome,email:email,telefone:document.getElementById('telefone').value,tipo:document.getElementById('tipo').value}; localStorage.setItem('afririse_user',JSON.stringify(user)); mostrarUser(); fecharConta(); alert('Conta criada! Bem-vindo, '+nome+'!'); }
+function criarConta(){
+  let nome=document.getElementById('nome').value.trim(); let email=document.getElementById('email').value.trim();
+  if(!nome||!email){ alert('Preenche nome e email!'); return; }
+  user={nome:nome,email:email,telefone:document.getElementById('telefone').value,tipo:document.getElementById('tipo').value};
+  localStorage.setItem('afririse_user',JSON.stringify(user));
+  mostrarUser(); atualizarProfile(); fecharConta();
+  alert('Perfil guardado! Bem-vindo, '+nome+'! ✅');
+}
 function entrarVisitante(){ fecharConta(); alert('Entraste como Visitante!'); }
 function sairConta(){ if(confirm('Queres sair da conta?')){ localStorage.removeItem('afririse_user'); user=null; alert('Saíste da conta!'); location.reload(); } }
 mostrarUser(); render(); atualizarProfile();
