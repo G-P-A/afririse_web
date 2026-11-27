@@ -114,6 +114,12 @@ textarea{border-radius:15px}
 <div class="item" onclick="abrirDetalhe('Encontro de Empresários','🤝 Domingo • 15h • Online<br><br>Encontro de empresários de Moçambique e Nigéria. Vamos falar de negócios e parcerias!<br><br>📍 Local: Online - Link no grupo','Entrar no Encontro','evento')"><div class="avatar-letra">🤝</div><div><b>Encontro de Empresários</b><p>Domingo • 15h • Online</p></div><b style="margin-left:auto">Ver ›</b></div>
 </div></div>
 <div id="page-oport" class="page">
+<div class="card" style="background:#eafff0;border:2px solid #0a7a3a">
+<h2>📋 Minhas Candidaturas</h2>
+<p id="contadorCandidaturas" style="color:#555;margin-top:5px">Ainda não te candidataste a nada.</p>
+<button class="btn-green" onclick="verCandidaturas()">📋 VER QUEM SE CANDIDATOU</button>
+<p style="font-size:12px;color:#888;margin-top:8px">Aqui ficam guardadas todas as candidaturas feitas neste telefone!</p>
+</div>
 <div class="card"><h2>💰 Oportunidades</h2>
 <div class="item" onclick="abrirDetalhe('Vaga: Assistente - Tete','💼 Vaga: Assistente<br><br>💰 Salário: 15.000 MT<br>📍 Local: Tete<br>📅 Horário: 8h às 17h<br><br>Precisamos de alguém que saiba usar telefone e falar bem português.','Candidatar-me ✅','oport')"><div class="avatar-letra" style="background:#ff3b30">💼</div><div><b>Vaga: Assistente - Tete</b><p>15.000 MT • Candidata-te!</p></div><b style="margin-left:auto">Ver ›</b></div>
 <div class="item" onclick="abrirDetalhe('Bolsa de Estudo - Lisboa','🎓 Bolsa de Estudo - Lisboa<br><br>💰 100% paga - Voo + Casa + Estudos<br>📍 Lisboa, Portugal<br><br>Para estudantes de Moçambique com boas notas.','Candidatar-me ✅','oport')"><div class="avatar-letra">🎓</div><div><b>Bolsa de Estudo - Lisboa</b><p>100% paga • Inscrições abertas</p></div><b style="margin-left:auto">Ver ›</b></div>
@@ -136,6 +142,7 @@ textarea{border-radius:15px}
 </div>
 <div class="card"><h3>📊 O Teu Perfil</h3>
 <div class="item"><div><b>📝 Publicações</b><p id="profilePosts">0 publicações</p></div></div>
+<div class="item" onclick="verCandidaturas()"><div><b>📋 Candidaturas</b><p id="profileCandidaturas">0 candidaturas</p></div><b style="margin-left:auto">Ver ›</b></div>
 <div class="item"><div><b>👥 Comunidades</b><p>Empresários • Estudantes</p></div></div>
 <div class="item"><div><b>📍 Localização</b><p>Tete, Moçambique</p></div></div>
 </div>
@@ -180,6 +187,7 @@ textarea{border-radius:15px}
 let user = JSON.parse(localStorage.getItem('afririse_user') || 'null');
 let posts = JSON.parse(localStorage.getItem('afririse_posts') || '[]');
 let stories = JSON.parse(localStorage.getItem('afririse_stories') || '[]');
+let candidaturas = JSON.parse(localStorage.getItem('afririse_candidaturas') || '[]');
 if(posts.length===0){ posts=[{nome:'G-P-A',cidade:'Tete, Moçambique',texto:'Peço trabalho',cat:'Emprego',likes:0}]; }
 let chatAtual=''; let detalheAtual=''; let detalheTipo=''; let fotoHistoria='';
 function mudarAba(id,btn){
@@ -188,6 +196,21 @@ function mudarAba(id,btn){
   document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
   if(btn) btn.classList.add('active'); window.scrollTo(0,0);
   if(id==='profile') atualizarProfile();
+  if(id==='oport') atualizarContador();
+}
+function atualizarContador(){
+  let el=document.getElementById('contadorCandidaturas');
+  if(el) el.innerText = candidaturas.length===0 ? 'Ainda não te candidataste a nada.' : 'Tens '+candidaturas.length+' candidatura(s) guardada(s)! Clica para ver.';
+}
+function verCandidaturas(){
+  if(candidaturas.length===0){ abrirDetalhe('📋 Candidaturas','Ainda ninguém se candidatou aqui neste telefone.<br><br>Vai a 💰 Oportunidades, escolhe uma vaga e clica em <b>Candidatar-me</b> para testar!','OK','info'); return; }
+  let lista = candidaturas.map((c,i)=>'<div style="background:#f9f9f9;border-radius:12px;padding:12px;margin-top:10px;text-align:left"><b>'+(i+1)+'. '+c.vaga+'</b><br>👤 Nome: '+c.nome+'<br>📧 Email: '+(c.email||'-')+'<br>📞 Tel: '+(c.telefone||'-')+'<br>📅 Data: '+c.data+'<br><button onclick="apagarCandidatura('+i+')" style="border:none;background:#ff3b30;color:#fff;padding:6px 12px;border-radius:15px;margin-top:6px;cursor:pointer">🗑️ Apagar</button></div>').join('');
+  abrirDetalhe('📋 Quem se candidatou ('+candidaturas.length+')', lista, 'OK - Fechar','parabens');
+}
+function apagarCandidatura(i){
+  candidaturas.splice(i,1);
+  localStorage.setItem('afririse_candidaturas',JSON.stringify(candidaturas));
+  atualizarContador(); atualizarProfile(); fecharDetalhe(); verCandidaturas();
 }
 function abrirDetalhe(titulo,texto,botao,tipo){
   detalheAtual=titulo; detalheTipo=tipo||'comunidade';
@@ -203,7 +226,15 @@ function confirmarDetalhe(){
   let titulo=detalheAtual;
   fecharDetalhe();
   let msg='';
-  if(detalheTipo==='oport') msg='✅ Candidatura enviada!<br><br>Vão entrar em contacto contigo! Boa sorte! 🍀';
+  if(detalheTipo==='oport'){
+    // GUARDAR CANDIDATURA DE VERDADE
+    let agora = new Date();
+    let dataStr = agora.getDate()+'/'+(agora.getMonth()+1)+'/'+agora.getFullYear()+' às '+agora.getHours()+':'+(agora.getMinutes()<10?'0':'')+agora.getMinutes();
+    candidaturas.unshift({vaga:titulo, nome:user?user.nome:'Visitante', email:user?user.email:'', telefone:user?user.telefone:'', data:dataStr});
+    localStorage.setItem('afririse_candidaturas',JSON.stringify(candidaturas));
+    atualizarContador(); atualizarProfile();
+    msg='✅ Candidatura guardada!<br><br><b>Vaga:</b> '+titulo+'<br><b>Nome:</b> '+(user?user.nome:'Visitante')+'<br><b>Data:</b> '+dataStr+'<br><br>Vão entrar em contacto contigo! Boa sorte! 🍀<br><br>👉 Vai a 💰 Oportunidades > <b>VER QUEM SE CANDIDATOU</b> para veres a lista!';
+  }
   else if(detalheTipo==='evento') msg='✅ Estás confirmado no evento!<br><br>Vemo-nos lá! 🎉';
   else if(detalheTipo==='info') msg='Obrigado por usares o AfriRise! 🌍';
   else msg='✅ Agora já fazes parte de <b>'+titulo+'</b>!<br>✅ Podes publicar e conversar lá dentro!';
@@ -241,6 +272,7 @@ function atualizarProfile(){
   if(foto){ document.getElementById('profileLetra').innerHTML='<img src="'+foto+'">'; document.getElementById('avatarLetra').innerHTML='<img src="'+foto+'">'; }
   else { document.getElementById('profileLetra').innerText=user.nome.charAt(0).toUpperCase(); document.getElementById('avatarLetra').innerText=user.nome.charAt(0).toUpperCase(); }
   document.getElementById('profilePosts').innerText=posts.length+' publicações';
+  let pc=document.getElementById('profileCandidaturas'); if(pc) pc.innerText=candidaturas.length+' candidaturas';
 }
 function mudarFoto(event){
   let file=event.target.files[0]; if(!file) return;
@@ -293,7 +325,7 @@ function criarConta(){
 }
 function entrarVisitante(){ fecharConta(); abrirDetalhe('Visitante 👀','Entraste como Visitante! Podes ver tudo!','OK','info'); }
 function sairConta(){ if(confirm('Queres sair da conta?')){ localStorage.removeItem('afririse_user'); user=null; abrirDetalhe('Saíste!','Saíste da conta! Volta sempre! 👋','OK','info'); setTimeout(()=>location.reload(),1000); } }
-mostrarUser(); render(); renderStories(); atualizarProfile();
+mostrarUser(); render(); renderStories(); atualizarProfile(); atualizarContador();
 if(!user){ setTimeout(abrirConta,600); }
 </script>
 </body>
