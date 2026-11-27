@@ -250,4 +250,48 @@ function enviarChat(){
 function mostrarUser(){
   if(user){
     document.getElementById('welcomeNome').innerText='Olá, '+user.nome.split(' ')[0]+'! Bem-vindo ao AfriRise!';
-   
+    if(user.foto){ document.getElementById('avatarLetra').innerHTML='<img src="'+user.foto+'">'; }
+    else { document.getElementById('avatarLetra').innerText=user.nome.charAt(0).toUpperCase(); }
+  }
+}
+function render(){
+  let feed=document.getElementById('feed');
+  feed.innerHTML=posts.map((p,i)=>`<div class="post"><div style="display:flex;gap:10px;align-items:center"><div class="avatar-letra" style="width:40px;height:40px;font-size:18px">${p.nome.charAt(0)}</div><div><b>${p.nome}</b><br><span style="font-size:12px;color:#888">${p.cidade} • ${p.cat}</span></div></div><p style="margin-top:8px">${p.texto}</p><div class="actions"><button onclick="curtir(${i})">❤️ Like ${p.likes}</button><button onclick="abrirDetalhe('Comentários','Aqui vais poder comentar e falar com todos! 💬','OK')">💬 Comentar</button><button onclick="abrirDetalhe('Partilhar','Partilhaste para o mundo! 🌍','OK')">↗️ Partilhar</button><button onclick="apagar(${i})">🗑️</button></div></div>`).join('');
+}
+function publicar(){ let t=document.getElementById('textoPost').value.trim(); if(!t){ abrirDetalhe('Escreve algo!','Escreve alguma coisa antes de publicar! ✍️','OK'); return; } posts.unshift({nome:user?user.nome:'G-P-A',cidade:'Tete, Moçambique',texto:t,cat:document.getElementById('categoria').value,likes:0}); localStorage.setItem('afririse_posts',JSON.stringify(posts)); document.getElementById('textoPost').value=''; render(); abrirDetalhe('Publicado! 🌍','A tua publicação já está no mundo!','OK'); }
+function curtir(i){ posts[i].likes++; localStorage.setItem('afririse_posts',JSON.stringify(posts)); render(); }
+function apagar(i){ if(confirm('Apagar?')){ posts.splice(i,1); localStorage.setItem('afririse_posts',JSON.stringify(posts)); render(); } }
+function abrirConta(){
+  document.getElementById('modalTitulo').innerText='Juntos, subimos mais alto!';
+  document.getElementById('modalSub').innerText='✨ Criar Conta Grátis';
+  document.getElementById('btnSalvarConta').innerText='CRIAR MINHA CONTA 🚀';
+  document.getElementById('modal').style.display='flex';
+}
+function editarPerfil(){
+  if(!user){ abrirDetalhe('Cria conta primeiro!','Cria a tua conta para editares o perfil!','Criar Conta'); return; }
+  document.getElementById('modalTitulo').innerText='Edita os teus dados e guarda!';
+  document.getElementById('modalSub').innerText='✏️ Editar Perfil';
+  document.getElementById('btnSalvarConta').innerText='GUARDAR MUDANÇAS ✅';
+  document.getElementById('nome').value=user.nome;
+  document.getElementById('email').value=user.email||'';
+  document.getElementById('telefone').value=user.telefone||'';
+  document.getElementById('tipo').value=user.tipo||'💼 Empresários';
+  document.getElementById('modal').style.display='flex';
+}
+function fecharConta(){ document.getElementById('modal').style.display='none'; }
+function criarConta(){
+  let nome=document.getElementById('nome').value.trim(); let email=document.getElementById('email').value.trim();
+  if(!nome||!email){ abrirDetalhe('Falta preencher!','Preenche nome e email!','OK'); return; }
+  let fotoAntiga=user?user.foto:'';
+  user={nome:nome,email:email,telefone:document.getElementById('telefone').value,tipo:document.getElementById('tipo').value,foto:fotoAntiga};
+  localStorage.setItem('afririse_user',JSON.stringify(user));
+  mostrarUser(); atualizarProfile(); fecharConta();
+  abrirDetalhe('Bem-vindo, '+nome+'! 🎉','A tua conta foi criada! Agora podes usar tudo! ✅','Começar');
+}
+function entrarVisitante(){ fecharConta(); abrirDetalhe('Visitante 👀','Entraste como Visitante! Podes ver tudo!','OK'); }
+function sairConta(){ if(confirm('Queres sair da conta?')){ localStorage.removeItem('afririse_user'); user=null; abrirDetalhe('Saíste!','Saíste da conta! Volta sempre! 👋','OK'); setTimeout(()=>location.reload(),1000); } }
+mostrarUser(); render(); atualizarProfile();
+if(!user){ setTimeout(abrirConta,600); }
+</script>
+</body>
+</html>
