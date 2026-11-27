@@ -3,7 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AfriRise Connect</title>
+<title>AfriRise Connect - Tete Moçambique | Empregos, Bolsas, Negócios</title>
+<meta name="description" content="AfriRise Connect - A rede social de Moçambique e África. Encontra empregos em Tete, bolsas de estudo, investidores, empresários e comunidades. Junta-te a nós!">
+<meta name="keywords" content="AfriRise Connect, Tete, Moçambique, empregos Tete, bolsas de estudo Moçambique, empresários Moçambique, AfriRise">
+<meta name="author" content="Garicha Patrício Alguineiro">
+<meta property="og:title" content="AfriRise Connect - Juntos, subimos mais alto!">
+<meta property="og:description" content="Empregos, Bolsas, Negócios e Comunidades em Tete, Moçambique e África!">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://g-p-a.github.io/">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#f2f2f2}
@@ -35,13 +42,14 @@ textarea{border-radius:15px}
 .actions button{border:none;background:none;font-size:14px;cursor:pointer}
 .item{display:flex;gap:12px;align-items:center;background:#f9f9f9;border-radius:12px;padding:12px;margin-top:10px;cursor:pointer;border:1px solid #eee}
 .item b{font-size:15px}.item p{font-size:13px;color:#777}
-#modal,#detalhe,#historiaModal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:99;padding:15px}
-#modalBox,#detalheBox,#historiaBox{background:#fff;width:100%;max-width:420px;border-radius:20px;padding:20px;text-align:center;max-height:90vh;overflow:auto}
+#modal,#detalhe,#historiaModal,#politicaModal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:99;padding:15px}
+#modalBox,#detalheBox,#historiaBox,#politicaBox{background:#fff;width:100%;max-width:420px;border-radius:20px;padding:20px;text-align:center;max-height:90vh;overflow:auto}
 .page{display:none}.page.show{display:block}
 .chat-msg{background:#eafff0;padding:10px 14px;border-radius:15px;margin-top:8px;max-width:85%;font-size:14px}
 .chat-me{background:#FFD700;margin-left:auto;text-align:right}
 .small{font-size:12px;color:#888;margin-top:10px}
 #previewHistoria{width:100%;height:180px;border-radius:15px;background:#eee;display:none;object-fit:cover;margin-top:10px}
+.regras{background:#fff3cd;border:2px solid #f5a800;border-radius:12px;padding:12px;margin-top:10px;text-align:left;font-size:13px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -61,6 +69,10 @@ textarea{border-radius:15px}
 <div class="container">
 <div id="page-home" class="page show">
 <div class="card" style="display:flex;gap:10px;align-items:center"><div class="avatar-letra" id="avatarLetra">G</div><div><b id="welcomeNome">Bem-vindo ao AfriRise!</b><br><span style="font-size:13px">Cria conta para aparecer aqui • </span><span class="badge">🇲🇿 MOÇAMBIQUE</span></div></div>
+<div class="card" style="background:#eafff0;border:2px solid #0a7a3a">
+<b>🛡️ AfriRise é um lugar seguro!</b><p style="font-size:13px;margin-top:5px">Aqui não é permitido pornografia, insultos, ódio, burla ou coisas que não fazem África crescer. Quem publicar isso, a conta é apagada!</p>
+<button class="btn-white" onclick="abrirPolitica()">📜 Ler Política de Privacidade e Regras</button>
+</div>
 <div class="card">
 <div style="display:flex;gap:10px;align-items:center"><div class="avatar-letra" style="width:45px;height:45px;font-size:20px">😊</div><input placeholder="Em que estás a pensar?" onclick="document.getElementById('textoPost').focus()"></div>
 <textarea id="textoPost" rows="2" placeholder="Escreve aqui... Ex: Sou de Tete, procuro investidor..."></textarea>
@@ -77,10 +89,12 @@ textarea{border-radius:15px}
 <div class="card"><b style="color:#0a7a3a">🔥 Publicações - Todos</b><div id="feed"></div></div>
 </div>
 <div id="page-explore" class="page">
-<div class="card"><h2>🔍 Explore - Pessoas Reais</h2><p style="margin-top:8px;color:#555">Quem criar conta aparece aqui de verdade!</p>
-<div style="background:#eafff0;border-radius:12px;padding:12px;margin-top:10px;text-align:center"><b id="totalPessoas">4 pessoas no AfriRise</b><p style="font-size:12px;color:#555;margin-top:4px">Partilha o link para mais amigos aparecerem aqui!</p><button class="btn-green" onclick="convidarAmigo()">📲 Convidar Amigo pelo WhatsApp</button></div>
-<input id="pesquisaExplore" placeholder="🔍 Pesquisar pessoas..." onkeyup="renderExplore(this.value)">
-<div id="listaPessoas"></div>
+<div class="card"><h2>🔍 Explore</h2><p style="margin-top:8px;color:#555">Descobre pessoas de Tete, Moçambique e do mundo!</p>
+<input placeholder="🔍 Pesquisar pessoas, comunidades..." onkeyup="if(event.key==='Enter') abrirDetalhe('Pesquisa','Resultado para: '+this.value,'OK','info')">
+<div class="item" onclick="abrirChat('Amélia','https://i.pravatar.cc/100?img=47')"><img class="avatar" src="https://i.pravatar.cc/100?img=47"><div><b>Amélia - Matola 🇲🇿</b><p>Estudante • Gestão</p></div></div>
+<div class="item" onclick="abrirChat('Chidi','https://i.pravatar.cc/100?img=12')"><img class="avatar" src="https://i.pravatar.cc/100?img=12"><div><b>Chidi - Lagos 🇳🇬</b><p>Empresário • Tech</p></div></div>
+<div class="item" onclick="abrirChat('Sarah','https://i.pravatar.cc/100?img=32')"><img class="avatar" src="https://i.pravatar.cc/100?img=32"><div><b>Sarah - Londres 🇬🇧</b><p>Investidora</p></div></div>
+<div class="item" onclick="abrirChat('Garicha','https://i.pravatar.cc/100?img=68')"><img class="avatar" src="https://i.pravatar.cc/100?img=68"><div><b>Garicha - Tete 🇲🇿</b><p>CEO • AfriRise</p></div></div>
 </div>
 </div>
 <div id="page-comunidades" class="page">
@@ -144,8 +158,14 @@ textarea{border-radius:15px}
 <div class="item"><div><b>👥 Comunidades</b><p>Empresários • Estudantes</p></div></div>
 <div class="item"><div><b>📍 Localização</b><p>Tete, Moçambique</p></div></div>
 </div>
+<div class="card"><h3>🛡️ Segurança e Privacidade</h3>
+<div class="item" onclick="abrirPolitica()"><div><b>📜 Política de Privacidade</b><p>Lê como protegemos os teus dados</p></div><b style="margin-left:auto">Ver ›</b></div>
+<div class="item" onclick="abrirDetalhe('🚩 Denunciar','Viste algo mau? Pornografia, insultos, burla?<br><br>Carrega em Denunciar numa publicação e a equipa do AfriRise vai ver e apagar!<br><br>📧 Podes também escrever para: milianogaricha@gmail.com','Entendi','info')"><div><b>🚩 Como Denunciar</b><p>Ajuda-nos a manter o AfriRise limpo</p></div><b style="margin-left:auto">Ver ›</b></div>
 </div>
-<div class="card" style="text-align:center"><b style="color:#0a7a3a">AFRIRISE CONNECT</b><p style="font-size:13px;color:#555;margin-top:5px">Juntos, subimos mais alto!<br>Matola 🇲🇿 • Lagos 🇳🇬 • Londres 🇬🇧 • Lisboa 🇵🇹</p></div>
+</div>
+<div class="card" style="text-align:center"><b style="color:#0a7a3a">AFRIRISE CONNECT</b><p style="font-size:13px;color:#555;margin-top:5px">Juntos, subimos mais alto!<br>Matola 🇲🇿 • Lagos 🇳🇬 • Londres 🇬🇧 • Lisboa 🇵🇹</p>
+<button class="btn-white" onclick="abrirPolitica()">📜 Política de Privacidade</button>
+</div>
 </div>
 <div id="modal"><div id="modalBox">
 <div style="font-size:40px">🌍</div><h2 style="color:#0a7a3a">AfriRise <span style="color:#f5a800">Connect</span></h2><p id="modalTitulo">Juntos, subimos mais alto!</p>
@@ -155,6 +175,9 @@ textarea{border-radius:15px}
 <input id="telefone" placeholder="Telefone">
 <select id="tipo"><option>💼 Empresários</option><option>🎓 Estudantes</option><option>💰 Investidores</option><option>🏢 Organizações</option><option>💼 Procuro Emprego</option><option>🎨 Artistas</option></select>
 <input id="senha" type="password" placeholder="Cria uma senha ....">
+<div class="regras">
+<label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="aceitoRegras" style="width:20px;margin-top:0"> <span>Eu li e aceito a <b style="color:#0a7a3a" onclick="abrirPolitica()">📜 Política de Privacidade e Regras</b>. Prometo NÃO publicar pornografia, insultos, ódio ou burla. Quero fazer África crescer! 🇲🇿</span></label>
+</div>
 <button id="btnSalvarConta" class="btn-green" onclick="criarConta()">CRIAR MINHA CONTA 🚀</button>
 <button class="btn-white" onclick="entrarVisitante()">Entrar como Visitante 👀</button>
 <p class="small">100% Grátis • Sem pagar nada<br>Matola 🇲🇿 • Lagos 🇳🇬 • Londres 🇬🇧 • Lisboa 🇵🇹</p>
@@ -171,6 +194,40 @@ textarea{border-radius:15px}
 <button id="detalheBotao" class="btn-green" onclick="confirmarDetalhe()">Entrar ✅</button>
 <button class="btn-white" onclick="fecharDetalhe()">⬅️ Voltar</button>
 </div></div>
+<div id="politicaModal"><div id="politicaBox">
+<div style="font-size:50px">📜</div>
+<h2 style="color:#0a7a3a">Política de Privacidade e Regras</h2>
+<p style="text-align:left;color:#333;margin-top:12px;line-height:1.7;font-size:14px">
+<b>🌍 AFRIRISE CONNECT - Tete, Moçambique</b><br>
+<b>Última atualização:</b> 28 de Novembro de 2026<br><br>
+<b>1. O QUE É O AFRIRISE?</b><br>
+O AfriRise Connect é uma rede social criada em Tete, Moçambique por Garicha Patrício Alguineiro, para ligar África ao mundo: empregos, bolsas, negócios, educação e cultura.<br><br>
+<b>2. QUE DADOS GUARDAMOS?</b><br>
+Guardamos só o que tu nos dás: nome, email, telefone, tipo de conta, foto, publicações, histórias e candidaturas. Guardamos no teu telefone. Não vendemos os teus dados a ninguém!<br><br>
+<b>3. O QUE NÃO É PERMITIDO? 🚫</b><br>
+❌ Pornografia, fotos ou vídeos de sexo, nudez<br>
+❌ Insultos, ódio, racismo, bullying<br>
+❌ Burla, mentiras, falsas vagas de emprego, falsas bolsas<br>
+❌ Drogas, armas, violência<br>
+❌ Roubar fotos de outras pessoas<br>
+❌ Criar contas falsas para enganar<br><br>
+Quem publicar isto, a publicação é apagada e a conta pode ser apagada para sempre! O AfriRise é para fazer África crescer, não para sujar África!<br><br>
+<b>4. COMO DENUNCIAR? 🚩</b><br>
+Em cada publicação, carrega em 🚩 Denunciar. A equipa do AfriRise vai ver e apagar. Podes também escrever para: milianogaricha@gmail.com<br><br>
+<b>5. CRIANÇAS</b><br>
+O AfriRise é para maiores de 13 anos. Crianças devem ter ajuda dos pais.<br><br>
+<b>6. OS TEUS DIREITOS</b><br>
+Podes apagar a tua conta quando quiseres em 👤 Perfil > Sair da Conta. Podes apagar as tuas publicações e candidaturas quando quiseres.<br><br>
+<b>7. CONTACTO DO CEO</b><br>
+Garicha Patrício Alguineiro<br>
+📧 milianogaricha@gmail.com<br>
+📞 +258 842 075 429<br>
+📍 Tete, Moçambique<br><br>
+<b>Juntos, subimos mais alto! 🇲🇿🌍</b>
+</p>
+<button class="btn-green" onclick="fecharPolitica()">✅ Entendi e Aceito</button>
+<button class="btn-white" onclick="fecharPolitica()">⬅️ Voltar</button>
+</div></div>
 <div id="historiaModal"><div id="historiaBox">
 <div style="font-size:50px">📸</div>
 <h2 style="color:#0a7a3a">Criar História</h2>
@@ -186,15 +243,22 @@ let user = JSON.parse(localStorage.getItem('afririse_user') || 'null');
 let posts = JSON.parse(localStorage.getItem('afririse_posts') || '[]');
 let stories = JSON.parse(localStorage.getItem('afririse_stories') || '[]');
 let candidaturas = JSON.parse(localStorage.getItem('afririse_candidaturas') || '[]');
-let todasPessoas = JSON.parse(localStorage.getItem('afririse_all_users') || '[]');
 if(posts.length===0){ posts=[{nome:'G-P-A',cidade:'Tete, Moçambique',texto:'Peço trabalho',cat:'Emprego',likes:0}]; }
-// Pessoas de exemplo que já existiam
-let pessoasExemplo = [
-  {nome:'Amélia', cidade:'Matola 🇲🇿', tipo:'🎓 Estudantes', foto:'https://i.pravatar.cc/100?img=47', real:false},
-  {nome:'Chidi', cidade:'Lagos 🇳🇬', tipo:'💼 Empresários', foto:'https://i.pravatar.cc/100?img=12', real:false},
-  {nome:'Sarah', cidade:'Londres 🇬🇧', tipo:'💰 Investidores', foto:'https://i.pravatar.cc/100?img=32', real:false}
-];
 let chatAtual=''; let detalheAtual=''; let detalheTipo=''; let fotoHistoria='';
+// PALAVRAS PROIBIDAS - FILTRO AUTOMATICO
+let palavrasProibidas = ['porno','pornografia','sexo','nudez','nua','nu ','xxx','porn','pussy','penis','vagina','sexy','tesao','tesão','foder','caralho','merda','bunda','piroca','bicha','viado','puta','vaca','otario','otário','burl','droga','cocaina','maconha','arma','matar','suicidio','suicídio'];
+function temPalavraProibida(texto){
+  let t = (' '+texto.toLowerCase()+' ');
+  for(let p of palavrasProibidas){ if(t.includes(p)) return p; }
+  return null;
+}
+function abrirPolitica(){ document.getElementById('politicaModal').style.display='flex'; }
+function fecharPolitica(){ document.getElementById('politicaModal').style.display='none'; }
+function denunciarPost(i){
+  if(confirm('Queres denunciar esta publicação? A equipa do AfriRise vai ver e apagar se for contra as regras!')){
+    abrirDetalhe('🚩 Denúncia enviada!','Obrigado por protegeres o AfriRise! 🛡️<br><br>A publicação foi denunciada e a equipa vai analisar.<br><br>Se for pornografia, insulto ou burla, será apagada!','OK - Fechar','parabens');
+  }
+}
 function mudarAba(id,btn){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
   var pg=document.getElementById('page-'+id); if(pg) pg.classList.add('show');
@@ -202,35 +266,6 @@ function mudarAba(id,btn){
   if(btn) btn.classList.add('active'); window.scrollTo(0,0);
   if(id==='profile') atualizarProfile();
   if(id==='oport') atualizarContador();
-  if(id==='explore') renderExplore('');
-}
-function renderExplore(filtro){
-  let lista = document.getElementById('listaPessoas');
-  if(!lista) return;
-  let filtroLower = (filtro||'').toLowerCase();
-  // Junta pessoas reais + exemplo
-  let todas = [...todasPessoas, ...pessoasExemplo];
-  // Se houver user logado e não está na lista, mostra também
-  if(user && !todas.find(p=>p.email===user.email)){
-    todas.unshift({nome:user.nome, cidade:'Tete 🇲🇿', tipo:user.tipo||'💼 Empresários', foto:user.foto||'', real:true, email:user.email, telefone:user.telefone});
-  }
-  let filtradas = todas.filter(p=> p.nome.toLowerCase().includes(filtroLower) || (p.tipo||'').toLowerCase().includes(filtroLower) || (p.cidade||'').toLowerCase().includes(filtroLower));
-  document.getElementById('totalPessoas').innerText = todas.length + ' pessoas no AfriRise';
-  if(filtradas.length===0){ lista.innerHTML='<p style="text-align:center;color:#888;margin-top:12px">Ninguém encontrado com "'+filtro+'"</p>'; return; }
-  lista.innerHTML = filtradas.map(p=>{
-    let fotoHtml = p.foto ? '<img class="avatar" src="'+p.foto+'">' : '<div class="avatar-letra">'+p.nome.charAt(0).toUpperCase()+'</div>';
-    let selo = p.real ? '<span class="badge" style="background:#0a7a3a;color:#fff">✅ REAL</span>' : '<span class="badge">Exemplo</span>';
-    return '<div class="item" onclick="verPessoa(\''+p.nome.replace(/'/g,'')+'\',\''+(p.foto||'')+'\',\''+(p.tipo||'')+'\',\''+(p.cidade||'')+'\')">'+fotoHtml+'<div><b>'+p.nome+' '+selo+'</b><p>'+p.tipo+' • '+p.cidade+'</p></div><b style="margin-left:auto;color:#0a7a3a">Ver ›</b></div>';
-  }).join('');
-}
-function verPessoa(nome,foto,tipo,cidade){
-  abrirDetalhe('👤 '+nome, '<b>Nome:</b> '+nome+'<br><b>Tipo:</b> '+tipo+'<br><b>Cidade:</b> '+cidade+'<br><br>Esta pessoa faz parte do AfriRise! Podes falar com ela nas mensagens!', 'Falar com '+nome, 'pessoa');
-  // Guarda a pessoa para abrir chat quando clicar em Falar
-  chatAtual = nome; window._fotoChatTemp = foto;
-}
-function convidarAmigo(){
-  let texto = encodeURIComponent('Olá! Entra no AfriRise Connect! 🌍 Cria a tua conta grátis e aparece no Explore! Juntos, subimos mais alto! 🇲🇿 https://g-p-a.github.io');
-  window.open('https://wa.me/?text='+texto,'_blank');
 }
 function atualizarContador(){
   let el=document.getElementById('contadorCandidaturas');
@@ -257,9 +292,6 @@ function abrirDetalhe(titulo,texto,botao,tipo){
 function fecharDetalhe(){ document.getElementById('detalhe').style.display='none'; }
 function confirmarDetalhe(){
   if(detalheTipo==='parabens' || detalheAtual.startsWith('Parabéns')){ fecharDetalhe(); return; }
-  if(detalheTipo==='pessoa'){
-    let nome = detalheAtual.replace('👤 ',''); fecharDetalhe(); abrirChat(nome, window._fotoChatTemp || 'https://i.pravatar.cc/100?img=68'); return;
-  }
   let titulo=detalheAtual;
   fecharDetalhe();
   let msg='';
@@ -285,6 +317,8 @@ function previewHistoria(event){
 function publicarHistoria(){
   let texto=document.getElementById('textoHistoria').value.trim();
   if(!texto && !fotoHistoria){ abrirDetalhe('Escreve algo!','Escreve um texto ou escolhe uma foto para a tua história!','OK','info'); return; }
+  let proibida = temPalavraProibida(texto);
+  if(proibida){ abrirDetalhe('⛔ BLOQUEADO!','Esta história tem uma palavra que não é permitida no AfriRise!<br><br>O AfriRise é para fazer África crescer! Não publicamos pornografia, insultos ou ódio.<br><br>Por favor, escreve outra coisa bonita! 🌍','Entendi','info'); return; }
   stories.unshift({nome:user?user.nome.split(' ')[0]:'Tu', texto:texto, foto:fotoHistoria});
   localStorage.setItem('afririse_stories',JSON.stringify(stories));
   document.getElementById('textoHistoria').value=''; fotoHistoria=''; document.getElementById('previewHistoria').style.display='none';
@@ -315,10 +349,7 @@ function mudarFoto(event){
   let reader=new FileReader();
   reader.onload=function(e){
     if(!user){ user={nome:'Garicha P. Alguineiro',email:'milianogaricha@gmail.com',telefone:'842075429',tipo:'💼 Empresários'}; }
-    user.foto=e.target.result; localStorage.setItem('afririse_user',JSON.stringify(user));
-    // Atualiza também na lista de todas as pessoas
-    let idx = todasPessoas.findIndex(p=>p.email===user.email); if(idx>=0){ todasPessoas[idx].foto=user.foto; localStorage.setItem('afririse_all_users',JSON.stringify(todasPessoas)); }
-    atualizarProfile(); renderExplore('');
+    user.foto=e.target.result; localStorage.setItem('afririse_user',JSON.stringify(user)); atualizarProfile();
     abrirDetalhe('Foto mudada! 📸','A tua foto nova já está no perfil! ✅','OK','parabens');
   }; reader.readAsDataURL(file);
 }
@@ -333,6 +364,8 @@ function abrirChat(nome,foto){
 function fecharChat(){ document.getElementById('chatBox').style.display='none'; }
 function enviarChat(){
   let v=document.getElementById('chatInput').value.trim(); if(!v) return;
+  let proibida = temPalavraProibida(v);
+  if(proibida){ abrirDetalhe('⛔ BLOQUEADO!','Esta mensagem tem uma palavra que não é permitida no AfriRise! Não publicamos pornografia, insultos ou ódio.','Entendi','info'); return; }
   document.getElementById('chatMsgs').innerHTML+='<div class="chat-msg chat-me"><b>Tu:</b> '+v+'</div>';
   document.getElementById('chatInput').value='';
   setTimeout(()=>{ document.getElementById('chatMsgs').innerHTML+='<div class="chat-msg"><b>'+chatAtual+':</b> Boa! Vou responder já! 👍</div>'; },800);
@@ -344,34 +377,4 @@ function mostrarUser(){
 }
 function render(){
   let feed=document.getElementById('feed');
-  feed.innerHTML=posts.map((p,i)=>`<div class="post"><div style="display:flex;gap:10px;align-items:center"><div class="avatar-letra" style="width:40px;height:40px;font-size:18px">${p.nome.charAt(0)}</div><div><b>${p.nome}</b><br><span style="font-size:12px;color:#888">${p.cidade} • ${p.cat}</span></div></div><p style="margin-top:8px">${p.texto}</p><div class="actions"><button onclick="curtir(${i})">❤️ Like ${p.likes}</button><button onclick="abrirDetalhe('Comentários','Aqui vais poder comentar e falar com todos! 💬','OK','info')">💬 Comentar</button><button onclick="abrirDetalhe('Partilhar','Partilhaste para o mundo! 🌍','OK','info')">↗️ Partilhar</button><button onclick="apagar(${i})">🗑️</button></div></div>`).join('');
-}
-function publicar(){ let t=document.getElementById('textoPost').value.trim(); if(!t){ abrirDetalhe('Escreve algo!','Escreve alguma coisa antes de publicar! ✍️','OK','info'); return; } posts.unshift({nome:user?user.nome:'G-P-A',cidade:'Tete, Moçambique',texto:t,cat:document.getElementById('categoria').value,likes:0}); localStorage.setItem('afririse_posts',JSON.stringify(posts)); document.getElementById('textoPost').value=''; render(); abrirDetalhe('Publicado! 🌍','A tua publicação já está no mundo!','OK','parabens'); }
-function curtir(i){ posts[i].likes++; localStorage.setItem('afririse_posts',JSON.stringify(posts)); render(); }
-function apagar(i){ if(confirm('Apagar?')){ posts.splice(i,1); localStorage.setItem('afririse_posts',JSON.stringify(posts)); render(); } }
-function abrirConta(){ document.getElementById('modalTitulo').innerText='Juntos, subimos mais alto!'; document.getElementById('modalSub').innerText='✨ Criar Conta Grátis'; document.getElementById('btnSalvarConta').innerText='CRIAR MINHA CONTA 🚀'; document.getElementById('modal').style.display='flex'; }
-function editarPerfil(){
-  if(!user){ abrirDetalhe('Cria conta primeiro!','Cria a tua conta para editares o perfil!','Criar Conta','info'); return; }
-  document.getElementById('modalTitulo').innerText='Edita os teus dados e guarda!'; document.getElementById('modalSub').innerText='✏️ Editar Perfil'; document.getElementById('btnSalvarConta').innerText='GUARDAR MUDANÇAS ✅';
-  document.getElementById('nome').value=user.nome; document.getElementById('email').value=user.email||''; document.getElementById('telefone').value=user.telefone||''; document.getElementById('tipo').value=user.tipo||'💼 Empresários'; document.getElementById('modal').style.display='flex';
-}
-function fecharConta(){ document.getElementById('modal').style.display='none'; }
-function criarConta(){
-  let nome=document.getElementById('nome').value.trim(); let email=document.getElementById('email').value.trim();
-  if(!nome||!email){ abrirDetalhe('Falta preencher!','Preenche nome e email!','OK','info'); return; }
-  let fotoAntiga=user?user.foto:''; user={nome:nome,email:email,telefone:document.getElementById('telefone').value,tipo:document.getElementById('tipo').value,foto:fotoAntiga};
-  localStorage.setItem('afririse_user',JSON.stringify(user));
-  // GUARDAR NA LISTA DE TODAS AS PESSOAS REAIS
-  let existe = todasPessoas.findIndex(p=>p.email===email);
-  let novaPessoa = {nome:nome, cidade:'Tete 🇲🇿', tipo:document.getElementById('tipo').value, foto:fotoAntiga, real:true, email:email, telefone:document.getElementById('telefone').value};
-  if(existe>=0) todasPessoas[existe]=novaPessoa; else todasPessoas.unshift(novaPessoa);
-  localStorage.setItem('afririse_all_users',JSON.stringify(todasPessoas));
-  mostrarUser(); atualizarProfile(); renderExplore(''); fecharConta(); abrirDetalhe('Bem-vindo, '+nome+'! 🎉','A tua conta foi criada! Agora já apareces no 🔍 Explore como pessoa REAL com selo ✅ REAL! Vai lá ver!','Ver no Explore','parabens');
-}
-function entrarVisitante(){ fecharConta(); abrirDetalhe('Visitante 👀','Entraste como Visitante! Podes ver tudo!','OK','info'); }
-function sairConta(){ if(confirm('Queres sair da conta?')){ localStorage.removeItem('afririse_user'); user=null; abrirDetalhe('Saíste!','Saíste da conta! Volta sempre! 👋','OK','info'); setTimeout(()=>location.reload(),1000); } }
-mostrarUser(); render(); renderStories(); atualizarProfile(); atualizarContador(); renderExplore('');
-if(!user){ setTimeout(abrirConta,600); }
-</script>
-</body>
-</html>
+  feed.innerHTML=posts.map((p,i)=>`<div class="post"><div style="display:flex;gap:10px;align-items:center"><div class="avatar-letra" style="width:40px;height:40px;font-size:18px">${p.nome.charAt(0)}</div><div><b>${p.nome}</b><br><span style="font-size:12px;color:#888">${p.cidade} • ${p.cat}</span></div></div>
