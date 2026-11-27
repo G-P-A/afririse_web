@@ -17,8 +17,10 @@ nav button.active{background:#eafff0;border-bottom:4px solid #f5a800}
 .container{max-width:520px;margin:auto;padding:12px}
 .card{background:#fff;border-radius:15px;padding:15px;margin-bottom:12px}
 .avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid #0a7a3a}
-.avatar-letra{width:52px;height:52px;border-radius:50%;background:#0a7a3a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:bold;flex-shrink:0}
-.avatar-big{width:100px;height:100px;border-radius:50%;background:#0a7a3a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:50px;font-weight:bold;margin:10px auto;border:4px solid #f5a800}
+.avatar-letra{width:52px;height:52px;border-radius:50%;background:#0a7a3a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:bold;flex-shrink:0;overflow:hidden}
+.avatar-letra img{width:100%;height:100%;object-fit:cover}
+.avatar-big{width:120px;height:120px;border-radius:50%;background:#0a7a3a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:50px;font-weight:bold;margin:10px auto;border:4px solid #f5a800;overflow:hidden;cursor:pointer;position:relative}
+.avatar-big img{width:100%;height:100%;object-fit:cover}
 .badge{background:#FFD700;padding:3px 10px;border-radius:15px;font-size:12px;font-weight:bold}
 input,select,textarea{width:100%;padding:13px;border-radius:25px;border:1px solid #ddd;margin-top:10px;font-size:15px;outline:none}
 textarea{border-radius:15px}
@@ -128,8 +130,12 @@ textarea{border-radius:15px}
 
 <div id="page-profile" class="page">
 <div class="card" style="text-align:center">
-<div class="avatar-big" id="profileLetra">G</div>
-<h2 id="profileNome">Garicha Patrício Alguineiro</h2>
+<!-- CLICA NA FOTO PARA MUDAR -->
+<div class="avatar-big" id="profileLetra" onclick="document.getElementById('inputFoto').click()">G</div>
+<p style="font-size:12px;color:#0a7a3a;font-weight:bold;margin-top:-5px">👆 Clica na foto para mudar</p>
+<input type="file" id="inputFoto" accept="image/*" style="display:none" onchange="mudarFoto(event)">
+<button class="btn-green" onclick="document.getElementById('inputFoto').click()">📷 Mudar Foto do Perfil</button>
+<h2 id="profileNome" style="margin-top:12px">Garicha Patrício Alguineiro</h2>
 <p id="profileTipo" style="color:#0a7a3a;font-weight:bold;margin-top:4px">💼 Empresários</p>
 <p id="profileEmail" style="color:#555;margin-top:6px">milianogaricha@gmail.com</p>
 <p id="profileTel" style="color:#555">+258842075429</p>
@@ -145,101 +151,4 @@ textarea{border-radius:15px}
 </div>
 </div>
 
-<div class="card" style="text-align:center"><b style="color:#0a7a3a">AFRIRISE CONNECT</b><p style="font-size:13px;color:#555;margin-top:5px">Juntos, subimos mais alto!<br>Matola 🇲🇿 • Lagos 🇳🇬 • Londres 🇬🇧 • Lisboa 🇵🇹</p></div>
-</div>
-
-<div id="modal"><div id="modalBox">
-<div style="font-size:40px">🌍</div><h2 style="color:#0a7a3a">AfriRise <span style="color:#f5a800">Connect</span></h2><p id="modalTitulo">Juntos, subimos mais alto!</p>
-<h3 id="modalSub" style="color:#0a7a3a;margin-top:12px;text-align:left">✨ Criar Conta Grátis</h3>
-<input id="nome" placeholder="Nome completo - Ex: Garicha Patrício Alguineiro">
-<input id="email" placeholder="Email - Ex: milianogaricha@gmail.com">
-<input id="telefone" placeholder="Telefone - Ex: +258842075429">
-<select id="tipo"><option>💼 Empresários</option><option>🎓 Estudantes</option><option>💰 Investidores</option><option>🏢 Organizações</option><option>💼 Procuro Emprego</option><option>🎨 Artistas</option></select>
-<input id="senha" type="password" placeholder="Cria uma senha ....">
-<button id="btnSalvarConta" class="btn-green" onclick="criarConta()">CRIAR MINHA CONTA 🚀</button>
-<button class="btn-white" onclick="entrarVisitante()">Entrar como Visitante 👀</button>
-<p class="small">100% Grátis • Sem pagar nada<br>Matola 🇲🇿 • Lagos 🇳🇬 • Londres 🇬🇧 • Lisboa 🇵🇹</p>
-<button onclick="fecharConta()" style="border:none;background:none;color:#888;margin-top:8px">Fechar ✕</button>
-</div></div>
-
-<script>
-let user = JSON.parse(localStorage.getItem('afririse_user') || 'null');
-let posts = JSON.parse(localStorage.getItem('afririse_posts') || '[]');
-if(posts.length===0){ posts=[{nome:'G-P-A',cidade:'Tete, Moçambique',texto:'Peço trabalho',cat:'Emprego',likes:0}]; }
-let chatAtual='';
-function mudarAba(id,btn){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
-  var pg=document.getElementById('page-'+id);
-  if(pg) pg.classList.add('show');
-  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-  if(btn) btn.classList.add('active');
-  window.scrollTo(0,0);
-  if(id==='profile') atualizarProfile();
-}
-function atualizarProfile(){
-  if(!user){ document.getElementById('profileNome').innerText='Visitante'; document.getElementById('profileEmail').innerText='Cria conta para veres o teu perfil'; document.getElementById('profileTel').innerText=''; return; }
-  document.getElementById('profileNome').innerText=user.nome;
-  document.getElementById('profileEmail').innerText=user.email||'';
-  document.getElementById('profileTel').innerText=user.telefone||'';
-  document.getElementById('profileTipo').innerText=user.tipo||'';
-  document.getElementById('profileLetra').innerText=user.nome.charAt(0).toUpperCase();
-  document.getElementById('profilePosts').innerText=posts.length+' publicações';
-}
-function entrarComunidade(nome){ alert('Entraste na comunidade: '+nome+'! 🎉'); document.getElementById('textoPost').value='Olá comunidade '+nome+'! Sou de Tete! '; mudarAba('home',document.querySelector('nav button')); }
-function abrirChat(nome,foto){
-  mudarAba('mensagens',document.querySelectorAll('nav button')[3]);
-  chatAtual=nome;
-  document.getElementById('chatBox').style.display='block';
-  document.getElementById('chatNome').innerText=nome;
-  document.getElementById('chatFoto').src=foto;
-  document.getElementById('chatMsgs').innerHTML='<div class="chat-msg"><b>'+nome+':</b> Olá! Vi o teu post! 👋</div><div class="chat-msg"><b>'+nome+':</b> Sou de '+ (nome==='Amélia'?'Matola':nome==='Chidi'?'Lagos':'Londres') +'! Quero falar contigo!</div>';
-  setTimeout(()=>{ window.scrollTo(0,document.getElementById('chatBox').offsetTop); },100);
-}
-function fecharChat(){ document.getElementById('chatBox').style.display='none'; }
-function enviarChat(){
-  let v=document.getElementById('chatInput').value.trim(); if(!v) return;
-  document.getElementById('chatMsgs').innerHTML+='<div class="chat-msg chat-me"><b>Tu:</b> '+v+'</div>';
-  document.getElementById('chatInput').value='';
-  setTimeout(()=>{ document.getElementById('chatMsgs').innerHTML+='<div class="chat-msg"><b>'+chatAtual+':</b> Boa! Vou responder já! 👍</div>'; },800);
-}
-function mostrarUser(){ if(user){ document.getElementById('welcomeNome').innerText='Olá, '+user.nome.split(' ')[0]+'! Bem-vindo ao AfriRise!'; document.getElementById('avatarLetra').innerText=user.nome.charAt(0).toUpperCase(); } }
-function render(){
-  let feed=document.getElementById('feed');
-  feed.innerHTML=posts.map((p,i)=>`<div class="post"><div style="display:flex;gap:10px;align-items:center"><div class="avatar-letra" style="width:40px;height:40px;font-size:18px">${p.nome.charAt(0)}</div><div><b>${p.nome}</b><br><span style="font-size:12px;color:#888">${p.cidade} • ${p.cat}</span></div></div><p style="margin-top:8px">${p.texto}</p><div class="actions"><button onclick="curtir(${i})">❤️ Like ${p.likes}</button><button onclick="alert('Comenta em breve!')">💬 Comentar</button><button onclick="alert('Partilhado!')">↗️ Partilhar</button><button onclick="apagar(${i})">🗑️</button></div></div>`).join('');
-}
-function publicar(){ let t=document.getElementById('textoPost').value.trim(); if(!t){ alert('Escreve alguma coisa!'); return; } posts.unshift({nome:user?user.nome:'G-P-A',cidade:'Tete, Moçambique',texto:t,cat:document.getElementById('categoria').value,likes:0}); localStorage.setItem('afririse_posts',JSON.stringify(posts)); document.getElementById('textoPost').value=''; render(); alert('Publicado! 🌍'); }
-function curtir(i){ posts[i].likes++; localStorage.setItem('afririse_posts',JSON.stringify(posts)); render(); }
-function apagar(i){ if(confirm('Apagar?')){ posts.splice(i,1); localStorage.setItem('afririse_posts',JSON.stringify(posts)); render(); } }
-function abrirConta(){
-  document.getElementById('modalTitulo').innerText='Juntos, subimos mais alto!';
-  document.getElementById('modalSub').innerText='✨ Criar Conta Grátis';
-  document.getElementById('btnSalvarConta').innerText='CRIAR MINHA CONTA 🚀';
-  document.getElementById('modal').style.display='flex';
-}
-function editarPerfil(){
-  if(!user){ alert('Cria conta primeiro!'); abrirConta(); return; }
-  document.getElementById('modalTitulo').innerText='Edita os teus dados e guarda!';
-  document.getElementById('modalSub').innerText='✏️ Editar Perfil';
-  document.getElementById('btnSalvarConta').innerText='GUARDAR MUDANÇAS ✅';
-  document.getElementById('nome').value=user.nome;
-  document.getElementById('email').value=user.email||'';
-  document.getElementById('telefone').value=user.telefone||'';
-  document.getElementById('tipo').value=user.tipo||'💼 Empresários';
-  document.getElementById('modal').style.display='flex';
-}
-function fecharConta(){ document.getElementById('modal').style.display='none'; }
-function criarConta(){
-  let nome=document.getElementById('nome').value.trim(); let email=document.getElementById('email').value.trim();
-  if(!nome||!email){ alert('Preenche nome e email!'); return; }
-  user={nome:nome,email:email,telefone:document.getElementById('telefone').value,tipo:document.getElementById('tipo').value};
-  localStorage.setItem('afririse_user',JSON.stringify(user));
-  mostrarUser(); atualizarProfile(); fecharConta();
-  alert('Perfil guardado! Bem-vindo, '+nome+'! ✅');
-}
-function entrarVisitante(){ fecharConta(); alert('Entraste como Visitante!'); }
-function sairConta(){ if(confirm('Queres sair da conta?')){ localStorage.removeItem('afririse_user'); user=null; alert('Saíste da conta!'); location.reload(); } }
-mostrarUser(); render(); atualizarProfile();
-if(!user){ setTimeout(abrirConta,600); }
-</script>
-</body>
-</html>
+<div class="card" style="text-align:center"><b style="color:#0a7a3a">AFRIRISE CONNECT</b><p style="font-size:13px;color:#555;margin-top:5px">Juntos, subimos mais alto!<br>Matola 🇲🇿 • Lagos 🇳🇬 • Londres 🇬🇧 • Lisboa 🇵🇹</p></
