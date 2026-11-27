@@ -3,121 +3,143 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AfriRise - V2</title>
+<title>AfriRise Connect - From Tete To The World</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#0a0a0a;color:#fff;font-family: -apple-system, system-ui, sans-serif}
-.header{background:linear-gradient(90deg,#6a11cb,#2575fc);padding:14px 15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.header b{font-size:22px}
-.header span{background:#0003;padding:6px 12px;border-radius:20px;font-size:12px}
-.container{max-width:550px;margin:0 auto;padding:12px}
-.card{background:#1c1c1e;border-radius:16px;padding:14px;margin-bottom:12px;border:1px solid #2a2a2a}
-textarea{width:100%;background:#2c2c2e;border:0;color:#fff;padding:14px;border-radius:12px;font-size:16px;outline:none;resize:none;min-height:70px}
-.row{display:flex;gap:10px;margin-top:12px;align-items:center}
-.btn{flex:1;background:linear-gradient(90deg,#6a11cb,#2575fc);border:0;color:#fff;padding:12px;border-radius:25px;font-weight:bold;font-size:15px}
-.btn2{background:#2c2c2e;border:0;color:#aaa;padding:10px 14px;border-radius:20px}
-input[type=file]{display:none}
-.post{animation:pop .2s}
-@keyframes pop{0%{transform:scale(.95);opacity:0}100%{transform:scale(1);opacity:1}}
-.post-head{display:flex;gap:10px;align-items:center;margin-bottom:10px}
-.avatar{width:40px;height:40px;background:linear-gradient(135deg,#6a11cb,#2575fc);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold}
-.post-img{width:100%;border-radius:12px;margin-top:10px;max-height:400px;object-fit:cover}
-.actions{display:flex;gap:20px;margin-top:12px;border-top:1px solid #2a2a2a;padding-top:10px}
-.actions button{background:0;border:0;color:#aaa;display:flex;gap:6px;align-items:center;font-size:14px}
-.actions button.liked{color:#ff3040}
-.small{color:#888;font-size:12px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f2f2f2}
+header{background:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;box-shadow:0 2px 5px rgba(0,0,0,.1)}
+.logo{font-size:22px;font-weight:900;color:#0a7a3a}.logo span{color:#f5a800}
+.lang button{border:none;padding:7px 12px;border-radius:20px;font-weight:bold;cursor:pointer}
+.lang .on{background:#0a7a3a;color:#fff}.lang .off{background:#fff;color:#0a7a3a;border:1px solid #0a7a3a}
+nav{background:#fff;display:flex;justify-content:space-around;padding:10px 5px;overflow-x:auto}
+nav div{text-align:center;font-size:12px;min-width:60px;color:#333}
+nav .active{color:#0a7a3a;font-weight:bold}
+.container{max-width:520px;margin:auto;padding:12px}
+.card{background:#fff;border-radius:15px;padding:15px;margin-bottom:12px}
+.welcome{display:flex;gap:10px;align-items:center}
+.avatar{width:50px;height:50px;border-radius:50%;background:#0a7a3a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:bold;flex-shrink:0}
+.badge{background:#FFD700;padding:3px 10px;border-radius:15px;font-size:12px;font-weight:bold}
+input,select,textarea{width:100%;padding:13px;border-radius:25px;border:1px solid #ddd;margin-top:10px;font-size:15px;outline:none}
+textarea{border-radius:15px}
+.btn-yellow{background:#f5a800;border:none;width:100%;padding:14px;border-radius:25px;font-weight:900;font-size:16px;margin-top:12px;cursor:pointer}
+.btn-green{background:#0a7a3a;color:#fff;border:none;width:100%;padding:14px;border-radius:25px;font-weight:900;font-size:16px;margin-top:10px;cursor:pointer}
+.btn-white{background:#fff;color:#0a7a3a;border:2px solid #0a7a3a;width:100%;padding:12px;border-radius:25px;font-weight:900;font-size:16px;margin-top:10px;cursor:pointer}
+.stories{display:flex;gap:10px;overflow-x:auto;margin-top:12px}
+.story{min-width:95px;height:150px;border-radius:15px;background:linear-gradient(180deg,#0a7a3a,#f5a800);color:#fff;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;font-weight:bold;font-size:13px}
+.post{border-top:1px solid #eee;padding-top:12px;margin-top:12px}
+.post-top{display:flex;gap:10px;align-items:center}
+.actions{display:flex;justify-content:space-around;margin-top:10px;border-top:1px solid #eee;padding-top:8px}
+.actions button{border:none;background:none;font-size:14px;cursor:pointer}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:99;padding:15px}
+#modalBox{background:#fff;width:100%;max-width:420px;border-radius:20px;padding:20px;text-align:center;max-height:90vh;overflow:auto}
+.small{font-size:12px;color:#888;margin-top:10px}
 </style>
 </head>
 <body>
-<div class="header">
-<b>AfriRise 🌍</b>
-<span id="userLabel" onclick="trocarNome()">G-P-A</span>
-</div>
+
+<header>
+<div class="logo">🌍 AfriRise <span>Connect</span><div style="font-size:11px;color:#333;font-weight:normal">From Tete To The World</div></div>
+<div class="lang"><button class="on">PT 🇲🇿</button> <button class="off">EN 🇬🇧</button></div>
+</header>
+
+<nav>
+<div class="active">🏠<br>Home</div><div>🔍<br>Explore</div><div>💬<br>Mensagens</div><div>📅<br>Eventos</div><div>💰<br>Oport.</div>
+</nav>
+
 <div class="container">
+<div class="card welcome">
+<div class="avatar" id="avatarLetra">G</div>
+<div><b id="welcomeNome">Bem-vindo ao AfriRise!</b><br><span style="font-size:13px">Cria conta para aparecer aqui • </span><span class="badge">🇲🇿 MOÇAMBIQUE</span><br><span style="font-size:12px;color:#0a7a3a;font-weight:bold">From Tete To The World 🌍</span></div>
+</div>
+
 <div class="card">
-<textarea id="texto" placeholder="O que está a acontecer, G-P-A?"></textarea>
-<img id="preview" class="post-img" style="display:none">
-<div class="row">
-<label class="btn2" for="file">📷 Foto</label>
-<input type="file" id="file" accept="image/*" onchange="loadImg(event)">
-<button class="btn" onclick="publicar()">Publicar</button>
+<div style="display:flex;gap:10px;align-items:center"><div class="avatar" style="width:45px;height:45px;font-size:20px">😊</div><input id="miniInput" placeholder="Em que estás a pensar? Partilha a tua ideia..." onclick="document.getElementById('textoPost').focus()"></div>
+<textarea id="textoPost" rows="2" placeholder="Escreve aqui... Ex: Sou de Tete, procuro investidor..."></textarea>
+<select id="categoria"><option>Estudantes</option><option>Empresários</option><option>Emprego</option><option>Investidores</option><option>Artistas</option></select>
+<button class="btn-yellow" onclick="publicar()">PUBLICAR PARA O MUNDO 🌍</button>
+<button class="btn-white" onclick="abrirConta()">✨ Criar Conta Grátis</button>
 </div>
+
+<div class="card"><b style="color:#0a7a3a">📸 Histórias de África</b>
+<div class="stories">
+<div class="story" onclick="alert('Cria a tua história!')">➕ Criar História<br><span style="font-weight:normal">Tu</span></div>
+<div class="story">🇲🇿 Amélia<br><span style="font-weight:normal">Matola</span></div>
+<div class="story">🇳🇬 Chidi<br><span style="font-weight:normal">Lagos</span></div>
+<div class="story">🇬🇧 Sarah<br><span style="font-weight:normal">London</span></div>
+</div></div>
+
+<div class="card"><b style="color:#0a7a3a">🔥 Publicações - Todos</b><div id="feed"></div></div>
+<div class="card" style="text-align:center"><b style="color:#0a7a3a">AFRIRISE CONNECT</b><p style="font-size:13px;color:#555;margin-top:5px">Juntos, subimos mais alto!<br>De Tete para o Mundo 🌍<br>Matola 🇲🇿 • Lagos 🇳🇬 • Londres 🇬🇧 • Lisboa 🇵🇹</p></div>
 </div>
-<div id="feed"></div>
+
+<div id="modal" style="display:none">
+<div id="modalBox">
+<div style="font-size:40px">🌍</div>
+<h2 style="color:#0a7a3a">AfriRise <span style="color:#f5a800">Connect</span></h2>
+<p>Juntos, subimos mais alto!<br>De Tete para o Mundo 🌍</p>
+<h3 style="color:#0a7a3a;margin-top:12px;text-align:left">✨ Criar Conta Grátis</h3>
+<input id="nome" placeholder="Nome completo - Ex: Garicha Patrício Alguineiro">
+<input id="email" placeholder="Email - Ex: milianogaricha@gmail.com">
+<input id="telefone" placeholder="Telefone - Ex: +258842075429">
+<select id="tipo"><option>💼 Empresários</option><option>🎓 Estudantes</option><option>💰 Investidores</option><option>🎨 Artistas</option><option>💼 Procuro Emprego</option></select>
+<input id="senha" type="password" placeholder="Cria uma senha ....">
+<button class="btn-green" onclick="criarConta()">CRIAR MINHA CONTA 🚀</button>
+<button class="btn-white" onclick="entrarVisitante()">Entrar como Visitante 👀</button>
+<p class="small">100% Grátis • Sem pagar nada<br>Matola 🇲🇿 • Lagos 🇳🇬 • Londres 🇬🇧 • Lisboa 🇵🇹</p>
+<button onclick="fecharConta()" style="border:none;background:none;color:#888;margin-top:8px">Fechar ✕</button>
+</div>
 </div>
 
 <script>
-let nome = localStorage.getItem('afri_nome') || 'G-P-A';
-let posts = JSON.parse(localStorage.getItem('afri_posts') || '[]');
-let imgBase64 = '';
-
-document.getElementById('userLabel').innerText = nome;
-document.getElementById('texto').placeholder = `O que está a acontecer, ${nome}?`;
-
-function trocarNome(){
- let n = prompt('Qual teu nome?', nome);
- if(n){ nome=n; localStorage.setItem('afri_nome', n); document.getElementById('userLabel').innerText=n; location.reload(); }
+// GUARDA TUDO - igual ao Tiiny, mas no GitHub não expira!
+let user = JSON.parse(localStorage.getItem('afririse_user') || 'null');
+let posts = JSON.parse(localStorage.getItem('afririse_posts') || '[]');
+if(posts.length===0){
+  posts=[{nome:'G-P-A',cidade:'Tete, Moçambique',texto:'Peço trabalho',cat:'Emprego',likes:0}];
 }
 
-function loadImg(e){
- let f=e.target.files[0];
- if(!f)return;
- let r=new FileReader();
- r.onload=()=>{ imgBase64=r.result; document.getElementById('preview').src=imgBase64; document.getElementById('preview').style.display='block'; }
- r.readAsDataURL(f);
+function mostrarUser(){
+  if(user){
+    document.getElementById('welcomeNome').innerText='Olá, '+user.nome.split(' ')[0]+'! Bem-vindo ao AfriRise!';
+    document.getElementById('avatarLetra').innerText=user.nome.charAt(0).toUpperCase();
+  }
 }
-
-function publicar(){
- let t=document.getElementById('texto').value.trim();
- if(!t && !imgBase64) return;
- let p={id:Date.now(), nome:nome, texto:t, img:imgBase64, likes:0, liked:false, time:'agora'};
- posts.unshift(p);
- salvar();
- document.getElementById('texto').value='';
- document.getElementById('preview').style.display='none';
- imgBase64='';
-}
-
-function salvar(){
- localStorage.setItem('afri_posts', JSON.stringify(posts));
- render();
-}
-
-function like(id){
- let p=posts.find(x=>x.id===id);
- if(p.liked){ p.likes--; p.liked=false; } else { p.likes++; p.liked=true; }
- salvar();
-}
-
-function del(id){
- if(!confirm('Apagar?'))return;
- posts=posts.filter(x=>x.id!==id);
- salvar();
-}
-
 function render(){
- let f=document.getElementById('feed');
- f.innerHTML='';
- posts.forEach(p=>{
-  let d=document.createElement('div');
-  d.className='card post';
-  d.innerHTML=`
-  <div class="post-head">
-   <div class="avatar">${p.nome[0].toUpperCase()}</div>
-   <div><b>${p.nome}</b><br><span class="small">${p.time}</span></div>
-   <span style="margin-left:auto" onclick="del(${p.id})">...</span>
-  </div>
-  ${p.texto?`<p style="font-size:16px;line-height:1.4">${p.texto}</p>`:''}
-  ${p.img?`<img src="${p.img}" class="post-img">`:''}
-  <div class="actions">
-   <button onclick="like(${p.id})" class="${p.liked?'liked':''}">❤️ ${p.likes>0?p.likes:''} Like</button>
-   <button>💬 Comentar</button>
-   <button>↗️ Partilhar</button>
-  </div>`;
-  f.appendChild(d);
- });
+  let feed=document.getElementById('feed');
+  if(posts.length===0){ feed.innerHTML='<p style="color:#888;margin-top:10px">Ainda não há publicações. Sê o primeiro!</p>'; return; }
+  feed.innerHTML=posts.map((p,i)=>`
+  <div class="post">
+    <div class="post-top"><div class="avatar" style="width:40px;height:40px;font-size:18px">${p.nome.charAt(0)}</div><div><b>${p.nome}</b><br><span style="font-size:12px;color:#888">${p.cidade} • ${p.cat}</span></div></div>
+    <p style="margin-top:8px">${p.texto}</p>
+    <div class="actions"><button onclick="curtir(${i})">❤️ Like ${p.likes}</button><button onclick="alert('Escreve nos comentários em breve!')">💬 Comentar</button><button onclick="alert('Partilhado! From Tete To The World!')">↗️ Partilhar</button><button onclick="apagar(${i})">🗑️</button></div>
+  </div>`).join('');
 }
-render();
+function publicar(){
+  let t=document.getElementById('textoPost').value.trim();
+  if(!t){ alert('Escreve alguma coisa primeiro!'); return; }
+  let nome=user?user.nome:'G-P-A';
+  posts.unshift({nome:nome,cidade:'Tete, Moçambique',texto:t,cat:document.getElementById('categoria').value,likes:0});
+  localStorage.setItem('afririse_posts',JSON.stringify(posts));
+  document.getElementById('textoPost').value='';
+  render(); alert('Publicado! From Tete To The World! 🌍');
+}
+function curtir(i){ posts[i].likes++; localStorage.setItem('afririse_posts',JSON.stringify(posts)); render(); }
+function apagar(i){ if(confirm('Apagar este post?')){ posts.splice(i,1); localStorage.setItem('afririse_posts',JSON.stringify(posts)); render(); } }
+function abrirConta(){ document.getElementById('modal').style.display='flex'; }
+function fecharConta(){ document.getElementById('modal').style.display='none'; }
+function criarConta(){
+  let nome=document.getElementById('nome').value.trim();
+  let email=document.getElementById('email').value.trim();
+  let tel=document.getElementById('telefone').value.trim();
+  if(!nome||!email){ alert('Preenche nome e email, CEO!'); return; }
+  user={nome:nome,email:email,telefone:tel,tipo:document.getElementById('tipo').value};
+  localStorage.setItem('afririse_user',JSON.stringify(user));
+  mostrarUser(); fecharConta(); alert('Conta criada! Bem-vindo, '+nome+'! From Tete To The World! 🎉');
+}
+function entrarVisitante(){ fecharConta(); alert('Entraste como Visitante! Podes ver e publicar!'); }
+mostrarUser(); render();
+// Mostra o modal da conta ao abrir, como no Tiiny
+if(!user){ setTimeout(abrirConta,800); }
 </script>
 </body>
 </html>
