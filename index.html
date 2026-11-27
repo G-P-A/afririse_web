@@ -151,4 +151,127 @@ textarea{border-radius:15px}
 </div>
 </div>
 
-<div class="card" style="text-align:center"><b style="color:#0a7a3a">AFRIRISE CONNECT</b><p style="font-size:13px;color:#555;margin-top:5px">Juntos, subimos mais alto!<br>Matola 🇲🇿 • Lagos 🇳🇬 • Londres 🇬🇧 • Lisboa 🇵🇹</p></
+<div class="card" style="text-align:center"><b style="color:#0a7a3a">AFRIRISE CONNECT</b><p style="font-size:13px;color:#555;margin-top:5px">Juntos, subimos mais alto!<br>Matola 🇲🇿 • Lagos 🇳🇬 • Londres 🇬🇧 • Lisboa 🇵🇹</p></div>
+</div>
+
+<div id="modal"><div id="modalBox">
+<div style="font-size:40px">🌍</div><h2 style="color:#0a7a3a">AfriRise <span style="color:#f5a800">Connect</span></h2><p id="modalTitulo">Juntos, subimos mais alto!</p>
+<h3 id="modalSub" style="color:#0a7a3a;margin-top:12px;text-align:left">✨ Criar Conta Grátis</h3>
+<input id="nome" placeholder="Nome completo - Ex: Garicha Patrício Alguineiro">
+<input id="email" placeholder="Email - Ex: milianogaricha@gmail.com">
+<input id="telefone" placeholder="Telefone - Ex: +258842075429">
+<select id="tipo"><option>💼 Empresários</option><option>🎓 Estudantes</option><option>💰 Investidores</option><option>🏢 Organizações</option><option>💼 Procuro Emprego</option><option>🎨 Artistas</option></select>
+<input id="senha" type="password" placeholder="Cria uma senha ....">
+<button id="btnSalvarConta" class="btn-green" onclick="criarConta()">CRIAR MINHA CONTA 🚀</button>
+<button class="btn-white" onclick="entrarVisitante()">Entrar como Visitante 👀</button>
+<p class="small">100% Grátis • Sem pagar nada<br>Matola 🇲🇿 • Lagos 🇳🇬 • Londres 🇬🇧 • Lisboa 🇵🇹</p>
+<button onclick="fecharConta()" style="border:none;background:none;color:#888;margin-top:8px">Fechar ✕</button>
+</div></div>
+
+<script>
+let user = JSON.parse(localStorage.getItem('afririse_user') || 'null');
+let posts = JSON.parse(localStorage.getItem('afririse_posts') || '[]');
+if(posts.length===0){ posts=[{nome:'G-P-A',cidade:'Tete, Moçambique',texto:'Peço trabalho',cat:'Emprego',likes:0}]; }
+let chatAtual='';
+function mudarAba(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+  var pg=document.getElementById('page-'+id);
+  if(pg) pg.classList.add('show');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  window.scrollTo(0,0);
+  if(id==='profile') atualizarProfile();
+}
+function atualizarProfile(){
+  if(!user){ document.getElementById('profileNome').innerText='Visitante'; document.getElementById('profileEmail').innerText='Cria conta para veres o teu perfil'; document.getElementById('profileTel').innerText=''; return; }
+  document.getElementById('profileNome').innerText=user.nome;
+  document.getElementById('profileEmail').innerText=user.email||'';
+  document.getElementById('profileTel').innerText=user.telefone||'';
+  document.getElementById('profileTipo').innerText=user.tipo||'';
+  let foto=user.foto||'';
+  if(foto){
+    document.getElementById('profileLetra').innerHTML='<img src="'+foto+'">';
+    document.getElementById('avatarLetra').innerHTML='<img src="'+foto+'">';
+  } else {
+    document.getElementById('profileLetra').innerText=user.nome.charAt(0).toUpperCase();
+    document.getElementById('avatarLetra').innerText=user.nome.charAt(0).toUpperCase();
+  }
+  document.getElementById('profilePosts').innerText=posts.length+' publicações';
+}
+function mudarFoto(event){
+  let file=event.target.files[0]; if(!file) return;
+  let reader=new FileReader();
+  reader.onload=function(e){
+    if(!user){ user={nome:'Garicha P. Alguineiro',email:'milianogaricha@gmail.com',telefone:'842075429',tipo:'💼 Empresários'}; }
+    user.foto=e.target.result;
+    localStorage.setItem('afririse_user',JSON.stringify(user));
+    atualizarProfile();
+    alert('Foto do perfil mudada! 📸✅');
+  };
+  reader.readAsDataURL(file);
+}
+function entrarComunidade(nome){ alert('Entraste na comunidade: '+nome+'! 🎉'); document.getElementById('textoPost').value='Olá comunidade '+nome+'! Sou de Tete! '; mudarAba('home',document.querySelector('nav button')); }
+function abrirChat(nome,foto){
+  mudarAba('mensagens',document.querySelectorAll('nav button')[3]);
+  chatAtual=nome;
+  document.getElementById('chatBox').style.display='block';
+  document.getElementById('chatNome').innerText=nome;
+  document.getElementById('chatFoto').src=foto;
+  document.getElementById('chatMsgs').innerHTML='<div class="chat-msg"><b>'+nome+':</b> Olá! Vi o teu post! 👋</div><div class="chat-msg"><b>'+nome+':</b> Sou de '+ (nome==='Amélia'?'Matola':nome==='Chidi'?'Lagos':'Londres') +'! Quero falar contigo!</div>';
+  setTimeout(()=>{ window.scrollTo(0,document.getElementById('chatBox').offsetTop); },100);
+}
+function fecharChat(){ document.getElementById('chatBox').style.display='none'; }
+function enviarChat(){
+  let v=document.getElementById('chatInput').value.trim(); if(!v) return;
+  document.getElementById('chatMsgs').innerHTML+='<div class="chat-msg chat-me"><b>Tu:</b> '+v+'</div>';
+  document.getElementById('chatInput').value='';
+  setTimeout(()=>{ document.getElementById('chatMsgs').innerHTML+='<div class="chat-msg"><b>'+chatAtual+':</b> Boa! Vou responder já! 👍</div>'; },800);
+}
+function mostrarUser(){
+  if(user){
+    document.getElementById('welcomeNome').innerText='Olá, '+user.nome.split(' ')[0]+'! Bem-vindo ao AfriRise!';
+    if(user.foto){ document.getElementById('avatarLetra').innerHTML='<img src="'+user.foto+'">'; }
+    else { document.getElementById('avatarLetra').innerText=user.nome.charAt(0).toUpperCase(); }
+  }
+}
+function render(){
+  let feed=document.getElementById('feed');
+  feed.innerHTML=posts.map((p,i)=>`<div class="post"><div style="display:flex;gap:10px;align-items:center"><div class="avatar-letra" style="width:40px;height:40px;font-size:18px">${p.nome.charAt(0)}</div><div><b>${p.nome}</b><br><span style="font-size:12px;color:#888">${p.cidade} • ${p.cat}</span></div></div><p style="margin-top:8px">${p.texto}</p><div class="actions"><button onclick="curtir(${i})">❤️ Like ${p.likes}</button><button onclick="alert('Comenta em breve!')">💬 Comentar</button><button onclick="alert('Partilhado!')">↗️ Partilhar</button><button onclick="apagar(${i})">🗑️</button></div></div>`).join('');
+}
+function publicar(){ let t=document.getElementById('textoPost').value.trim(); if(!t){ alert('Escreve alguma coisa!'); return; } posts.unshift({nome:user?user.nome:'G-P-A',cidade:'Tete, Moçambique',texto:t,cat:document.getElementById('categoria').value,likes:0}); localStorage.setItem('afririse_posts',JSON.stringify(posts)); document.getElementById('textoPost').value=''; render(); alert('Publicado! 🌍'); }
+function curtir(i){ posts[i].likes++; localStorage.setItem('afririse_posts',JSON.stringify(posts)); render(); }
+function apagar(i){ if(confirm('Apagar?')){ posts.splice(i,1); localStorage.setItem('afririse_posts',JSON.stringify(posts)); render(); } }
+function abrirConta(){
+  document.getElementById('modalTitulo').innerText='Juntos, subimos mais alto!';
+  document.getElementById('modalSub').innerText='✨ Criar Conta Grátis';
+  document.getElementById('btnSalvarConta').innerText='CRIAR MINHA CONTA 🚀';
+  document.getElementById('modal').style.display='flex';
+}
+function editarPerfil(){
+  if(!user){ alert('Cria conta primeiro!'); abrirConta(); return; }
+  document.getElementById('modalTitulo').innerText='Edita os teus dados e guarda!';
+  document.getElementById('modalSub').innerText='✏️ Editar Perfil';
+  document.getElementById('btnSalvarConta').innerText='GUARDAR MUDANÇAS ✅';
+  document.getElementById('nome').value=user.nome;
+  document.getElementById('email').value=user.email||'';
+  document.getElementById('telefone').value=user.telefone||'';
+  document.getElementById('tipo').value=user.tipo||'💼 Empresários';
+  document.getElementById('modal').style.display='flex';
+}
+function fecharConta(){ document.getElementById('modal').style.display='none'; }
+function criarConta(){
+  let nome=document.getElementById('nome').value.trim(); let email=document.getElementById('email').value.trim();
+  if(!nome||!email){ alert('Preenche nome e email!'); return; }
+  let fotoAntiga=user?user.foto:'';
+  user={nome:nome,email:email,telefone:document.getElementById('telefone').value,tipo:document.getElementById('tipo').value,foto:fotoAntiga};
+  localStorage.setItem('afririse_user',JSON.stringify(user));
+  mostrarUser(); atualizarProfile(); fecharConta();
+  alert('Perfil guardado! Bem-vindo, '+nome+'! ✅');
+}
+function entrarVisitante(){ fecharConta(); alert('Entraste como Visitante!'); }
+function sairConta(){ if(confirm('Queres sair da conta?')){ localStorage.removeItem('afririse_user'); user=null; alert('Saíste da conta!'); location.reload(); } }
+mostrarUser(); render(); atualizarProfile();
+if(!user){ setTimeout(abrirConta,600); }
+</script>
+</body>
+</html>
