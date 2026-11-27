@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AfriRise Connect - Tete Moçambique | Empregos, Bolsas, Negócios</title>
-<meta name="description" content="AfriRise Connect - A rede social de Moçambique e África. Encontra empregos em Tete, bolsas de estudo, investidores, empresários e comunidades. Junta-te a nós!">
-<meta name="keywords" content="AfriRise Connect, Tete, Moçambique, empregos Tete, bolsas de estudo Moçambique, empresários Moçambique, AfriRise">
+<meta name="description" content="AfriRise Connect - A rede social de Moçambique e África. Encontra empregos em Tete, bolsas de estudo, investidores, empresários e comunidades.">
+<meta name="keywords" content="AfriRise Connect, Tete, Moçambique, empregos Tete, bolsas Moçambique, empresários Moçambique">
 <meta name="author" content="Garicha Patrício Alguineiro">
 <meta property="og:title" content="AfriRise Connect - Juntos, subimos mais alto!">
 <meta property="og:description" content="Empregos, Bolsas, Negócios e Comunidades em Tete, Moçambique e África!">
@@ -36,27 +36,23 @@ textarea{border-radius:15px}
 .btn-white{background:#fff;color:#0a7a3a;border:2px solid #0a7a3a;width:100%;padding:12px;border-radius:25px;font-weight:900;font-size:16px;margin-top:10px;cursor:pointer}
 .btn-red{background:#ff3b30;color:#fff;border:none;width:100%;padding:12px;border-radius:25px;font-weight:900;font-size:15px;margin-top:10px;cursor:pointer}
 .stories{display:flex;gap:10px;overflow-x:auto;margin-top:12px}
-.story{min-width:95px;height:150px;border-radius:15px;background:linear-gradient(180deg,#0a7a3a,#f5a800);color:#fff;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;font-weight:bold;font-size:13px;cursor:pointer;background-size:cover;background-position:center;position:relative}
+.story{min-width:95px;height:150px;border-radius:15px;background:linear-gradient(180deg,#0a7a3a,#f5a800);color:#fff;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;font-weight:bold;font-size:13px;cursor:pointer;background-size:cover;background-position:center}
 .post{border-top:1px solid #eee;padding-top:12px;margin-top:12px}
 .actions{display:flex;justify-content:space-around;margin-top:10px;border-top:1px solid #eee;padding-top:8px}
 .actions button{border:none;background:none;font-size:14px;cursor:pointer}
 .item{display:flex;gap:12px;align-items:center;background:#f9f9f9;border-radius:12px;padding:12px;margin-top:10px;cursor:pointer;border:1px solid #eee}
 .item b{font-size:15px}.item p{font-size:13px;color:#777}
-#modal,#detalhe,#historiaModal,#politicaModal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:99;padding:15px}
-#modalBox,#detalheBox,#historiaBox,#politicaBox{background:#fff;width:100%;max-width:420px;border-radius:20px;padding:20px;text-align:center;max-height:90vh;overflow:auto}
+#modal,#detalhe,#historiaModal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:99;padding:15px}
+#modalBox,#detalheBox,#historiaBox{background:#fff;width:100%;max-width:420px;border-radius:20px;padding:20px;text-align:center;max-height:90vh;overflow:auto}
 .page{display:none}.page.show{display:block}
 .chat-msg{background:#eafff0;padding:10px 14px;border-radius:15px;margin-top:8px;max-width:85%;font-size:14px}
 .chat-me{background:#FFD700;margin-left:auto;text-align:right}
 .small{font-size:12px;color:#888;margin-top:10px}
 #previewHistoria{width:100%;height:180px;border-radius:15px;background:#eee;display:none;object-fit:cover;margin-top:10px}
-.regras{background:#fff3cd;border:2px solid #f5a800;border-radius:12px;padding:12px;margin-top:10px;text-align:left;font-size:13px;line-height:1.6}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">🌍 AfriRise <span>Connect</span></div>
-<div class="lang"><button class="on">PT 🇲🇿</button> <button class="off" onclick="abrirDetalhe('English','O AfriRise vai ter versão em Inglês muito em breve! 🇬🇧','OK','info')">EN 🇬🇧</button></div>
-</header>
+<header><div class="logo">🌍 AfriRise <span>Connect</span></div><div class="lang"><button class="on">PT 🇲🇿</button> <button class="off" onclick="abrirDetalhe('English','O AfriRise vai ter versão em Inglês muito em breve! 🇬🇧','OK','info')">EN 🇬🇧</button></div></header>
 <nav>
 <button type="button" class="active" onclick="mudarAba('home',this)">🏠</button>
 <button type="button" onclick="mudarAba('explore',this)">🔍</button>
@@ -69,175 +65,40 @@ textarea{border-radius:15px}
 <div class="container">
 <div id="page-home" class="page show">
 <div class="card" style="display:flex;gap:10px;align-items:center"><div class="avatar-letra" id="avatarLetra">G</div><div><b id="welcomeNome">Bem-vindo ao AfriRise!</b><br><span style="font-size:13px">Cria conta para aparecer aqui • </span><span class="badge">🇲🇿 MOÇAMBIQUE</span></div></div>
-<div class="card" style="background:#eafff0;border:2px solid #0a7a3a">
-<b>🛡️ AfriRise é um lugar seguro!</b><p style="font-size:13px;margin-top:5px">Aqui não é permitido pornografia, insultos, ódio, burla ou coisas que não fazem África crescer. Quem publicar isso, a conta é apagada!</p>
-<button class="btn-white" onclick="abrirPolitica()">📜 Ler Política de Privacidade e Regras</button>
-</div>
-<div class="card">
-<div style="display:flex;gap:10px;align-items:center"><div class="avatar-letra" style="width:45px;height:45px;font-size:20px">😊</div><input placeholder="Em que estás a pensar?" onclick="document.getElementById('textoPost').focus()"></div>
-<textarea id="textoPost" rows="2" placeholder="Escreve aqui... Ex: Sou de Tete, procuro investidor..."></textarea>
-<select id="categoria"><option>Estudantes</option><option>Empresários</option><option>Investidores</option><option>Organizações</option><option>Emprego</option><option>Artistas</option></select>
-<button class="btn-yellow" onclick="publicar()">PUBLICAR PARA O MUNDO 🌍</button>
-<button class="btn-white" onclick="abrirConta()">✨ Criar Conta Grátis</button>
-</div>
-<div class="card"><b style="color:#0a7a3a">📸 Histórias de África</b>
-<div class="stories" id="storiesList">
-<div class="story" onclick="abrirCriarHistoria()">➕ Criar História<br><span style="font-weight:normal">Tu</span></div>
-</div>
-<p style="font-size:12px;color:#888;margin-top:8px">Clica em ➕ para criares a tua história!</p>
-</div>
+<div class="card" style="border:2px solid #0a7a3a;background:#eafff0"><b>🛡️ AfriRise é um lugar seguro!</b><p style="font-size:14px;margin-top:6px;color:#333">Aqui não é permitido pornografia, insultos, ódio, burla ou coisas que não fazem África crescer. Quem publicar isso, a conta é apagada!</p><button class="btn-white" onclick="abrirDetalhe('📜 Política de Privacidade e Regras','<b>1. RESPEITO:</b> Não insultes, não odeies.<br><br><b>2. SEGURANÇA:</b> Não publiques pornografia, burla ou mentiras.<br><br><b>3. PRIVACIDADE:</b> Os teus dados (nome, email, telefone) ficam só neste telefone. Não vendemos os teus dados.<br><br><b>4. CONTA APAGADA:</b> Quem quebrar as regras, a conta é apagada.<br><br><b>Contacto:</b> milianogaricha@gmail.com<br>AfriRise Connect - Tete, Moçambique','OK - Entendi','info')">📜 Ler Política de Privacidade e Regras</button></div>
+<div class="card"><div style="display:flex;gap:10px;align-items:center"><div class="avatar-letra" style="width:45px;height:45px;font-size:20px">😊</div><input placeholder="Em que estás a pensar?" onclick="document.getElementById('textoPost').focus()"></div><textarea id="textoPost" rows="2" placeholder="Escreve aqui... Ex: Sou de Tete, procuro investidor..."></textarea><select id="categoria"><option>Estudantes</option><option>Empresários</option><option>Investidores</option><option>Organizações</option><option>Emprego</option><option>Artistas</option></select><button class="btn-yellow" onclick="publicar()">PUBLICAR PARA O MUNDO 🌍</button><button class="btn-white" onclick="abrirConta()">✨ Criar Conta Grátis</button></div>
+<div class="card"><b style="color:#0a7a3a">📸 Histórias de África</b><div class="stories" id="storiesList"><div class="story" onclick="abrirCriarHistoria()">➕ Criar História<br><span style="font-weight:normal">Tu</span></div></div></div>
 <div class="card"><b style="color:#0a7a3a">🔥 Publicações - Todos</b><div id="feed"></div></div>
 </div>
-<div id="page-explore" class="page">
-<div class="card"><h2>🔍 Explore</h2><p style="margin-top:8px;color:#555">Descobre pessoas de Tete, Moçambique e do mundo!</p>
-<input placeholder="🔍 Pesquisar pessoas, comunidades..." onkeyup="if(event.key==='Enter') abrirDetalhe('Pesquisa','Resultado para: '+this.value,'OK','info')">
-<div class="item" onclick="abrirChat('Amélia','https://i.pravatar.cc/100?img=47')"><img class="avatar" src="https://i.pravatar.cc/100?img=47"><div><b>Amélia - Matola 🇲🇿</b><p>Estudante • Gestão</p></div></div>
-<div class="item" onclick="abrirChat('Chidi','https://i.pravatar.cc/100?img=12')"><img class="avatar" src="https://i.pravatar.cc/100?img=12"><div><b>Chidi - Lagos 🇳🇬</b><p>Empresário • Tech</p></div></div>
-<div class="item" onclick="abrirChat('Sarah','https://i.pravatar.cc/100?img=32')"><img class="avatar" src="https://i.pravatar.cc/100?img=32"><div><b>Sarah - Londres 🇬🇧</b><p>Investidora</p></div></div>
-<div class="item" onclick="abrirChat('Garicha','https://i.pravatar.cc/100?img=68')"><img class="avatar" src="https://i.pravatar.cc/100?img=68"><div><b>Garicha - Tete 🇲🇿</b><p>CEO • AfriRise</p></div></div>
-</div>
-</div>
-<div id="page-comunidades" class="page">
-<div class="card"><h2>👥 Comunidades</h2><p style="color:#555;margin-top:5px">Escolhe a tua comunidade e entra!</p>
-<div class="item" onclick="entrarComunidade('Empresários','💼 Empresários de Tete e Moçambique. Aqui falamos de negócios, vendas, dinheiro e como crescer a tua empresa. Junta-te a 1.2k empresários!')"><div class="avatar-letra" style="background:#f5a800">💼</div><div><b>Empresários</b><p>1.2k membros • Tete, Moçambique</p></div><b style="margin-left:auto;color:#0a7a3a">Entrar ›</b></div>
-<div class="item" onclick="entrarComunidade('Estudantes','🎓 Estudantes de Moçambique e África. Bolsas, exames, trabalhos, ajuda nos estudos. Junta-te a 3.4k estudantes!')"><div class="avatar-letra">🎓</div><div><b>Estudantes</b><p>3.4k membros • Bolsas e estudos</p></div><b style="margin-left:auto;color:#0a7a3a">Entrar ›</b></div>
-<div class="item" onclick="entrarComunidade('Investidores','💰 Investidores de Londres, Lisboa e Lagos que querem investir em projetos em Moçambique. Mostra o teu projeto!')"><div class="avatar-letra" style="background:#000">💰</div><div><b>Investidores</b><p>890 membros • Dinheiro para projetos</p></div><b style="margin-left:auto;color:#0a7a3a">Entrar ›</b></div>
-<div class="item" onclick="entrarComunidade('Organizações','🏢 ONGs, Associações e Organizações que ajudam comunidades em Moçambique.')"><div class="avatar-letra" style="background:#6a00ff">🏢</div><div><b>Organizações</b><p>450 membros • ONGs, Associações</p></div><b style="margin-left:auto;color:#0a7a3a">Entrar ›</b></div>
-<div class="item" onclick="entrarComunidade('Emprego & Trabalho','💼 Vagas de emprego em Tete, Matola e Maputo. Todos os dias novas vagas!')"><div class="avatar-letra" style="background:#ff3b30">💼</div><div><b>Emprego & Trabalho</b><p>2.1k membros • Vagas em Tete</p></div><b style="margin-left:auto;color:#0a7a3a">Entrar ›</b></div>
-<div class="item" onclick="entrarComunidade('Artistas & Cultura','🎨 Música, arte, dança e cultura de Moçambique e África. Mostra o teu talento!')"><div class="avatar-letra" style="background:#ff00aa">🎨</div><div><b>Artistas & Cultura</b><p>780 membros • Música, Arte</p></div><b style="margin-left:auto;color:#0a7a3a">Entrar ›</b></div>
-</div>
-</div>
-<div id="page-mensagens" class="page">
-<div class="card"><h2>💬 Mensagens</h2><p style="color:#777;font-size:13px;margin-top:4px">As tuas conversas</p>
+<div id="page-explore" class="page"><div class="card"><h2>🔍 Explore</h2><p style="margin-top:8px;color:#555">Descobre pessoas de Tete, Moçambique e do mundo!</p><div id="exploreList"></div></div></div>
+<div id="page-comunidades" class="page"><div class="card"><h2>👥 Comunidades</h2>
+<div class="item" onclick="entrarComunidade('Empresários','💼 Empresários de Tete e Moçambique. Aqui falamos de negócios, vendas, dinheiro e como crescer a tua empresa. Junta-te a 1.2k empresários!')"><div class="avatar-letra" style="background:#f5a800">💼</div><div><b>Empresários</b><p>1.2k membros • Tete</p></div><b style="margin-left:auto;color:#0a7a3a">Entrar ›</b></div>
+<div class="item" onclick="entrarComunidade('Estudantes','🎓 Estudantes de Moçambique e África. Bolsas, exames, ajuda nos estudos. Junta-te a 3.4k estudantes!')"><div class="avatar-letra">🎓</div><div><b>Estudantes</b><p>3.4k membros</p></div><b style="margin-left:auto;color:#0a7a3a">Entrar ›</b></div>
+<div class="item" onclick="entrarComunidade('Investidores','💰 Investidores de Londres, Lisboa e Lagos que querem investir em Moçambique.')"><div class="avatar-letra" style="background:#000">💰</div><div><b>Investidores</b><p>890 membros</p></div><b style="margin-left:auto;color:#0a7a3a">Entrar ›</b></div>
+<div class="item" onclick="entrarComunidade('Organizações','🏢 ONGs, Associações e Organizações que ajudam comunidades.')"><div class="avatar-letra" style="background:#6a00ff">🏢</div><div><b>Organizações</b><p>450 membros</p></div><b style="margin-left:auto;color:#0a7a3a">Entrar ›</b></div>
+<div class="item" onclick="entrarComunidade('Emprego & Trabalho','💼 Vagas em Tete, Matola e Maputo.')"><div class="avatar-letra" style="background:#ff3b30">💼</div><div><b>Emprego & Trabalho</b><p>2.1k membros</p></div><b style="margin-left:auto;color:#0a7a3a">Entrar ›</b></div>
+<div class="item" onclick="entrarComunidade('Artistas & Cultura','🎨 Música, arte, dança e cultura de Moçambique.')"><div class="avatar-letra" style="background:#ff00aa">🎨</div><div><b>Artistas & Cultura</b><p>780 membros</p></div><b style="margin-left:auto;color:#0a7a3a">Entrar ›</b></div>
+</div></div>
+<div id="page-mensagens" class="page"><div class="card"><h2>💬 Mensagens</h2>
 <div class="item" onclick="abrirChat('Amélia','https://i.pravatar.cc/100?img=47')"><img class="avatar" src="https://i.pravatar.cc/100?img=47"><div><b>Amélia</b><p>Olá, vi o teu post! 👋</p></div><span style="margin-left:auto;color:#0a7a3a;font-size:20px">●</span></div>
 <div class="item" onclick="abrirChat('Chidi','https://i.pravatar.cc/100?img=12')"><img class="avatar" src="https://i.pravatar.cc/100?img=12"><div><b>Chidi</b><p>Quero investir no teu projeto!</p></div><span style="margin-left:auto;color:#0a7a3a;font-size:20px">●</span></div>
 <div class="item" onclick="abrirChat('Sarah','https://i.pravatar.cc/100?img=32')"><img class="avatar" src="https://i.pravatar.cc/100?img=32"><div><b>Sarah</b><p>Vamos falar sobre Tete?</p></div></div>
-</div>
-<div id="chatBox" class="card" style="display:none">
-<div style="display:flex;gap:10px;align-items:center"><button onclick="fecharChat()" style="border:none;background:none;font-size:20px">⬅️</button><img id="chatFoto" class="avatar" src=""><div><b id="chatNome">Nome</b><p style="font-size:12px;color:#0a7a3a">● Online</p></div></div>
-<div id="chatMsgs"></div>
-<input id="chatInput" placeholder="Escreve uma mensagem..." onkeyup="if(event.key==='Enter') enviarChat()">
-<button class="btn-green" onclick="enviarChat()">Enviar 💬</button>
-</div>
-</div>
-<div id="page-eventos" class="page">
-<div class="card"><h2>📅 Eventos</h2>
-<div class="item" onclick="abrirDetalhe('Feira de Emprego - Tete','📅 Sábado • 10h • Tete<br><br>Vem conhecer empresas de Tete! Traz o teu CV! Entrada grátis!<br><br>📍 Local: Centro de Tete<br>👥 200 pessoas vão','Quero Ir ✅','evento')"><div class="avatar-letra" style="background:#f5a800">📅</div><div><b>Feira de Emprego - Tete</b><p>Sábado • 10h • Tete</p></div><b style="margin-left:auto">Ver ›</b></div>
-<div class="item" onclick="abrirDetalhe('Encontro de Empresários','🤝 Domingo • 15h • Online<br><br>Encontro de empresários de Moçambique e Nigéria. Vamos falar de negócios e parcerias!<br><br>📍 Local: Online - Link no grupo','Entrar no Encontro','evento')"><div class="avatar-letra">🤝</div><div><b>Encontro de Empresários</b><p>Domingo • 15h • Online</p></div><b style="margin-left:auto">Ver ›</b></div>
+</div><div id="chatBox" class="card" style="display:none"><div style="display:flex;gap:10px;align-items:center"><button onclick="fecharChat()" style="border:none;background:none;font-size:20px">⬅️</button><img id="chatFoto" class="avatar" src=""><div><b id="chatNome">Nome</b><p style="font-size:12px;color:#0a7a3a">● Online</p></div></div><div id="chatMsgs"></div><input id="chatInput" placeholder="Escreve uma mensagem..." onkeyup="if(event.key==='Enter') enviarChat()"><button class="btn-green" onclick="enviarChat()">Enviar 💬</button></div></div>
+<div id="page-eventos" class="page"><div class="card"><h2>📅 Eventos</h2>
+<div class="item" onclick="abrirDetalhe('Feira de Emprego - Tete','📅 Sábado • 10h • Tete<br><br>Vem conhecer empresas de Tete! Traz o teu CV! Entrada grátis!<br><br>📍 Local: Centro de Tete','Quero Ir ✅','evento')"><div class="avatar-letra" style="background:#f5a800">📅</div><div><b>Feira de Emprego - Tete</b><p>Sábado • 10h • Tete</p></div><b style="margin-left:auto">Ver ›</b></div>
+<div class="item" onclick="abrirDetalhe('Encontro de Empresários','🤝 Domingo • 15h • Online<br><br>Encontro de empresários de Moçambique e Nigéria.','Entrar no Encontro','evento')"><div class="avatar-letra">🤝</div><div><b>Encontro de Empresários</b><p>Domingo • 15h • Online</p></div><b style="margin-left:auto">Ver ›</b></div>
 </div></div>
-<div id="page-oport" class="page">
-<div class="card" style="background:#eafff0;border:2px solid #0a7a3a">
-<h2>📋 Minhas Candidaturas</h2>
-<p id="contadorCandidaturas" style="color:#555;margin-top:5px">Ainda não te candidataste a nada.</p>
-<button class="btn-green" onclick="verCandidaturas()">📋 VER QUEM SE CANDIDATOU</button>
-<p style="font-size:12px;color:#888;margin-top:8px">Aqui ficam guardadas todas as candidaturas feitas neste telefone!</p>
-</div>
-<div class="card"><h2>💰 Oportunidades</h2>
-<div class="item" onclick="abrirDetalhe('Vaga: Assistente - Tete','💼 Vaga: Assistente<br><br>💰 Salário: 15.000 MT<br>📍 Local: Tete<br>📅 Horário: 8h às 17h<br><br>Precisamos de alguém que saiba usar telefone e falar bem português.','Candidatar-me ✅','oport')"><div class="avatar-letra" style="background:#ff3b30">💼</div><div><b>Vaga: Assistente - Tete</b><p>15.000 MT • Candidata-te!</p></div><b style="margin-left:auto">Ver ›</b></div>
-<div class="item" onclick="abrirDetalhe('Bolsa de Estudo - Lisboa','🎓 Bolsa de Estudo - Lisboa<br><br>💰 100% paga - Voo + Casa + Estudos<br>📍 Lisboa, Portugal<br><br>Para estudantes de Moçambique com boas notas.','Candidatar-me ✅','oport')"><div class="avatar-letra">🎓</div><div><b>Bolsa de Estudo - Lisboa</b><p>100% paga • Inscrições abertas</p></div><b style="margin-left:auto">Ver ›</b></div>
+<div id="page-oport" class="page"><div class="card" style="background:#eafff0;border:2px solid #0a7a3a"><h2>📋 Minhas Candidaturas</h2><p id="contadorCandidaturas" style="color:#555;margin-top:5px">Ainda não te candidataste a nada.</p><button class="btn-green" onclick="verCandidaturas()">📋 VER QUEM SE CANDIDATOU</button></div><div class="card"><h2>💰 Oportunidades</h2>
+<div class="item" onclick="abrirDetalhe('Vaga: Assistente - Tete','💼 Vaga: Assistente<br><br>💰 Salário: 15.000 MT<br>📍 Local: Tete<br>📅 Horário: 8h às 17h','Candidatar-me ✅','oport')"><div class="avatar-letra" style="background:#ff3b30">💼</div><div><b>Vaga: Assistente - Tete</b><p>15.000 MT • Candidata-te!</p></div><b style="margin-left:auto">Ver ›</b></div>
+<div class="item" onclick="abrirDetalhe('Bolsa de Estudo - Lisboa','🎓 Bolsa de Estudo - Lisboa<br><br>💰 100% paga - Voo + Casa + Estudos<br>📍 Lisboa, Portugal','Candidatar-me ✅','oport')"><div class="avatar-letra">🎓</div><div><b>Bolsa de Estudo - Lisboa</b><p>100% paga • Inscrições abertas</p></div><b style="margin-left:auto">Ver ›</b></div>
 <div class="item" onclick="abrirDetalhe('Investimento: Projeto Tete','💰 Investimento Disponível<br><br>💰 Valor: 50.000 MT<br>📍 Para projetos em Tete','Mostrar Meu Projeto 🚀','oport')"><div class="avatar-letra" style="background:#000">💰</div><div><b>Investimento: Projeto Tete</b><p>50.000 MT disponíveis</p></div><b style="margin-left:auto">Ver ›</b></div>
 </div></div>
-<div id="page-profile" class="page">
-<div class="card" style="text-align:center">
-<div class="avatar-big" id="profileLetra" onclick="document.getElementById('inputFoto').click()">G</div>
-<p style="font-size:12px;color:#0a7a3a;font-weight:bold;margin-top:-5px">👆 Clica na foto para mudar</p>
-<input type="file" id="inputFoto" accept="image/*" style="display:none" onchange="mudarFoto(event)">
-<button class="btn-green" onclick="document.getElementById('inputFoto').click()">📷 Mudar Foto do Perfil</button>
-<h2 id="profileNome" style="margin-top:12px">Garicha Patrício Alguineiro</h2>
-<p id="profileTipo" style="color:#0a7a3a;font-weight:bold;margin-top:4px">💼 Empresários</p>
-<p id="profileEmail" style="color:#555;margin-top:6px">milianogaricha@gmail.com</p>
-<p id="profileTel" style="color:#555">+258842075429</p>
-<span class="badge">🇲🇿 MOÇAMBIQUE • Tete</span>
-<button class="btn-yellow" onclick="editarPerfil()">✏️ Editar Perfil</button>
-<button class="btn-white" onclick="abrirConta()">➕ Criar Outra Conta</button>
-<button class="btn-red" onclick="sairConta()">🚪 Sair da Conta</button>
+<div id="page-profile" class="page"><div class="card" style="text-align:center"><div class="avatar-big" id="profileLetra" onclick="document.getElementById('inputFoto').click()">G</div><p style="font-size:12px;color:#0a7a3a;font-weight:bold;margin-top:-5px">👆 Clica na foto para mudar</p><input type="file" id="inputFoto" accept="image/*" style="display:none" onchange="mudarFoto(event)"><button class="btn-green" onclick="document.getElementById('inputFoto').click()">📷 Mudar Foto do Perfil</button><h2 id="profileNome" style="margin-top:12px">Garicha Patrício Alguineiro</h2><p id="profileTipo" style="color:#0a7a3a;font-weight:bold;margin-top:4px">💼 Empresários</p><p id="profileEmail" style="color:#555;margin-top:6px">milianogaricha@gmail.com</p><p id="profileTel" style="color:#555">+258842075429</p><span class="badge">🇲🇿 MOÇAMBIQUE • Tete</span><button class="btn-yellow" onclick="editarPerfil()">✏️ Editar Perfil</button><button class="btn-white" onclick="abrirConta()">➕ Criar Outra Conta</button><button class="btn-red" onclick="sairConta()">🚪 Sair da Conta</button></div><div class="card"><h3>📊 O Teu Perfil</h3><div class="item"><div><b>📝 Publicações</b><p id="profilePosts">0 publicações</p></div></div><div class="item" onclick="verCandidaturas()"><div><b>📋 Candidaturas</b><p id="profileCandidaturas">0 candidaturas</p></div><b style="margin-left:auto">Ver ›</b></div><div class="item"><div><b>👥 Comunidades</b><p>Empresários • Estudantes</p></div></div><div class="item"><div><b>📍 Localização</b><p>Tete, Moçambique</p></div></div></div></div>
+<div class="card" style="text-align:center"><b style="color:#0a7a3a">AFRIRISE CONNECT</b><p style="font-size:13px;color:#555;margin-top:5px">Juntos, subimos mais alto!<br>Matola 🇲🇿 • Lagos 🇳🇬 • Londres 🇬🇧 • Lisboa 🇵🇹<br><a href="#" onclick="abrirDetalhe('📜 Política de Privacidade e Regras','<b>1. RESPEITO:</b> Não insultes.<br><br><b>2. SEGURANÇA:</b> Sem pornografia, burla ou mentiras.<br><br><b>3. PRIVACIDADE:</b> Os teus dados ficam só neste telefone.<br><br><b>Contacto:</b> milianogaricha@gmail.com','OK','info');return false;" style="color:#0a7a3a">📜 Política de Privacidade</a></p></div>
 </div>
-<div class="card"><h3>📊 O Teu Perfil</h3>
-<div class="item"><div><b>📝 Publicações</b><p id="profilePosts">0 publicações</p></div></div>
-<div class="item" onclick="verCandidaturas()"><div><b>📋 Candidaturas</b><p id="profileCandidaturas">0 candidaturas</p></div><b style="margin-left:auto">Ver ›</b></div>
-<div class="item"><div><b>👥 Comunidades</b><p>Empresários • Estudantes</p></div></div>
-<div class="item"><div><b>📍 Localização</b><p>Tete, Moçambique</p></div></div>
-</div>
-<div class="card"><h3>🛡️ Segurança e Privacidade</h3>
-<div class="item" onclick="abrirPolitica()"><div><b>📜 Política de Privacidade</b><p>Lê como protegemos os teus dados</p></div><b style="margin-left:auto">Ver ›</b></div>
-<div class="item" onclick="abrirDetalhe('🚩 Denunciar','Viste algo mau? Pornografia, insultos, burla?<br><br>Carrega em Denunciar numa publicação e a equipa do AfriRise vai ver e apagar!<br><br>📧 Podes também escrever para: milianogaricha@gmail.com','Entendi','info')"><div><b>🚩 Como Denunciar</b><p>Ajuda-nos a manter o AfriRise limpo</p></div><b style="margin-left:auto">Ver ›</b></div>
-</div>
-</div>
-<div class="card" style="text-align:center"><b style="color:#0a7a3a">AFRIRISE CONNECT</b><p style="font-size:13px;color:#555;margin-top:5px">Juntos, subimos mais alto!<br>Matola 🇲🇿 • Lagos 🇳🇬 • Londres 🇬🇧 • Lisboa 🇵🇹</p>
-<button class="btn-white" onclick="abrirPolitica()">📜 Política de Privacidade</button>
-</div>
-</div>
-<div id="modal"><div id="modalBox">
-<div style="font-size:40px">🌍</div><h2 style="color:#0a7a3a">AfriRise <span style="color:#f5a800">Connect</span></h2><p id="modalTitulo">Juntos, subimos mais alto!</p>
-<h3 id="modalSub" style="color:#0a7a3a;margin-top:12px;text-align:left">✨ Criar Conta Grátis</h3>
-<input id="nome" placeholder="Nome completo">
-<input id="email" placeholder="Email">
-<input id="telefone" placeholder="Telefone">
-<select id="tipo"><option>💼 Empresários</option><option>🎓 Estudantes</option><option>💰 Investidores</option><option>🏢 Organizações</option><option>💼 Procuro Emprego</option><option>🎨 Artistas</option></select>
-<input id="senha" type="password" placeholder="Cria uma senha ....">
-<div class="regras">
-<label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="aceitoRegras" style="width:20px;margin-top:0"> <span>Eu li e aceito a <b style="color:#0a7a3a" onclick="abrirPolitica()">📜 Política de Privacidade e Regras</b>. Prometo NÃO publicar pornografia, insultos, ódio ou burla. Quero fazer África crescer! 🇲🇿</span></label>
-</div>
-<button id="btnSalvarConta" class="btn-green" onclick="criarConta()">CRIAR MINHA CONTA 🚀</button>
-<button class="btn-white" onclick="entrarVisitante()">Entrar como Visitante 👀</button>
-<p class="small">100% Grátis • Sem pagar nada<br>Matola 🇲🇿 • Lagos 🇳🇬 • Londres 🇬🇧 • Lisboa 🇵🇹</p>
-<button onclick="fecharConta()" style="border:none;background:none;color:#888;margin-top:8px">Fechar ✕</button>
-</div></div>
-<div id="detalhe"><div id="detalheBox">
-<div style="font-size:50px" id="detalheEmoji">🌍</div>
-<h2 id="detalheTitulo" style="color:#0a7a3a;margin-top:8px">Título</h2>
-<p id="detalheTexto" style="text-align:left;color:#333;margin-top:12px;line-height:1.6;font-size:15px">Texto aqui...</p>
-<div id="detalheMembros" style="background:#eafff0;border-radius:12px;padding:12px;margin-top:14px;text-align:left">
-<b>👥 Membros dentro:</b><br>
-<span style="font-size:13px">🟢 Amélia - Matola • Online<br>🟢 Chidi - Lagos • Online<br>🟢 Sarah - Londres • Online<br>🟢 Tu - Tete • Online</span>
-</div>
-<button id="detalheBotao" class="btn-green" onclick="confirmarDetalhe()">Entrar ✅</button>
-<button class="btn-white" onclick="fecharDetalhe()">⬅️ Voltar</button>
-</div></div>
-<div id="politicaModal"><div id="politicaBox">
-<div style="font-size:50px">📜</div>
-<h2 style="color:#0a7a3a">Política de Privacidade e Regras</h2>
-<p style="text-align:left;color:#333;margin-top:12px;line-height:1.7;font-size:14px">
-<b>🌍 AFRIRISE CONNECT - Tete, Moçambique</b><br>
-<b>Última atualização:</b> 28 de Novembro de 2026<br><br>
-<b>1. O QUE É O AFRIRISE?</b><br>
-O AfriRise Connect é uma rede social criada em Tete, Moçambique por Garicha Patrício Alguineiro, para ligar África ao mundo: empregos, bolsas, negócios, educação e cultura.<br><br>
-<b>2. QUE DADOS GUARDAMOS?</b><br>
-Guardamos só o que tu nos dás: nome, email, telefone, tipo de conta, foto, publicações, histórias e candidaturas. Guardamos no teu telefone. Não vendemos os teus dados a ninguém!<br><br>
-<b>3. O QUE NÃO É PERMITIDO? 🚫</b><br>
-❌ Pornografia, fotos ou vídeos de sexo, nudez<br>
-❌ Insultos, ódio, racismo, bullying<br>
-❌ Burla, mentiras, falsas vagas de emprego, falsas bolsas<br>
-❌ Drogas, armas, violência<br>
-❌ Roubar fotos de outras pessoas<br>
-❌ Criar contas falsas para enganar<br><br>
-Quem publicar isto, a publicação é apagada e a conta pode ser apagada para sempre! O AfriRise é para fazer África crescer, não para sujar África!<br><br>
-<b>4. COMO DENUNCIAR? 🚩</b><br>
-Em cada publicação, carrega em 🚩 Denunciar. A equipa do AfriRise vai ver e apagar. Podes também escrever para: milianogaricha@gmail.com<br><br>
-<b>5. CRIANÇAS</b><br>
-O AfriRise é para maiores de 13 anos. Crianças devem ter ajuda dos pais.<br><br>
-<b>6. OS TEUS DIREITOS</b><br>
-Podes apagar a tua conta quando quiseres em 👤 Perfil > Sair da Conta. Podes apagar as tuas publicações e candidaturas quando quiseres.<br><br>
-<b>7. CONTACTO DO CEO</b><br>
-Garicha Patrício Alguineiro<br>
-📧 milianogaricha@gmail.com<br>
-📞 +258 842 075 429<br>
-📍 Tete, Moçambique<br><br>
-<b>Juntos, subimos mais alto! 🇲🇿🌍</b>
-</p>
-<button class="btn-green" onclick="fecharPolitica()">✅ Entendi e Aceito</button>
-<button class="btn-white" onclick="fecharPolitica()">⬅️ Voltar</button>
-</div></div>
-<div id="historiaModal"><div id="historiaBox">
-<div style="font-size:50px">📸</div>
-<h2 style="color:#0a7a3a">Criar História</h2>
-<p style="color:#555;margin-top:6px;text-align:left">Escreve o que queres mostrar hoje!</p>
-<textarea id="textoHistoria" rows="3" placeholder="Ex: Hoje em Tete está muito bonito! 🌞"></textarea>
-<input type="file" id="inputHistoria" accept="image/*" onchange="previewHistoria(event)" style="border:none;padding:5px">
-<img id="previewHistoria">
-<button class="btn-yellow" onclick="publicarHistoria()">📸 PUBLICAR HISTÓRIA 🚀</button>
-<button class="btn-white" onclick="fecharHistoria()">⬅️ Voltar sem publicar</button>
-</div></div>
+<div id="modal"><div id="modalBox"><div style="font-size:40px">🌍</div><h2 style="color:#0a7a3a">AfriRise <span style="color:#f5a800">Connect</span></h2><p id="modalTitulo">Juntos, subimos mais alto!</p><h3 id="modalSub" style="color:#0a7a3a;margin-top:12px;text-align:left">✨ Criar Conta Grátis</h3><input id="nome" placeholder="Nome completo"><input id="email" placeholder="Email"><input id="telefone" placeholder="Telefone"><select id="tipo"><option>💼 Empresários</option><option>🎓 Estudantes</option><option>💰 Investidores</option><option>🏢 Organizações</option><option>💼 Procuro Emprego</option><option>🎨 Artistas</option></select><input id="senha" type="password" placeholder="Cria uma senha ...."><button id="btnSalvarConta" class="btn-green" onclick="criarConta()">CRIAR MINHA CONTA 🚀</button><button class="btn-white" onclick="entrarVisitante()">Entrar como Visitante 👀</button><p class="small">100% Grátis • Sem pagar nada<br>Matola 🇲🇿 • Lagos 🇳🇬 • Londres 🇬🇧 • Lisboa 🇵🇹</p><button onclick="fecharConta()" style="border:none;background:none;color:#888;margin-top:8px">Fechar ✕</button></div></div>
+<div id="detalhe"><div id="detalheBox"><div style="font-size:50px" id="detalheEmoji">🌍</div><h2 id="detalheTitulo" style="color:#0a7a3a;margin-top:8px">Título</h2><p id="detalheTexto" style="text-align:left;color:#333;margin-top:12px;line-height:1.6;font-size:15px">Texto aqui...</p><div id="detalheMembros" style="background:#eafff0;border-radius:12px;padding:12px;margin-top:14px;text-align:left"><b>👥 Membros dentro:</b><br><span style="font-size:13px">🟢 Amélia - Matola • Online<br>🟢 Chidi - Lagos • Online<br>🟢 Sarah - Londres • Online<br>🟢 Tu - Tete • Online</span></div><button id="detalheBotao" class="btn-green" onclick="confirmarDetalhe()">Entrar ✅</button><button class="btn-white" onclick="fecharDetalhe()">⬅️ Voltar</button></div></div>
+<div id="historiaModal"><div id="historiaBox"><div style="font-size:50px">📸</div><h2 style="color:#0a7a3a">Criar História</h2><p style="color:#555;margin-top:6px;text-align:left">Escreve o que queres mostrar hoje!</p><textarea id="textoHistoria" rows="3" placeholder="Ex: Hoje em Tete está muito bonito! 🌞"></textarea><input type="file" id="inputHistoria" accept="image/*" onchange="previewHistoria(event)" style="border:none;padding:5px"><img id="previewHistoria"><button class="btn-yellow" onclick="publicarHistoria()">📸 PUBLICAR HISTÓRIA 🚀</button><button class="btn-white" onclick="fecharHistoria()">⬅️ Voltar sem publicar</button></div></div>
 <script>
 let user = JSON.parse(localStorage.getItem('afririse_user') || 'null');
 let posts = JSON.parse(localStorage.getItem('afririse_posts') || '[]');
@@ -245,20 +106,6 @@ let stories = JSON.parse(localStorage.getItem('afririse_stories') || '[]');
 let candidaturas = JSON.parse(localStorage.getItem('afririse_candidaturas') || '[]');
 if(posts.length===0){ posts=[{nome:'G-P-A',cidade:'Tete, Moçambique',texto:'Peço trabalho',cat:'Emprego',likes:0}]; }
 let chatAtual=''; let detalheAtual=''; let detalheTipo=''; let fotoHistoria='';
-// PALAVRAS PROIBIDAS - FILTRO AUTOMATICO
-let palavrasProibidas = ['porno','pornografia','sexo','nudez','nua','nu ','xxx','porn','pussy','penis','vagina','sexy','tesao','tesão','foder','caralho','merda','bunda','piroca','bicha','viado','puta','vaca','otario','otário','burl','droga','cocaina','maconha','arma','matar','suicidio','suicídio'];
-function temPalavraProibida(texto){
-  let t = (' '+texto.toLowerCase()+' ');
-  for(let p of palavrasProibidas){ if(t.includes(p)) return p; }
-  return null;
-}
-function abrirPolitica(){ document.getElementById('politicaModal').style.display='flex'; }
-function fecharPolitica(){ document.getElementById('politicaModal').style.display='none'; }
-function denunciarPost(i){
-  if(confirm('Queres denunciar esta publicação? A equipa do AfriRise vai ver e apagar se for contra as regras!')){
-    abrirDetalhe('🚩 Denúncia enviada!','Obrigado por protegeres o AfriRise! 🛡️<br><br>A publicação foi denunciada e a equipa vai analisar.<br><br>Se for pornografia, insulto ou burla, será apagada!','OK - Fechar','parabens');
-  }
-}
 function mudarAba(id,btn){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
   var pg=document.getElementById('page-'+id); if(pg) pg.classList.add('show');
@@ -266,115 +113,44 @@ function mudarAba(id,btn){
   if(btn) btn.classList.add('active'); window.scrollTo(0,0);
   if(id==='profile') atualizarProfile();
   if(id==='oport') atualizarContador();
+  if(id==='explore') renderExplore();
 }
-function atualizarContador(){
-  let el=document.getElementById('contadorCandidaturas');
-  if(el) el.innerText = candidaturas.length===0 ? 'Ainda não te candidataste a nada.' : 'Tens '+candidaturas.length+' candidatura(s) guardada(s)! Clica para ver.';
-}
-function verCandidaturas(){
-  if(candidaturas.length===0){ abrirDetalhe('📋 Candidaturas','Ainda ninguém se candidatou aqui neste telefone.<br><br>Vai a 💰 Oportunidades, escolhe uma vaga e clica em <b>Candidatar-me</b> para testar!','OK','info'); return; }
-  let lista = candidaturas.map((c,i)=>'<div style="background:#f9f9f9;border-radius:12px;padding:12px;margin-top:10px;text-align:left"><b>'+(i+1)+'. '+c.vaga+'</b><br>👤 Nome: '+c.nome+'<br>📧 Email: '+(c.email||'-')+'<br>📞 Tel: '+(c.telefone||'-')+'<br>📅 Data: '+c.data+'<br><button onclick="apagarCandidatura('+i+')" style="border:none;background:#ff3b30;color:#fff;padding:6px 12px;border-radius:15px;margin-top:6px;cursor:pointer">🗑️ Apagar</button></div>').join('');
-  abrirDetalhe('📋 Quem se candidatou ('+candidaturas.length+')', lista, 'OK - Fechar','parabens');
-}
-function apagarCandidatura(i){
-  candidaturas.splice(i,1);
-  localStorage.setItem('afririse_candidaturas',JSON.stringify(candidaturas));
-  atualizarContador(); atualizarProfile(); fecharDetalhe(); verCandidaturas();
-}
-function abrirDetalhe(titulo,texto,botao,tipo){
-  detalheAtual=titulo; detalheTipo=tipo||'comunidade';
-  document.getElementById('detalheTitulo').innerText=titulo;
-  document.getElementById('detalheTexto').innerHTML=texto;
-  document.getElementById('detalheBotao').innerText=botao||'Entrar ✅';
-  document.getElementById('detalheMembros').style.display = (detalheTipo==='comunidade') ? 'block' : 'none';
-  document.getElementById('detalhe').style.display='flex';
-}
-function fecharDetalhe(){ document.getElementById('detalhe').style.display='none'; }
-function confirmarDetalhe(){
-  if(detalheTipo==='parabens' || detalheAtual.startsWith('Parabéns')){ fecharDetalhe(); return; }
-  let titulo=detalheAtual;
-  fecharDetalhe();
-  let msg='';
-  if(detalheTipo==='oport'){
-    let agora = new Date();
-    let dataStr = agora.getDate()+'/'+(agora.getMonth()+1)+'/'+agora.getFullYear()+' às '+agora.getHours()+':'+(agora.getMinutes()<10?'0':'')+agora.getMinutes();
-    candidaturas.unshift({vaga:titulo, nome:user?user.nome:'Visitante', email:user?user.email:'', telefone:user?user.telefone:'', data:dataStr});
-    localStorage.setItem('afririse_candidaturas',JSON.stringify(candidaturas));
-    atualizarContador(); atualizarProfile();
-    msg='✅ Candidatura guardada!<br><br><b>Vaga:</b> '+titulo+'<br><b>Nome:</b> '+(user?user.nome:'Visitante')+'<br><b>Data:</b> '+dataStr+'<br><br>Vão entrar em contacto contigo! Boa sorte! 🍀<br><br>👉 Vai a 💰 Oportunidades > <b>VER QUEM SE CANDIDATOU</b> para veres a lista!';
-  }
-  else if(detalheTipo==='evento') msg='✅ Estás confirmado no evento!<br><br>Vemo-nos lá! 🎉';
-  else if(detalheTipo==='info') msg='Obrigado por usares o AfriRise! 🌍';
-  else msg='✅ Agora já fazes parte de <b>'+titulo+'</b>!<br>✅ Podes publicar e conversar lá dentro!';
-  abrirDetalhe('Parabéns! 🎉', msg, 'OK - Fechar','parabens');
-}
-function abrirCriarHistoria(){ document.getElementById('historiaModal').style.display='flex'; }
-function fecharHistoria(){ document.getElementById('historiaModal').style.display='none'; }
-function previewHistoria(event){
-  let file=event.target.files[0]; if(!file) return;
-  let r=new FileReader(); r.onload=function(e){ fotoHistoria=e.target.result; let img=document.getElementById('previewHistoria'); img.src=fotoHistoria; img.style.display='block'; }; r.readAsDataURL(file);
-}
-function publicarHistoria(){
-  let texto=document.getElementById('textoHistoria').value.trim();
-  if(!texto && !fotoHistoria){ abrirDetalhe('Escreve algo!','Escreve um texto ou escolhe uma foto para a tua história!','OK','info'); return; }
-  let proibida = temPalavraProibida(texto);
-  if(proibida){ abrirDetalhe('⛔ BLOQUEADO!','Esta história tem uma palavra que não é permitida no AfriRise!<br><br>O AfriRise é para fazer África crescer! Não publicamos pornografia, insultos ou ódio.<br><br>Por favor, escreve outra coisa bonita! 🌍','Entendi','info'); return; }
-  stories.unshift({nome:user?user.nome.split(' ')[0]:'Tu', texto:texto, foto:fotoHistoria});
-  localStorage.setItem('afririse_stories',JSON.stringify(stories));
-  document.getElementById('textoHistoria').value=''; fotoHistoria=''; document.getElementById('previewHistoria').style.display='none';
-  fecharHistoria(); renderStories();
-  abrirDetalhe('História publicada! 📸','A tua história já está lá em cima para todos verem! 🎉','OK - Ver','parabens');
-}
-function renderStories(){
-  let box=document.getElementById('storiesList');
-  let html='<div class="story" onclick="abrirCriarHistoria()">➕ Criar História<br><span style="font-weight:normal">Tu</span></div>';
-  html+=stories.map(s=>`<div class="story" style="${s.foto?`background-image:url(${s.foto})`:''}" onclick="abrirDetalhe('História de ${s.nome}','${s.texto||'História com foto! 📸'}','OK','info')">${s.nome}<br><span style="font-weight:normal;font-size:11px">${s.texto?s.texto.substring(0,30):''}</span></div>`).join('');
-  html+='<div class="story" onclick="abrirChat(\'Amélia\',\'https://i.pravatar.cc/100?img=47\')">🇲🇿 Amélia<br><span style="font-weight:normal">Matola</span></div><div class="story" onclick="abrirChat(\'Chidi\',\'https://i.pravatar.cc/100?img=12\')">🇳🇬 Chidi<br><span style="font-weight:normal">Lagos</span></div><div class="story" onclick="abrirChat(\'Sarah\',\'https://i.pravatar.cc/100?img=32\')">🇬🇧 Sarah<br><span style="font-weight:normal">London</span></div>';
+function renderExplore(){
+  let box=document.getElementById('exploreList'); if(!box) return;
+  let html='';
+  if(user){ html+='<div class="item" onclick="mudarAba(\'profile\',document.querySelectorAll(\'nav button\')[6])"><div class="avatar-letra">'+(user.foto?'<img src="'+user.foto+'">':user.nome.charAt(0))+'</div><div><b>'+user.nome+' - Tete 🇲🇿 ✅ REAL</b><p>'+(user.tipo||'')+' • Tu - Pessoa Real</p></div><b style="margin-left:auto;color:#0a7a3a">Tu ›</b></div>'; }
+  html+='<div class="item" onclick="abrirChat(\'Amélia\',\'https://i.pravatar.cc/100?img=47\')"><img class="avatar" src="https://i.pravatar.cc/100?img=47"><div><b>Amélia - Matola 🇲🇿</b><p>Estudante • Gestão</p></div></div><div class="item" onclick="abrirChat(\'Chidi\',\'https://i.pravatar.cc/100?img=12\')"><img class="avatar" src="https://i.pravatar.cc/100?img=12"><div><b>Chidi - Lagos 🇳🇬</b><p>Empresário • Tech</p></div></div><div class="item" onclick="abrirChat(\'Sarah\',\'https://i.pravatar.cc/100?img=32\')"><img class="avatar" src="https://i.pravatar.cc/100?img=32"><div><b>Sarah - Londres 🇬🇧</b><p>Investidora</p></div></div>';
   box.innerHTML=html;
 }
-function atualizarProfile(){
-  if(!user){ document.getElementById('profileNome').innerText='Visitante'; document.getElementById('profileEmail').innerText='Cria conta para veres o teu perfil'; document.getElementById('profileTel').innerText=''; return; }
-  document.getElementById('profileNome').innerText=user.nome;
-  document.getElementById('profileEmail').innerText=user.email||'';
-  document.getElementById('profileTel').innerText=user.telefone||'';
-  document.getElementById('profileTipo').innerText=user.tipo||'';
-  let foto=user.foto||'';
-  if(foto){ document.getElementById('profileLetra').innerHTML='<img src="'+foto+'">'; document.getElementById('avatarLetra').innerHTML='<img src="'+foto+'">'; }
-  else { document.getElementById('profileLetra').innerText=user.nome.charAt(0).toUpperCase(); document.getElementById('avatarLetra').innerText=user.nome.charAt(0).toUpperCase(); }
-  document.getElementById('profilePosts').innerText=posts.length+' publicações';
-  let pc=document.getElementById('profileCandidaturas'); if(pc) pc.innerText=candidaturas.length+' candidaturas';
-}
-function mudarFoto(event){
-  let file=event.target.files[0]; if(!file) return;
-  let reader=new FileReader();
-  reader.onload=function(e){
-    if(!user){ user={nome:'Garicha P. Alguineiro',email:'milianogaricha@gmail.com',telefone:'842075429',tipo:'💼 Empresários'}; }
-    user.foto=e.target.result; localStorage.setItem('afririse_user',JSON.stringify(user)); atualizarProfile();
-    abrirDetalhe('Foto mudada! 📸','A tua foto nova já está no perfil! ✅','OK','parabens');
-  }; reader.readAsDataURL(file);
-}
+function atualizarContador(){ let el=document.getElementById('contadorCandidaturas'); if(el) el.innerText = candidaturas.length===0 ? 'Ainda não te candidataste a nada.' : 'Tens '+candidaturas.length+' candidatura(s) guardada(s)! Clica para ver.'; }
+function verCandidaturas(){ if(candidaturas.length===0){ abrirDetalhe('📋 Candidaturas','Ainda ninguém se candidatou aqui neste telefone.<br><br>Vai a 💰 Oportunidades, escolhe uma vaga e clica em <b>Candidatar-me</b>!','OK','info'); return; } let lista = candidaturas.map((c,i)=>'<div style="background:#f9f9f9;border-radius:12px;padding:12px;margin-top:10px;text-align:left"><b>'+(i+1)+'. '+c.vaga+'</b><br>👤 Nome: '+c.nome+'<br>📧 Email: '+(c.email||'-')+'<br>📞 Tel: '+(c.telefone||'-')+'<br>📅 Data: '+c.data+'<br><button onclick="apagarCandidatura('+i+')" style="border:none;background:#ff3b30;color:#fff;padding:6px 12px;border-radius:15px;margin-top:6px;cursor:pointer">🗑️ Apagar</button></div>').join(''); abrirDetalhe('📋 Quem se candidatou ('+candidaturas.length+')', lista, 'OK - Fechar','parabens'); }
+function apagarCandidatura(i){ candidaturas.splice(i,1); localStorage.setItem('afririse_candidaturas',JSON.stringify(candidaturas)); atualizarContador(); atualizarProfile(); fecharDetalhe(); verCandidaturas(); }
+function abrirDetalhe(titulo,texto,botao,tipo){ detalheAtual=titulo; detalheTipo=tipo||'comunidade'; document.getElementById('detalheTitulo').innerText=titulo; document.getElementById('detalheTexto').innerHTML=texto; document.getElementById('detalheBotao').innerText=botao||'Entrar ✅'; document.getElementById('detalheMembros').style.display = (detalheTipo==='comunidade') ? 'block' : 'none'; document.getElementById('detalhe').style.display='flex'; }
+function fecharDetalhe(){ document.getElementById('detalhe').style.display='none'; }
+function confirmarDetalhe(){ if(detalheTipo==='parabens' || detalheAtual.indexOf('Parabéns')===0){ fecharDetalhe(); return; } let titulo=detalheAtual; fecharDetalhe(); let msg=''; if(detalheTipo==='oport'){ let agora=new Date(); let dataStr=agora.getDate()+'/'+(agora.getMonth()+1)+'/'+agora.getFullYear()+' às '+agora.getHours()+':'+(agora.getMinutes()<10?'0':'')+agora.getMinutes(); candidaturas.unshift({vaga:titulo, nome:user?user.nome:'Visitante', email:user?user.email:'', telefone:user?user.telefone:'', data:dataStr}); localStorage.setItem('afririse_candidaturas',JSON.stringify(candidaturas)); atualizarContador(); atualizarProfile(); msg='✅ Candidatura guardada!<br><br><b>Vaga:</b> '+titulo+'<br><b>Nome:</b> '+(user?user.nome:'Visitante')+'<br><b>Data:</b> '+dataStr+'<br><br>Vão entrar em contacto contigo! Boa sorte! 🍀'; } else if(detalheTipo==='evento') msg='✅ Estás confirmado no evento!<br><br>Vemo-nos lá! 🎉'; else if(detalheTipo==='info') msg='Obrigado por usares o AfriRise! 🌍'; else msg='✅ Agora já fazes parte de <b>'+titulo+'</b>!'; abrirDetalhe('Parabéns! 🎉', msg, 'OK - Fechar','parabens'); }
+function abrirCriarHistoria(){ document.getElementById('historiaModal').style.display='flex'; }
+function fecharHistoria(){ document.getElementById('historiaModal').style.display='none'; }
+function previewHistoria(event){ let file=event.target.files[0]; if(!file) return; let r=new FileReader(); r.onload=function(e){ fotoHistoria=e.target.result; let img=document.getElementById('previewHistoria'); img.src=fotoHistoria; img.style.display='block'; }; r.readAsDataURL(file); }
+function publicarHistoria(){ let texto=document.getElementById('textoHistoria').value.trim(); if(!texto && !fotoHistoria){ abrirDetalhe('Escreve algo!','Escreve um texto ou escolhe uma foto!','OK','info'); return; } stories.unshift({nome:user?user.nome.split(' ')[0]:'Tu', texto:texto, foto:fotoHistoria}); localStorage.setItem('afririse_stories',JSON.stringify(stories)); document.getElementById('textoHistoria').value=''; fotoHistoria=''; document.getElementById('previewHistoria').style.display='none'; fecharHistoria(); renderStories(); abrirDetalhe('História publicada! 📸','A tua história já está lá em cima! 🎉','OK - Ver','parabens'); }
+function renderStories(){ let box=document.getElementById('storiesList'); let html='<div class="story" onclick="abrirCriarHistoria()">➕ Criar História<br><span style="font-weight:normal">Tu</span></div>'; html+=stories.map(s=>'<div class="story" style="'+(s.foto? 'background-image:url('+s.foto+')':'')+'" onclick="abrirDetalhe(\'História de '+s.nome+'\',\''+(s.texto||'História com foto! 📸')+'\',\'OK\',\'info\')">'+s.nome+'<br><span style="font-weight:normal;font-size:11px">'+(s.texto?s.texto.substring(0,30):'')+'</span></div>').join(''); html+='<div class="story" onclick="abrirChat(\'Amélia\',\'https://i.pravatar.cc/100?img=47\')">🇲🇿 Amélia<br><span style="font-weight:normal">Matola</span></div><div class="story" onclick="abrirChat(\'Chidi\',\'https://i.pravatar.cc/100?img=12\')">🇳🇬 Chidi<br><span style="font-weight:normal">Lagos</span></div>'; box.innerHTML=html; }
+function atualizarProfile(){ if(!user){ document.getElementById('profileNome').innerText='Visitante'; document.getElementById('profileEmail').innerText='Cria conta para veres o teu perfil'; document.getElementById('profileTel').innerText=''; return; } document.getElementById('profileNome').innerText=user.nome; document.getElementById('profileEmail').innerText=user.email||''; document.getElementById('profileTel').innerText=user.telefone||''; document.getElementById('profileTipo').innerText=user.tipo||''; let foto=user.foto||''; if(foto){ document.getElementById('profileLetra').innerHTML='<img src="'+foto+'">'; document.getElementById('avatarLetra').innerHTML='<img src="'+foto+'">'; } else { document.getElementById('profileLetra').innerText=user.nome.charAt(0).toUpperCase(); document.getElementById('avatarLetra').innerText=user.nome.charAt(0).toUpperCase(); } document.getElementById('profilePosts').innerText=posts.length+' publicações'; let pc=document.getElementById('profileCandidaturas'); if(pc) pc.innerText=candidaturas.length+' candidaturas'; }
+function mudarFoto(event){ let file=event.target.files[0]; if(!file) return; let reader=new FileReader(); reader.onload=function(e){ if(!user){ user={nome:'Garicha P. Alguineiro',email:'milianogaricha@gmail.com',telefone:'842075429',tipo:'💼 Empresários'}; } user.foto=e.target.result; localStorage.setItem('afririse_user',JSON.stringify(user)); atualizarProfile(); renderExplore(); abrirDetalhe('Foto mudada! 📸','A tua foto nova já está no perfil! ✅','OK','parabens'); }; reader.readAsDataURL(file); }
 function entrarComunidade(nome,desc){ abrirDetalhe('👥 '+nome, desc + '<br><br>✅ Clica em Entrar para fazeres parte!','✅ Entrar em '+nome,'comunidade'); }
-function abrirChat(nome,foto){
-  mudarAba('mensagens',document.querySelectorAll('nav button')[3]); chatAtual=nome;
-  document.getElementById('chatBox').style.display='block';
-  document.getElementById('chatNome').innerText=nome; document.getElementById('chatFoto').src=foto;
-  document.getElementById('chatMsgs').innerHTML='<div class="chat-msg"><b>'+nome+':</b> Olá! Vi o teu post! 👋</div><div class="chat-msg"><b>'+nome+':</b> Sou de '+ (nome==='Amélia'?'Matola':nome==='Chidi'?'Lagos':'Londres') +'! Quero falar contigo!</div>';
-  setTimeout(()=>{ window.scrollTo(0,document.getElementById('chatBox').offsetTop); },100);
-}
+function abrirChat(nome,foto){ mudarAba('mensagens',document.querySelectorAll('nav button')[3]); chatAtual=nome; document.getElementById('chatBox').style.display='block'; document.getElementById('chatNome').innerText=nome; document.getElementById('chatFoto').src=foto; document.getElementById('chatMsgs').innerHTML='<div class="chat-msg"><b>'+nome+':</b> Olá! Vi o teu post! 👋</div><div class="chat-msg"><b>'+nome+':</b> Quero falar contigo!</div>'; setTimeout(function(){ window.scrollTo(0,document.getElementById('chatBox').offsetTop); },100); }
 function fecharChat(){ document.getElementById('chatBox').style.display='none'; }
-function enviarChat(){
-  let v=document.getElementById('chatInput').value.trim(); if(!v) return;
-  let proibida = temPalavraProibida(v);
-  if(proibida){ abrirDetalhe('⛔ BLOQUEADO!','Esta mensagem tem uma palavra que não é permitida no AfriRise! Não publicamos pornografia, insultos ou ódio.','Entendi','info'); return; }
-  document.getElementById('chatMsgs').innerHTML+='<div class="chat-msg chat-me"><b>Tu:</b> '+v+'</div>';
-  document.getElementById('chatInput').value='';
-  setTimeout(()=>{ document.getElementById('chatMsgs').innerHTML+='<div class="chat-msg"><b>'+chatAtual+':</b> Boa! Vou responder já! 👍</div>'; },800);
-}
-function mostrarUser(){
-  if(user){ document.getElementById('welcomeNome').innerText='Olá, '+user.nome.split(' ')[0]+'! Bem-vindo ao AfriRise!';
-    if(user.foto){ document.getElementById('avatarLetra').innerHTML='<img src="'+user.foto+'">'; }
-    else { document.getElementById('avatarLetra').innerText=user.nome.charAt(0).toUpperCase(); } }
-}
-function render(){
-  let feed=document.getElementById('feed');
-  feed.innerHTML=posts.map((p,i)=>`<div class="post"><div style="display:flex;gap:10px;align-items:center"><div class="avatar-letra" style="width:40px;height:40px;font-size:18px">${p.nome.charAt(0)}</div><div><b>${p.nome}</b><br><span style="font-size:12px;color:#888">${p.cidade} • ${p.cat}</span></div></div>
+function enviarChat(){ let v=document.getElementById('chatInput').value.trim(); if(!v) return; document.getElementById('chatMsgs').innerHTML+='<div class="chat-msg chat-me"><b>Tu:</b> '+v+'</div>'; document.getElementById('chatInput').value=''; setTimeout(function(){ document.getElementById('chatMsgs').innerHTML+='<div class="chat-msg"><b>'+chatAtual+':</b> Boa! Vou responder já! 👍</div>'; },800); }
+function mostrarUser(){ if(user){ document.getElementById('welcomeNome').innerText='Olá, '+user.nome.split(' ')[0]+'! Bem-vindo ao AfriRise!'; if(user.foto){ document.getElementById('avatarLetra').innerHTML='<img src="'+user.foto+'">'; } else { document.getElementById('avatarLetra').innerText=user.nome.charAt(0).toUpperCase(); } } }
+function render(){ let feed=document.getElementById('feed'); feed.innerHTML=posts.map(function(p,i){ return '<div class="post"><div style="display:flex;gap:10px;align-items:center"><div class="avatar-letra" style="width:40px;height:40px;font-size:18px">'+p.nome.charAt(0)+'</div><div><b>'+p.nome+'</b><br><span style="font-size:12px;color:#888">'+p.cidade+' • '+p.cat+'</span></div></div><p style="margin-top:8px">'+p.texto+'</p><div class="actions"><button onclick="curtir('+i+')">❤️ Like '+p.likes+'</button><button onclick="abrirDetalhe(\'Comentários\',\'Aqui vais poder comentar! 💬\',\'OK\',\'info\')">💬 Comentar</button><button onclick="abrirDetalhe(\'Partilhar\',\'Partilhaste para o mundo! 🌍\',\'OK\',\'info\')">↗️ Partilhar</button><button onclick="apagar('+i+')">🗑️</button></div></div>'; }).join(''); }
+function publicar(){ let t=document.getElementById('textoPost').value.trim(); if(!t){ abrirDetalhe('Escreve algo!','Escreve alguma coisa antes de publicar! ✍️','OK','info'); return; } posts.unshift({nome:user?user.nome:'G-P-A',cidade:'Tete, Moçambique',texto:t,cat:document.getElementById('categoria').value,likes:0}); localStorage.setItem('afririse_posts',JSON.stringify(posts)); document.getElementById('textoPost').value=''; render(); abrirDetalhe('Publicado! 🌍','A tua publicação já está no mundo!','OK','parabens'); }
+function curtir(i){ posts[i].likes++; localStorage.setItem('afririse_posts',JSON.stringify(posts)); render(); }
+function apagar(i){ if(confirm('Apagar?')){ posts.splice(i,1); localStorage.setItem('afririse_posts',JSON.stringify(posts)); render(); } }
+function abrirConta(){ document.getElementById('modalTitulo').innerText='Juntos, subimos mais alto!'; document.getElementById('modalSub').innerText='✨ Criar Conta Grátis'; document.getElementById('btnSalvarConta').innerText='CRIAR MINHA CONTA 🚀'; document.getElementById('modal').style.display='flex'; }
+function editarPerfil(){ if(!user){ abrirDetalhe('Cria conta primeiro!','Cria a tua conta para editares o perfil!','Criar Conta','info'); return; } document.getElementById('modalTitulo').innerText='Edita os teus dados e guarda!'; document.getElementById('modalSub').innerText='✏️ Editar Perfil'; document.getElementById('btnSalvarConta').innerText='GUARDAR MUDANÇAS ✅'; document.getElementById('nome').value=user.nome; document.getElementById('email').value=user.email||''; document.getElementById('telefone').value=user.telefone||''; document.getElementById('tipo').value=user.tipo||'💼 Empresários'; document.getElementById('modal').style.display='flex'; }
+function fecharConta(){ document.getElementById('modal').style.display='none'; }
+function criarConta(){ let nome=document.getElementById('nome').value.trim(); let email=document.getElementById('email').value.trim(); if(!nome||!email){ abrirDetalhe('Falta preencher!','Preenche nome e email!','OK','info'); return; } let fotoAntiga=user?user.foto:''; user={nome:nome,email:email,telefone:document.getElementById('telefone').value,tipo:document.getElementById('tipo').value,foto:fotoAntiga}; localStorage.setItem('afririse_user',JSON.stringify(user)); mostrarUser(); atualizarProfile(); renderExplore(); fecharConta(); abrirDetalhe('Bem-vindo, '+nome+'! 🎉','A tua conta foi criada! Agora já apareces no 🔍 Explore como pessoa REAL com selo ✅ REAL! Vai lá ver!','Ver no Explore','parabens'); }
+function entrarVisitante(){ fecharConta(); abrirDetalhe('Visitante 👀','Entraste como Visitante! Podes ver tudo!','OK','info'); }
+function sairConta(){ if(confirm('Queres sair da conta?')){ localStorage.removeItem('afririse_user'); user=null; abrirDetalhe('Saíste!','Saíste da conta! Volta sempre! 👋','OK','info'); setTimeout(function(){location.reload()},1000); } }
+mostrarUser(); render(); renderStories(); renderExplore(); atualizarProfile(); atualizarContador();
+</script>
+</body>
+</html>
