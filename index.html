@@ -163,5 +163,5 @@ function entrarVisitante(){ fecharConta(); abrirDetalhe('Visitante 👀','Entras
 function sairConta(){ if(confirm('Queres sair da conta?')){ localStorage.removeItem('afririse_user'); user=null; abrirDetalhe('Saíste!','Saíste da conta! Volta sempre! 👋','OK','info'); setTimeout(function(){location.reload()},1000); } }
 mostrarUser(); render(); renderStories(); renderExplore(); atualizarProfile(); atualizarContador();
 </script>
-</body>
+<script src="fix-historia.js"></script></body>
 </html>
