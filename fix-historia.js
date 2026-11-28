@@ -1,12 +1,5 @@
 function arrumarTudo(){
-  // Limpar fotos erradas
-  document.querySelectorAll('#foto-historia').forEach(f=>{
-    let titulo = f.closest('div')?.querySelector('h2')?.innerText || '';
-    if(!titulo.startsWith('História de')){
-      f.remove();
-    }
-  });
-  // Só meter foto se for mesmo História
+  // Foto só na História
   let titulos = document.querySelectorAll('h2, h3');
   titulos.forEach(t => {
     if(t.innerText.startsWith('História de')){
@@ -21,40 +14,44 @@ function arrumarTudo(){
         }
       }
     }
+    // Comentários de verdade
+    if(t.innerText === 'Comentários' && !t.dataset.feito){
+      t.dataset.feito='sim';
+      let caixa = t.parentElement;
+      let texto = caixa.querySelector('p');
+      if(texto) texto.innerHTML = '<b>Comentários:</b><div id="lista-comentarios"></div><input id="input-comentario" placeholder="Escreve aqui..." style="width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;margin-top:10px;"><button id="btn-comentar" style="width:100%;padding:12px;background:#008000;color:white;border:none;border-radius:10px;margin-top:8px;font-weight:bold;">Enviar Comentário</button>';
+      let btn = caixa.querySelector('#btn-comentar');
+      if(btn){
+        btn.onclick = function(){
+          let inp = caixa.querySelector('#input-comentario');
+          let lista = caixa.querySelector('#lista-comentarios');
+          if(inp.value.trim()){
+            let div = document.createElement('div');
+            div.style.cssText='background:#f0f0f0;padding:8px;border-radius:10px;margin-top:8px;';
+            div.innerText = 'Você: ' + inp.value;
+            lista.appendChild(div);
+            inp.value='';
+          }
+        };
+      }
+    }
+    // Partilhar de verdade
+    if(t.innerText === 'Partilhar' && !t.dataset.feito){
+      t.dataset.feito='sim';
+      let caixa = t.parentElement;
+      let texto = caixa.querySelector('p');
+      if(texto) texto.innerHTML = '<button onclick="if(navigator.share){navigator.share({title:\'AfriRise\',url:location.href})}else{prompt(\'Copia o link:\',location.href)}" style="width:100%;padding:12px;background:#25D366;color:white;border:none;border-radius:10px;margin-top:5px;font-weight:bold;">📱 Partilhar no WhatsApp / Telefone</button><button onclick="prompt(\'Copia o link:\',location.href)" style="width:100%;padding:12px;background:#1877F2;color:white;border:none;border-radius:10px;margin-top:8px;font-weight:bold;">🔗 Copiar Link</button>';
+    }
   });
-  // Guardar foto só na história
-  let inputs = document.querySelectorAll('input[type=file]');
-  inputs.forEach(inp => {
+  // Guardar foto história
+  document.querySelectorAll('input[type=file]').forEach(inp => {
     if(!inp.dataset.ligado){
       inp.dataset.ligado='sim';
       inp.addEventListener('change', function(){
-        let f = this.files[0];
-        if(!f) return;
+        let f = this.files[0]; if(!f) return;
         let r = new FileReader();
         r.onload = function(e){ localStorage.setItem('ultima_foto_historia', e.target.result); };
         r.readAsDataURL(f);
-      });
-    }
-  });
-  // Comentários e Partilhar - sem foto
-  document.querySelectorAll('button, div, span, a').forEach(el => {
-    if(el.children.length === 0 && el.innerText === 'Comentar' && !el.dataset.ligado){
-      el.dataset.ligado='sim';
-      el.style.cursor='pointer';
-      el.addEventListener('click', function(e){
-        e.stopPropagation();
-        let c = prompt('Escreve o teu comentário:');
-        if(c) alert('Comentário publicado: ' + c);
-      });
-    }
-    if(el.children.length === 0 && el.innerText === 'Partilhar' && !el.dataset.ligado){
-      el.dataset.ligado='sim';
-      el.style.cursor='pointer';
-      el.addEventListener('click', function(e){
-        e.stopPropagation();
-        let link = location.href;
-        if(navigator.share){ navigator.share({title:'AfriRise', text:'Vê isto no AfriRise!', url:link}); }
-        else { prompt('Copia o link para partilhar:', link); }
       });
     }
   });
