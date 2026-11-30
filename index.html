@@ -511,5 +511,111 @@ window.ir = function(i){
   setTimeout(function(){ if(i===6) porFotoPerfil(); }, 150);
 };
 setTimeout(porFotoPerfil, 600);
-           </script></body>
+           </script><!-- INPUT GLOBAL DA FOTO - UM SÓ PARA TODA APP -->
+<input type="file" id="fotoGlobal" accept="image/*" style="display:none">
+
+<script>
+// 1. PUBLICAR - GUARDAR E MOSTRAR NA HORA NO HOME E NO PERFIL
+window.publicar = function(){
+  var caixa = document.getElementById('conteudo');
+  var campo = null;
+  if(caixa){
+    // Tentar todos: textarea, input de texto do Home
+    var todos = caixa.querySelectorAll('textarea, input[type="text"], input:not([type="file"]):not([type="hidden"])');
+    for(var i=0;i<todos.length;i++){
+      if(todos[i].value && todos[i].value.trim()!==''){ campo = todos[i]; break; }
+    }
+    if(!campo) campo = caixa.querySelector('textarea') || caixa.querySelector('input');
+  }
+  var texto = campo ? campo.value.trim() : '';
+  if(!texto){ toast('✍️ Escreve alguma coisa primeiro!'); return; }
+  var minhas = JSON.parse(localStorage.getItem('minhasPubs') || '[]');
+  minhas.unshift({texto:texto, data:new Date().toLocaleDateString('pt-MZ')});
+  localStorage.setItem('minhasPubs', JSON.stringify(minhas));
+  if(campo) campo.value='';
+  toast('✅ Publicado! Vê no Home e no Perfil!');
+  mostrarNoHome(texto);
+};
+
+function mostrarNoHome(texto){
+  var caixa = document.getElementById('conteudo');
+  if(!caixa) return;
+  // Se estamos no Home, meter a publicação no topo do feed
+  var primeiraPub = caixa.querySelector('.card');
+  if(primeiraPub && caixa.innerHTML.includes('Publicar')){
+    var div = document.createElement('div');
+    div.className = 'card';
+    div.innerHTML = '<b>Garicha • Agora</b><p style="margin:8px 0">'+texto+'</p><div class="acoes"><span>❤️ Gostar</span><span>💬 Comentar</span><span>↗️ Partilhar</span></div>';
+    // Meter depois do card de Publicar
+    primeiraPub.after(div);
+  }
+}
+
+// 2. MOSTRAR MINHAS PUBLICAÇÕES NO PERFIL - SEMPRE, MESMO SEM "SOBRE"
+function atualizarPerfil(){
+  var caixa = document.getElementById('conteudo');
+  if(!caixa) return;
+  // Estamos no Perfil se tem "Guardar Perfil" OU "Minhas Publicações"
+  if(!caixa.innerHTML.includes('Guardar Perfil') && !caixa.innerHTML.includes('Minhas Publicações')) return;
+  var minhas = JSON.parse(localStorage.getItem('minhasPubs') || '[]');
+  // Achar a caixa "Minhas Publicações"
+  var titulos = Array.from(caixa.querySelectorAll('*')).filter(function(e){ return e.textContent.trim()==='Minhas Publicações'; });
+  if(titulos.length===0){
+    // Se não existe, criar em baixo
+    var div = document.createElement('div');
+    div.className = 'card';
+    div.id = 'caixaMinhas';
+    div.innerHTML = '<h3>Minhas Publicações</h3><div id="listaMinhas"></div>';
+    caixa.appendChild(div);
+  }
+  var lista = document.getElementById('listaMinhas');
+  if(!lista){
+    // Se a caixa antiga existe, criar lista dentro dela
+    var caixaAntiga = titulos[0].parentElement;
+    caixaAntiga.innerHTML = '<h3>Minhas Publicações</h3><div id="listaMinhas"></div>';
+    lista = document.getElementById('listaMinhas');
+  }
+  if(minhas.length===0){
+    lista.innerHTML = '<p style="color:#777">Ainda não tens publicações. Vai ao Home e publica! ✍️</p>';
+  } else {
+    lista.innerHTML = minhas.map(function(p){
+      return '<div style="border-top:1px solid #eee;padding:10px 0"><b>Tu • '+p.data+'</b><p style="margin:6px 0">'+p.texto+'</p></div>';
+    }).join('');
+  }
+}
+
+// 3. FOTO - UM ÚNICO BOTÃO QUE ABRE SEMPRE
+document.addEventListener('click', function(e){
+  // Clicou no círculo G OU no botão Trocar Foto?
+  var t = e.target;
+  var eBotaoFoto = t.textContent && t.textContent.includes('Trocar Foto');
+  var eCirculoG = t.textContent && t.textContent.trim()==='G';
+  if(eBotaoFoto || eCirculoG){
+    e.stopPropagation();
+    document.getElementById('fotoGlobal').click();
+  }
+});
+
+document.getElementById('fotoGlobal').addEventListener('change', function(e){
+  var f = e.target.files[0]; if(!f) return;
+  var r = new FileReader();
+  r.onload = function(){
+    localStorage.setItem('fotoPerfil', r.result);
+    // Trocar o G pela foto na hora
+    var caixa = document.getElementById('conteudo');
+    var imgs = caixa.querySelectorAll('img');
+    // Se já há foto, trocar; se não, criar img por cima do G
+    var g = Array.from(caixa.querySelectorAll('div')).find(function(d){ return d.textContent.trim()==='G'; });
+    if(g){
+      g.innerHTML = '<img src="'+r.result+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%">';
+    }
+    toast('📷 Foto pronta! Clica em Guardar Perfil!');
+    e.target.value='';
+  };
+  r.readAsDataURL(f);
+});
+
+// Vigiar a cada 1 segundo para não falhar
+setInterval(atualizarPerfil, 1000);
+             </script></body>
 </html>
