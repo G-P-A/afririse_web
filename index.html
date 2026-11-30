@@ -233,4 +233,31 @@ setInterval(function(){
     }
   });
 }, 500);
-</script></body></html>
+</script><script>
+// CONNECT NO EXPLORE - 1 POR PESSOA
+setInterval(function(){
+  document.querySelectorAll('.card, .profile-card, [class*="person"], [class*="user"]').forEach(function(card){
+    // Se já tem botão, não cria outro
+    if(card.querySelector('.btn-explore-connect')) return;
+    // Só se tiver nome
+    if(!card.textContent.trim()) return;
+    var btn = document.createElement('button');
+    btn.className = 'btn-explore-connect';
+    btn.textContent = 'Connect';
+    btn.style.cssText = 'background:#1877F2;color:#fff;border:none;padding:6px 14px;border-radius:20px;font-weight:600;cursor:pointer;margin-top:6px;';
+    btn.onclick = function(e){
+      e.stopPropagation();
+      if(btn.textContent === 'Connect'){
+        btn.textContent = '✅ Conectado';
+        btn.style.background = '#42b72a';
+      } else {
+        btn.textContent = 'Connect';
+        btn.style.background = '#1877F2';
+      }
+    };
+    card.appendChild(btn);
+  });
+}, 800);
+</script>
+</body>
+                                          </html>
