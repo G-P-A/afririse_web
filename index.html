@@ -50,7 +50,65 @@ body{background:#f2f4f7;padding-bottom:70px}
 #toast{position:fixed;bottom:75px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;display:none;z-index:99;font-size:14px}
 </style>
 </head>
-<body>
+<style>
+#menuPartilha{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:none;align-items:flex-end;justify-content:center;z-index:200}
+#menuPartilha.show{display:flex}
+.share-box{background:#fff;width:100%;border-radius:20px 20px 0 0;padding:18px;text-align:center}
+.share-box button{width:100%;padding:13px;margin:6px 0;border:none;border-radius:12px;font-weight:700;font-size:15px;cursor:pointer}
+</style>
+
+<div id="menuPartilha" onclick="if(event.target.id==='menuPartilha')this.classList.remove('show')">
+<div class="share-box">
+<h3>↗️ Partilhar para onde?</h3>
+<button style="background:#25D366;color:#fff" onclick="partilharPara('whatsapp')">💬 WhatsApp</button>
+<button style="background:#1877F2;color:#fff" onclick="partilharPara('facebook')">📘 Facebook</button>
+<button style="background:#000;color:#fff" onclick="partilharPara('tiktok')">🎵 TikTok / Copiar Link</button>
+<button style="background:#eee" onclick="partilharPara('copiar')">🔗 Copiar Link</button>
+<button style="background:#fff;border:1px solid #ddd" onclick="document.getElementById('menuPartilha').classList.remove('show')">Fechar</button>
+</div>
+</div>
+
+<script>
+// MOVER O BANNER AFRIRISE DO MEIO PARA O FIM
+function moverBannerParaBaixo(){
+  var banner = document.querySelector('.banner');
+  var caixa = document.getElementById('conteudo');
+  if(banner && caixa){ caixa.appendChild(banner); }
+}
+setTimeout(moverBannerParaBaixo, 500);
+var irAntigo2 = window.ir;
+window.ir = function(i){
+  irAntigo2(i);
+  setTimeout(moverBannerParaBaixo, 100);
+};
+
+// PARTILHAR DE VERDADE - ESCOLHE ONDE
+var textoPartilha = 'AfriRise Connect - De Tete para o Mundo!';
+function abrirPartilha(texto){
+  textoPartilha = texto || textoPartilha;
+  // Se o telemóvel tem partilha nativa, mostra logo
+  if(navigator.share){
+    navigator.share({title:'AfriRise Connect', text:textoPartilha, url:location.href}).catch(function(){ document.getElementById('menuPartilha').classList.add('show'); });
+  } else {
+    document.getElementById('menuPartilha').classList.add('show');
+  }
+}
+function partilharPara(onde){
+  var link = location.href;
+  document.getElementById('menuPartilha').classList.remove('show');
+  if(onde==='whatsapp'){ window.open('https://wa.me/?text='+encodeURIComponent(textoPartilha+' '+link)); }
+  if(onde==='facebook'){ window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(link)); }
+  if(onde==='tiktok'){ navigator.clipboard.writeText(link); toast('🔗 Link copiado! Cola no TikTok!'); }
+  if(onde==='copiar'){ navigator.clipboard.writeText(link); toast('🔗 Link copiado!'); }
+}
+// FAZER TODOS OS BOTÕES PARTILHAR ABRIREM O MENU
+document.addEventListener('click', function(e){
+  if(e.target.textContent.includes('Partilhar')){
+    e.stopPropagation();
+    abrirPartilha(textoPartilha);
+  }
+});
+  </script><body>
 
 <div class="topo">
 <h1>AfriRise <span>Connect</span></h1>
