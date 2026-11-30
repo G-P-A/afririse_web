@@ -689,5 +689,115 @@ var intervaloFoto = setInterval(function(){
     return '<div style="border-top:1px solid #eee;padding:10px 0"><b>Tu • '+p.data+'</b><p style="margin:6px 0">'+(p.texto||'')+'</p>' + (p.foto ? '<img src="'+p.foto+'" style="width:100%;border-radius:12px">' : '') + '</div>';
   }).join('');
 }, 1000);
+  </script><style>
+#modalComentario{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:none;align-items:flex-end;justify-content:center;z-index:400}
+#modalComentario.show{display:flex}
+.com-box{background:#fff;width:100%;max-width:450px;max-height:75vh;border-radius:20px 20px 0 0;padding:16px;overflow-y:auto}
+.com-box input{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin-top:10px}
+#modalHistoria{position:fixed;inset:0;background:#000;display:none;align-items:center;justify-content:center;z-index:500;flex-direction:column}
+#modalHistoria.show{display:flex}
+#histBar{position:absolute;top:12px;left:12px;right:12px;height:4px;background:rgba(255,255,255,0.3);border-radius:4px;overflow:hidden}
+#histFill{height:100%;width:0%;background:#fff;transition:width 0.1s}
+</style>
+
+<!-- MODAL COMENTÁRIO -->
+<div id="modalComentario" onclick="if(event.target.id==='modalComentario')this.classList.remove('show')">
+<div class="com-box">
+<h3 id="comTitulo">💬 Comentários</h3>
+<div id="listaComs"></div>
+<input id="inputCom" placeholder="Escreve um comentário...">
+<button onclick="enviarComentario()" style="width:100%;padding:12px;background:#00A651;color:#fff;border:none;border-radius:10px;font-weight:700;margin-top:8px">Enviar Comentário</button>
+<button onclick="document.getElementById('modalComentario').classList.remove('show')" style="width:100%;padding:10px;background:#eee;border:none;border-radius:10px;margin-top:6px">Fechar</button>
+</div>
+</div>
+
+<!-- MODAL HISTÓRIA -->
+<div id="modalHistoria">
+<div id="histBar"><div id="histFill"></div></div>
+<div style="position:absolute;top:22px;left:14px;color:#fff;font-weight:700" id="histNome">Tu</div>
+<button onclick="document.getElementById('modalHistoria').classList.remove('show')" style="position:absolute;top:18px;right:14px;background:rgba(255,255,255,0.2);color:#fff;border:none;width:36px;height:36px;border-radius:50%;font-size:18px">✕</button>
+<img id="histImg" src="" style="width:100%;max-height:75vh;object-fit:cover">
+<p id="histTexto" style="color:#fff;padding:16px;text-align:center;font-size:18px;font-weight:600"></p>
+<div style="display:flex;gap:10px"><button onclick="histGostar()" style="padding:10px 18px;background:#FF4757;color:#fff;border:none;border-radius:20px;font-weight:700">❤️ Gostar</button><button onclick="histResponder()" style="padding:10px 18px;background:#fff;border:none;border-radius:20px;font-weight:700">💬 Responder</button></div>
+</div>
+
+<script>
+// DADOS
+var likes = JSON.parse(localStorage.getItem('likesAfri') || '{}');
+var comentarios = JSON.parse(localStorage.getItem('comsAfri') || '{}');
+var pubAtual = '';
+var histTimer = null;
+
+// 1. GOSTAR - CONTA DE VERDADE E FICA GUARDADO
+document.addEventListener('click', function(e){
+  var t = e.target;
+  // Clicou em Gostar?
+  if(t.textContent && t.textContent.includes('Gostar')){
+    var card = t.closest('.card');
+    var chave = card ? card.innerText.slice(0,60) : t.textContent;
+    var jaGostou = likes[chave] && likes[chave].eu;
+    if(jaGostou){
+      likes[chave].total--; likes[chave].eu = false;
+      t.style.color=''; t.textContent = '❤️ Gostar';
+    } else {
+      if(!likes[chave]) likes[chave]={total:0,eu:false};
+      likes[chave].total++; likes[chave].eu = true;
+      t.style.color='#FF4757'; t.textContent = '❤️ Gostar ('+likes[chave].total+')';
+    }
+    localStorage.setItem('likesAfri', JSON.stringify(likes));
+    toast(jaGostou ? '💔 Tiraste o gosto!' : '❤️ Gostaste! Total: '+likes[chave].total);
+  }
+  // 2. COMENTAR - ABRE MODAL
+  if(t.textContent && t.textContent.includes('Comentar')){
+    var card2 = t.closest('.card');
+    pubAtual = card2 ? card2.innerText.slice(0,60) : 'pub';
+    document.getElementById('comTitulo').textContent = '💬 Comentários';
+    mostrarComs();
+    document.getElementById('modalComentario').classList.add('show');
+    setTimeout(function(){ document.getElementById('inputCom').focus(); }, 200);
+  }
+});
+
+function mostrarComs(){
+  var lista = document.getElementById('listaComs');
+  var arr = comentarios[pubAtual] || [];
+  if(arr.length===0) lista.innerHTML = '<p style="color:#777;margin-top:10px">Ainda sem comentários. Sê o primeiro! 👇</p>';
+  else lista.innerHTML = arr.map(function(c){ return '<div style="background:#f5f5f5;padding:10px;border-radius:10px;margin:8px 0"><b>Garicha</b> <span style="color:#999;font-size:12px">'+c.data+'</span><p style="margin:4px 0">'+c.texto+'</p></div>'; }).join('');
+}
+function enviarComentario(){
+  var inp = document.getElementById('inputCom');
+  var txt = inp.value.trim();
+  if(!txt){ toast('✍️ Escreve um comentário!'); return; }
+  if(!comentarios[pubAtual]) comentarios[pubAtual]=[];
+  comentarios[pubAtual].push({texto:txt, data:new Date().toLocaleDateString('pt-MZ')});
+  localStorage.setItem('comsAfri', JSON.stringify(comentarios));
+  inp.value=''; mostrarComs(); toast('✅ Comentário publicado!');
+}
+
+// 3. HISTÓRIA - CLICA E ABRE
+document.addEventListener('click', function(e){
+  var t = e.target;
+  // História é o círculo com nome em baixo - Tu, Amélia, Chidi...
+  var nomesHist = ['Tu','Amélia','Chidi','Santos','Maria','João','Lúcia'];
+  var texto = t.textContent ? t.textContent.trim() : '';
+  var eHist = nomesHist.includes(texto) || (t.closest && t.closest('div') && nomesHist.includes(t.closest('div').textContent.trim().split('\n')[0]));
+  // Também se clicou numa imagem redonda no topo
+  if(t.tagName==='IMG' && t.style.borderRadius==='50%') eHist = true;
+  if(eHist){
+    var nome = nomesHist.includes(texto) ? texto : 'Tu';
+    var fotos = {'Tu':'https://i.pravatar.cc/400?img=12','Amélia':'https://i.pravatar.cc/400?img=32','Chidi':'https://i.pravatar.cc/400?img=59','Santos':'https://i.pravatar.cc/400?img=11','Maria':'https://i.pravatar.cc/400?img=47','João':'https://i.pravatar.cc/400?img=68','Lúcia':'https://i.pravatar.cc/400?img=44'};
+    document.getElementById('histNome').textContent = nome + ' • Agora';
+    document.getElementById('histImg').src = fotos[nome] || fotos['Tu'];
+    document.getElementById('histTexto').textContent = nome==='Tu' ? 'A tua história! Juntos subimos ao mais alto! 🔥' : 'História de '+nome+' - AfriRise Connect 🇲🇿';
+    document.getElementById('modalHistoria').classList.add('show');
+    var w = 0; clearInterval(histTimer);
+    histTimer = setInterval(function(){
+      w+=1; document.getElementById('histFill').style.width = w+'%';
+      if(w>=100){ clearInterval(histTimer); document.getElementById('modalHistoria').classList.remove('show'); }
+    }, 50);
+  }
+});
+function histGostar(){ toast('❤️ Gostaste da história!'); }
+function histResponder(){ document.getElementById('modalHistoria').classList.remove('show'); document.getElementById('modalComentario').classList.add('show'); }
   </script></body>
 </html>
