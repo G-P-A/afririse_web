@@ -799,5 +799,50 @@ document.addEventListener('click', function(e){
 });
 function histGostar(){ toast('❤️ Gostaste da história!'); }
 function histResponder(){ document.getElementById('modalHistoria').classList.remove('show'); document.getElementById('modalComentario').classList.add('show'); }
+  </script><script>
+// MATAR O POPUP ANTIGO DE COMENTÁRIO
+function matarPopupAntigo(){
+  // Achar qualquer modal que tenha "Aqui vais poder comentar"
+  document.querySelectorAll('div').forEach(function(d){
+    if(d.textContent.includes('Aqui vais poder comentar')){
+      d.style.display='none';
+      d.remove();
+    }
+  });
+  // Se o modal antigo tem id, esconder também
+  ['modal','popup','modalCom','comentModal'].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el && el.textContent.includes('Aqui vais poder')) el.remove();
+  });
+}
+
+// Sobrescrever a função antiga de comentar - não deixar ela abrir o popup velho
+window.comentar = function(){ abrirComsNovo(); };
+window.mostrarComentarios = function(){ abrirComsNovo(); };
+
+function abrirComsNovo(){
+  matarPopupAntigo();
+  var pub = 'pub-geral';
+  window.pubAtual = pub;
+  if(typeof mostrarComs === 'function') mostrarComs();
+  var m = document.getElementById('modalComentario');
+  if(m) m.classList.add('show');
+}
+
+// Quando clicares em Comentar, matar o velho primeiro
+document.addEventListener('click', function(e){
+  if(e.target.textContent && e.target.textContent.includes('Comentar')){
+    setTimeout(matarPopupAntigo, 50);
+    setTimeout(matarPopupAntigo, 300);
+  }
+  // Se clicar em OK ou Voltar do popup velho, matar também
+  if(e.target.textContent && (e.target.textContent.trim()==='OK' || e.target.textContent.includes('Voltar'))){
+    matarPopupAntigo();
+  }
+}, true);
+
+// Vigiar sempre - se o velho aparecer, mata!
+setInterval(matarPopupAntigo, 800);
+matarPopupAntigo();
   </script></body>
 </html>
