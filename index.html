@@ -1,6 +1,22 @@
 <!DOCTYPE html>
 <html lang="pt">
-<head>
+<head></header>
+
+<!-- ÍCONES ORIGINAIS - IGUAL À FOTO -->
+<style>
+.barra-top{display:flex;justify-content:space-around;align-items:center;background:#fff;padding:8px 2px;border-bottom:1px solid #eee;position:sticky;top:56px;z-index:9}
+.barra-top span{font-size:30px;padding:6px 10px;border-radius:12px;cursor:pointer}
+.barra-top .on{background:#e8f8e8;border-bottom:4px solid #FFC107}
+</style>
+<div class="barra-top">
+<span class="on" onclick="toast('🏠 Home')">🏠</span>
+<span onclick="toast('🔍 Pesquisar')">🔍</span>
+<span onclick="toast('👥 Amigos / Comunidades')">👥</span>
+<span onclick="toast('💬 Mensagens')">💬</span>
+<span onclick="toast('📅 Eventos')">📅</span>
+<span onclick="toast('💰 Oportunidades / Dinheiro')">💰</span>
+<span onclick="abrirConta()">👤</span>
+</div>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Conecta - Tudo a Funcionar</title>
