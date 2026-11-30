@@ -452,5 +452,64 @@ window.ir = function(i){
   setTimeout(function(){ if(i===6) mostrarMinhasPubs(); }, 100);
 };
 setTimeout(function(){ mostrarMinhasPubs(); }, 500);
-  </script></body>
+  </script><script>
+// 1. CORRIGIR PUBLICAR - PROCURAR INPUT OU TEXTAREA
+window.publicar = function(){
+  var caixa = document.getElementById('conteudo');
+  // Procurar em todo o lado: input de publicar + textarea
+  var campo = null;
+  if(caixa){
+    // O campo do Home é o primeiro input com placeholder ou o textarea
+    campo = caixa.querySelector('textarea');
+    if(!campo) campo = caixa.querySelector('input[type="text"]');
+    if(!campo) campo = caixa.querySelector('input:not([type="file"])');
+  }
+  if(!campo) campo = document.getElementById('txt');
+  var texto = campo ? campo.value.trim() : '';
+  if(!texto){ toast('✍️ Escreve alguma coisa primeiro!'); if(campo) campo.focus(); return; }
+  var minhas = JSON.parse(localStorage.getItem('minhasPubs') || '[]');
+  minhas.unshift({texto:texto, data:new Date().toLocaleDateString('pt-MZ')});
+  localStorage.setItem('minhasPubs', JSON.stringify(minhas));
+  campo.value='';
+  toast('✅ Publicado! Vai ao Perfil para ver!');
+};
+
+// 2. FOTO NO PERFIL - TROCAR O G VERDE POR FOTO
+function porFotoPerfil(){
+  var caixa = document.getElementById('conteudo');
+  if(!caixa || !caixa.innerHTML.includes('Guardar Perfil')) return;
+  if(document.getElementById('btnFotoPerfil')) return;
+  var fotoSalva = localStorage.getItem('fotoPerfil') || '';
+  // Achar o círculo G
+  var circulo = caixa.querySelector('div');
+  // Meter botão de foto por baixo do nome
+  var inputNome = caixa.querySelector('input');
+  if(inputNome){
+    inputNome.insertAdjacentHTML('beforebegin','<div style="text-align:center"><img id="fotoPerfilGrande" src="'+(fotoSalva||'')+'" style="width:100px;height:100px;border-radius:50%;object-fit:cover;display:'+(fotoSalva?'block':'none')+';margin:0 auto 8px;border:3px solid #00A651"><button id="btnFotoPerfil" onclick="document.getElementById(\'inputFotoPerfil2\').click()" style="padding:10px 16px;background:#eee;border:none;border-radius:10px;font-weight:700">📷 Trocar Foto do Perfil</button><input type="file" id="inputFotoPerfil2" accept="image/*" style="display:none"></div>');
+    // Se já tem foto, esconder o G
+    if(fotoSalva){
+      var g = Array.from(caixa.querySelectorAll('div')).find(function(d){ return d.textContent.trim()==='G'; });
+      if(g) g.style.display='none';
+    }
+    document.getElementById('inputFotoPerfil2').addEventListener('change', function(e){
+      var f = e.target.files[0]; if(!f) return;
+      var r = new FileReader();
+      r.onload = function(){
+        localStorage.setItem('fotoPerfil', r.result);
+        document.getElementById('fotoPerfilGrande').src = r.result;
+        document.getElementById('fotoPerfilGrande').style.display='block';
+        toast('📷 Foto pronta! Clica em Guardar Perfil!');
+      };
+      r.readAsDataURL(f);
+    });
+  }
+}
+
+var irAntigoFoto = window.ir;
+window.ir = function(i){
+  irAntigoFoto(i);
+  setTimeout(function(){ if(i===6) porFotoPerfil(); }, 150);
+};
+setTimeout(porFotoPerfil, 600);
+           </script></body>
 </html>
