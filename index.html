@@ -234,26 +234,29 @@ setInterval(function(){
   });
 }, 500);
 </script><script>
-// CONNECT NO EXPLORE - 1 POR PESSOA
+// CONNECT SÓ NO EXPLORE
 setInterval(function(){
-  document.querySelectorAll('.card, .profile-card, [class*="person"], [class*="user"]').forEach(function(card){
-    // Se já tem botão, não cria outro
-    if(card.querySelector('.btn-explore-connect')) return;
-    // Só se tiver nome
-    if(!card.textContent.trim()) return;
+  // Acha a secção Explore
+  var explore = null;
+  document.querySelectorAll('h1,h2,h3,div').forEach(function(el){
+    if(el.textContent.trim() === 'Explore' || el.textContent.trim().startsWith('Explore')) explore = el;
+  });
+  if(!explore) return;
+  var box = explore.parentElement;
+  if(!box) return;
+  box.querySelectorAll('div').forEach(function(card){
+    // Só cartões com nome e cidade - Garicha, Amélia...
+    if(!card.textContent.includes('Tete') && !card.textContent.includes('Matola') && !card.textContent.includes('Lagos') && !card.textContent.includes('Londres')) return;
+    if(card.querySelector('.btn-só-explore')) return;
+    if(card.querySelectorAll('div').length > 3) return;
     var btn = document.createElement('button');
-    btn.className = 'btn-explore-connect';
+    btn.className = 'btn-só-explore';
     btn.textContent = 'Connect';
-    btn.style.cssText = 'background:#1877F2;color:#fff;border:none;padding:6px 14px;border-radius:20px;font-weight:600;cursor:pointer;margin-top:6px;';
+    btn.style.cssText = 'background:#1877F2;color:#fff;border:none;padding:6px 14px;border-radius:20px;font-weight:600;cursor:pointer;margin-top:6px;display:block;';
     btn.onclick = function(e){
       e.stopPropagation();
-      if(btn.textContent === 'Connect'){
-        btn.textContent = '✅ Conectado';
-        btn.style.background = '#42b72a';
-      } else {
-        btn.textContent = 'Connect';
-        btn.style.background = '#1877F2';
-      }
+      if(btn.textContent === 'Connect'){ btn.textContent = '✅ Conectado'; btn.style.background = '#42b72a'; }
+      else { btn.textContent = 'Connect'; btn.style.background = '#1877F2'; }
     };
     card.appendChild(btn);
   });
