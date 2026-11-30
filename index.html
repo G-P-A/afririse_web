@@ -1007,5 +1007,87 @@ document.addEventListener('click', function(e){
     }, 400);
   }
 });
-  </script></body>
+  </script><input type="file" id="fotoPubFinal" accept="image/*" style="display:none">
+<script>
+// === RESGATE FINAL - SEM INTERVALOS, SEM PISCA ===
+var fotoFinal = '';
+var pubAtualFinal = '';
+
+// 1. QUANDO CLICAS EM HOME, METER O BOTÃO FOTO
+function meterBotaoFoto(){
+  var caixa = document.getElementById('conteudo');
+  if(!caixa) return;
+  if(!caixa.innerHTML.includes('No que estás a pensar')) return;
+  if(document.getElementById('btnFotoFinal')) return;
+  var btns = caixa.querySelectorAll('button');
+  var btnPub = null;
+  for(var i=0;i<btns.length;i++){ if(btns[i].textContent.includes('Publicar')){ btnPub = btns[i]; break; } }
+  if(!btnPub) return;
+  var div = document.createElement('div');
+  div.style.cssText = 'display:flex;gap:8px;margin-bottom:8px';
+  div.innerHTML = '<button id="btnFotoFinal" style="flex:1;padding:10px;background:#eee;border:none;border-radius:10px;font-weight:700">📷 Foto</button><img id="prevFinal" src="" style="width:50px;height:50px;border-radius:10px;object-fit:cover;display:none">';
+  btnPub.parentNode.insertBefore(div, btnPub);
+  document.getElementById('btnFotoFinal').onclick = function(){ document.getElementById('fotoPubFinal').click(); };
+}
+
+document.getElementById('fotoPubFinal').addEventListener('change', function(e){
+  var f = e.target.files[0]; if(!f) return;
+  var r = new FileReader();
+  r.onload = function(){
+    fotoFinal = r.result;
+    var prev = document.getElementById('prevFinal');
+    if(prev){ prev.src = fotoFinal; prev.style.display='block'; }
+    toast('📷 Foto pronta! Agora escreve e clica Publicar!');
+  };
+  r.readAsDataURL(f);
+});
+
+// 2. PUBLICAR COM TEXTO + FOTO E MOSTRAR NA HORA
+window.publicar = function(){
+  var caixa = document.getElementById('conteudo');
+  var campo = caixa ? caixa.querySelector('input[placeholder*="pensar"]') || caixa.querySelector('textarea') || caixa.querySelector('input[type="text"]') : null;
+  var texto = campo ? campo.value.trim() : '';
+  if(!texto && !fotoFinal){ toast('✍️ Escreve algo ou escolhe foto!'); return; }
+  var minhas = JSON.parse(localStorage.getItem('minhasPubs') || '[]');
+  minhas.unshift({texto:texto, foto:fotoFinal, data:new Date().toLocaleDateString('pt-MZ')});
+  localStorage.setItem('minhasPubs', JSON.stringify(minhas));
+  if(campo) campo.value='';
+  fotoFinal = '';
+  var prev = document.getElementById('prevFinal'); if(prev) prev.style.display='none';
+  toast('✅ Publicado! Vai ao Perfil para ver!');
+  // Mostrar na hora no Home, em baixo do card de publicar
+  var cards = caixa.querySelectorAll('.card');
+  if(cards.length>0){
+    var div = document.createElement('div');
+    div.className = 'card';
+    div.innerHTML = '<b>Garicha • Agora</b><p style="margin:8px 0">'+texto+'</p>' + (minhas[0].foto ? '<img src="'+minhas[0].foto+'" style="width:100%;border-radius:12px;display:block">' : '') + '<div style="display:flex;gap:16px;margin-top:10px;font-weight:700"><span>❤️ Gostar</span><span>💬 Comentar</span><span>↗️ Partilhar</span></div>';
+    cards[0].after(div);
+  }
+};
+
+// 3. QUANDO CLICAS EM PERFIL, MOSTRAR AS PUBLICAÇÕES
+function mostrarPerfilFinal(){
+  var caixa = document.getElementById('conteudo');
+  if(!caixa || !caixa.innerHTML.includes('Minhas Publicações')) return;
+  var minhas = JSON.parse(localStorage.getItem('minhasPubs') || '[]');
+  var lista = document.getElementById('listaMinhas') || document.getElementById('listaMinhasCongelada');
+  if(!lista) return;
+  if(lista.id === 'listaMinhasCongelada') lista.id = 'listaMinhas';
+  if(minhas.length===0){ lista.innerHTML = '<p style="color:#777">Ainda não tens publicações. Vai ao Home e publica! ✍️</p>'; return; }
+  lista.innerHTML = minhas.map(function(p){
+    return '<div style="border-top:1px solid #eee;padding:10px 0"><b>Tu • '+p.data+'</b><p style="margin:6px 0">'+(p.texto||'')+'</p>' + (p.foto ? '<img src="'+p.foto+'" style="width:100%;border-radius:12px;display:block">' : '') + '<div style="display:flex;gap:16px;margin-top:10px;font-weight:700"><span>❤️ Gostar</span><span>💬 Comentar</span><span>↗️ Partilhar</span></div></div>';
+  }).join('');
+}
+
+// 4. OUVIR CLIQUES - SEM INTERVALO!
+document.addEventListener('click', function(e){
+  var txt = e.target.textContent || '';
+  setTimeout(function(){ meterBotaoFoto(); mostrarPerfilFinal(); }, 300);
+  setTimeout(function(){ meterBotaoFoto(); mostrarPerfilFinal(); }, 800);
+});
+
+// Correr agora
+meterBotaoFoto();
+mostrarPerfilFinal();
+</script></body>
 </html>
