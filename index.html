@@ -617,5 +617,77 @@ document.getElementById('fotoGlobal').addEventListener('change', function(e){
 
 // Vigiar a cada 1 segundo para não falhar
 setInterval(atualizarPerfil, 1000);
-             </script></body>
+             </script><!-- INPUT FOTO PUBLICAR -->
+<input type="file" id="fotoPublicar" accept="image/*" style="display:none">
+
+<script>
+var fotoParaPublicar = '';
+
+// 1. METER BOTÃO 📷 FOTO NO CARD DE PUBLICAR
+function porBotaoFotoPublicar(){
+  var caixa = document.getElementById('conteudo');
+  if(!caixa || !caixa.innerHTML.includes('Publicar')) return;
+  if(document.getElementById('btnFotoPub')) return;
+  var btnPub = Array.from(caixa.querySelectorAll('button')).find(function(b){ return b.textContent.includes('Publicar'); });
+  if(!btnPub) return;
+  btnPub.insertAdjacentHTML('beforebegin','<div style="display:flex;gap:8px;margin-bottom:8px"><button id="btnFotoPub" onclick="document.getElementById(\'fotoPublicar\').click()" style="flex:1;padding:10px;background:#eee;border:none;border-radius:10px;font-weight:700">📷 Foto</button><img id="prevPub" src="" style="width:50px;height:50px;border-radius:10px;object-fit:cover;display:none"></div>');
+}
+
+document.getElementById('fotoPublicar').addEventListener('change', function(e){
+  var f = e.target.files[0]; if(!f) return;
+  var r = new FileReader();
+  r.onload = function(){
+    fotoParaPublicar = r.result;
+    var prev = document.getElementById('prevPub');
+    if(prev){ prev.src = fotoParaPublicar; prev.style.display='block'; }
+    toast('📷 Foto pronta! Escreve e clica em Publicar!');
+  };
+  r.readAsDataURL(f);
+});
+
+// 2. PUBLICAR COM TEXTO + FOTO
+window.publicar = function(){
+  var caixa = document.getElementById('conteudo');
+  var campo = null;
+  if(caixa){
+    var todos = caixa.querySelectorAll('textarea, input[type="text"], input:not([type="file"]):not([type="hidden"])');
+    for(var i=0;i<todos.length;i++){ if(todos[i].value && todos[i].value.trim()!==''){ campo = todos[i]; break; } }
+    if(!campo) campo = caixa.querySelector('textarea') || caixa.querySelector('input');
+  }
+  var texto = campo ? campo.value.trim() : '';
+  if(!texto && !fotoParaPublicar){ toast('✍️ Escreve alguma coisa ou escolhe uma foto!'); return; }
+  var minhas = JSON.parse(localStorage.getItem('minhasPubs') || '[]');
+  minhas.unshift({texto:texto, foto:fotoParaPublicar, data:new Date().toLocaleDateString('pt-MZ')});
+  localStorage.setItem('minhasPubs', JSON.stringify(minhas));
+  if(campo) campo.value='';
+  // Mostrar na hora no Home
+  var primeiraPub = caixa.querySelector('.card');
+  if(primeiraPub){
+    var div = document.createElement('div');
+    div.className = 'card';
+    div.innerHTML = '<b>Garicha • Agora</b><p style="margin:8px 0">'+texto+'</p>' + (fotoParaPublicar ? '<img src="'+fotoParaPublicar+'" style="width:100%;border-radius:12px;margin:6px 0">' : '') + '<div class="acoes"><span>❤️ Gostar</span><span>💬 Comentar</span><span>↗️ Partilhar</span></div>';
+    primeiraPub.after(div);
+  }
+  fotoParaPublicar = '';
+  var prev = document.getElementById('prevPub'); if(prev) prev.style.display='none';
+  toast('✅ Publicado com foto! Vê no Home e no Perfil!');
+};
+
+// 3. MOSTRAR FOTO TAMBÉM NO PERFIL
+var intervaloFoto = setInterval(function(){
+  porBotaoFotoPublicar();
+  var caixa = document.getElementById('conteudo');
+  if(!caixa) return;
+  if(!caixa.innerHTML.includes('Minhas Publicações')) return;
+  var lista = document.getElementById('listaMinhas');
+  if(!lista) return;
+  var minhas = JSON.parse(localStorage.getItem('minhasPubs') || '[]');
+  if(minhas.length===0) return;
+  // Se a lista já tem foto, não mexer
+  if(lista.innerHTML.includes('<img') && minhas[0].foto) return;
+  lista.innerHTML = minhas.map(function(p){
+    return '<div style="border-top:1px solid #eee;padding:10px 0"><b>Tu • '+p.data+'</b><p style="margin:6px 0">'+(p.texto||'')+'</p>' + (p.foto ? '<img src="'+p.foto+'" style="width:100%;border-radius:12px">' : '') + '</div>';
+  }).join('');
+}, 1000);
+  </script></body>
 </html>
