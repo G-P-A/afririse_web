@@ -963,5 +963,49 @@ setInterval(function(){
   desenharPerfilFinal();
 }, 2000);
 desenharPerfilFinal();
+  </script><script>
+// 1. MATAR TODOS OS INTERVALOS ANTIGOS QUE FAZEM PISCAR
+for(var i=1; i<1000; i++){ clearInterval(i); clearTimeout(i); }
+
+// 2. DESENHAR O PERFIL UMA SÓ VEZ - SEM INTERVALO NENHUM!
+function desenharPerfilSemPiscar(){
+  var caixa = document.getElementById('conteudo');
+  if(!caixa || !caixa.innerHTML.includes('Minhas Publicações')) return;
+  var minhas = JSON.parse(localStorage.getItem('minhasPubs') || '[]');
+  if(minhas.length===0) return;
+  var lista = document.getElementById('listaMinhas');
+  if(!lista) return;
+
+  lista.innerHTML = minhas.map(function(p){
+    return '<div style="border-top:1px solid #eee;padding:10px 0">'
+      + '<b>Tu • '+p.data+'</b>'
+      + '<p style="margin:6px 0">'+(p.texto||'')+'</p>'
+      + (p.foto ? '<img src="'+p.foto+'" style="width:100%;border-radius:12px;display:block;animation:none!important;transition:none!important">' : '')
+      + '<div style="display:flex;gap:16px;margin-top:10px;font-weight:700">'
+      + '<span>❤️ Gostar</span><span>💬 Comentar</span><span>↗️ Partilhar</span>'
+      + '</div></div>';
+  }).join('');
+
+  // 3. CONGELAR - tirar o id para os códigos velhos não acharem mais!
+  lista.id = 'listaMinhasCongelada';
+}
+
+// Desenhar agora
+desenharPerfilSemPiscar();
+
+// Desenhar só quando entrares no Perfil, não a cada segundo!
+document.addEventListener('click', function(e){
+  if(e.target.textContent && (e.target.textContent.includes('Perfil') || e.target.textContent.includes('perfil'))){
+    setTimeout(function(){
+      var l = document.getElementById('listaMinhas');
+      if(l) desenharPerfilSemPiscar();
+      else {
+        // Se já congelamos, voltar a procurar pela congelada
+        var lc = document.getElementById('listaMinhasCongelada');
+        if(lc){ lc.id = 'listaMinhas'; desenharPerfilSemPiscar(); }
+      }
+    }, 400);
+  }
+});
   </script></body>
 </html>
