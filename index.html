@@ -409,5 +409,48 @@ function corrigirTodosPartilhar(){
 // Correr a cada 1 segundo para apanhar as publicações novas
 setInterval(corrigirTodosPartilhar, 1000);
 corrigirTodosPartilhar();
-</script></body>
+</script><script>
+// 1. GUARDAR O QUE PUBLICAS
+var publicarVelho = window.publicar;
+window.publicar = function(){
+  var txt = document.getElementById('txt');
+  var texto = txt ? txt.value.trim() : '';
+  if(!texto){ toast('✍️ Escreve alguma coisa primeiro!'); return; }
+  var minhas = JSON.parse(localStorage.getItem('minhasPubs') || '[]');
+  minhas.unshift({texto:texto, data:new Date().toLocaleDateString('pt-MZ')});
+  localStorage.setItem('minhasPubs', JSON.stringify(minhas));
+  if(txt) txt.value='';
+  toast('✅ Publicado! Vai ao Perfil para ver!');
+};
+
+// 2. MOSTRAR NO PERFIL
+function mostrarMinhasPubs(){
+  var caixa = document.getElementById('conteudo');
+  if(!caixa) return;
+  // Só no Perfil
+  if(!caixa.innerHTML.includes('Sobre')) return;
+  if(document.querySelector('.minhas-pubs')) return;
+
+  var minhas = JSON.parse(localStorage.getItem('minhasPubs') || '[]');
+  var html = '<div class="card minhas-pubs"><h3>📝 Minhas Publicações ('+minhas.length+')</h3>';
+
+  if(minhas.length===0){
+    html += '<p style="color:#777;margin-top:10px">Ainda não publicaste nada.<br>Vai ao Home, escreve e clica em Publicar! ✍️</p>';
+  } else {
+    minhas.forEach(function(p){
+      html += '<div style="border-top:1px solid #eee;padding:12px 0"><b>Tu • '+p.data+'</b><p style="margin:6px 0;color:#333">'+p.texto+'</p><div class="acoes" style="font-size:13px"><span onclick="toast(\'❤️ Gostaste!\')">❤️ Gostar</span><span onclick="toast(\'💬 Comentário guardado!\')">💬 Comentar</span><span onclick="toast(\'🔗 Partilhado!\')">↗️ Partilhar</span></div></div>';
+    });
+  }
+  html += '</div>';
+  caixa.insertAdjacentHTML('beforeend', html);
+}
+
+// 3. LIGAR AO CLIQUE DO PERFIL
+var irAntigoPerfil = window.ir;
+window.ir = function(i){
+  irAntigoPerfil(i);
+  setTimeout(function(){ if(i===6) mostrarMinhasPubs(); }, 100);
+};
+setTimeout(function(){ mostrarMinhasPubs(); }, 500);
+  </script></body>
 </html>
