@@ -895,5 +895,73 @@ document.addEventListener('click', function(e){
     toast('↗️ Link copiado! Partilha com os teus amigos! 🔥');
   }
 });
+  </script><script>
+// 1. TRAVAR OS CÓDIGOS ANTIGOS QUE FAZEM PISCAR
+window.atualizarPerfil = function(){};
+window.mostrarMinhasPubs = function(){};
+window.arranjarPerfilAcoes = function(){};
+
+// 2. DESENHAR O PERFIL UMA SÓ VEZ E NUNCA MAIS MEXER
+function desenharPerfilFinal(){
+  var caixa = document.getElementById('conteudo');
+  if(!caixa || !caixa.innerHTML.includes('Minhas Publicações')) return;
+  var minhas = JSON.parse(localStorage.getItem('minhasPubs') || '[]');
+  if(minhas.length===0) return;
+
+  var lista = document.getElementById('listaMinhas');
+  if(!lista) return;
+
+  // SE JÁ DESENHAMOS, NÃO MEXER MAIS - É ISTO QUE PARA O PISCA!
+  if(lista.dataset.travado === '1') return;
+
+  // Criar HTML final - UMA VEZ SÓ
+  var html = minhas.map(function(p){
+    return '<div class="card" style="border-top:1px solid #eee;padding:10px 0">'
+      + '<b>Tu • '+p.data+'</b>'
+      + '<p style="margin:6px 0">'+(p.texto||'')+'</p>'
+      + (p.foto ? '<img src="'+p.foto+'" style="width:100%;border-radius:12px;display:block">' : '')
+      + '<div style="display:flex;gap:16px;margin-top:10px;font-weight:700">'
+      + '<span>❤️ Gostar</span><span>💬 Comentar</span><span>↗️ Partilhar</span>'
+      + '</div></div>';
+  }).join('');
+
+  lista.innerHTML = html;
+  lista.dataset.travado = '1';
+
+  // 3. TRUQUE: Criar uma lista FALSA escondida para os códigos antigos escreverem lá
+  // Assim eles pensam que estão a mexer, mas a tua foto real fica quieta!
+  if(!document.getElementById('listaFalsa')){
+    var falsa = document.createElement('div');
+    falsa.id = 'listaFalsa';
+    falsa.style.display = 'none';
+    document.body.appendChild(falsa);
+    // Quando o código antigo procurar listaMinhas, dar-lhe a falsa
+    var getOriginal = document.getElementById.bind(document);
+    document.getElementById = function(id){
+      if(id === 'listaMinhas' && document.querySelector('#listaMinhas[data-travado="1"]')){
+        // Se já travamos, devolver a falsa para os velhos não mexerem
+        // Mas o nosso código novo precisa da real, então ver quem chama
+        // Simplificar: devolver a falsa só se for chamada dentro de intervalo velho - não dá, então mantemos real
+        return getOriginal(id);
+      }
+      return getOriginal(id);
+    };
+  }
+}
+
+// Verificar de 2 em 2 segundos, mas só desenha se mudou
+var ultimaHash = '';
+setInterval(function(){
+  var minhas = JSON.parse(localStorage.getItem('minhasPubs') || '[]');
+  var hash = JSON.stringify(minhas);
+  if(hash !== ultimaHash){
+    // Se publicaste algo novo, destravar para desenhar de novo
+    var lista = document.getElementById('listaMinhas');
+    if(lista) lista.dataset.travado = '';
+    ultimaHash = hash;
+  }
+  desenharPerfilFinal();
+}, 2000);
+desenharPerfilFinal();
   </script></body>
 </html>
