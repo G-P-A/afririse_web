@@ -263,5 +263,57 @@ window.ir = function(i){
   }, 50);
 };
 setTimeout(function(){ montarStories(); montarPubs(); }, 300);
-  </script></body>
+  </script><style>
+/* FORÇAR LOGO PARA ESQUERDA */
+.topo{display:flex !important;align-items:center !important;justify-content:space-between !important;text-align:left !important;padding:14px !important}
+.topo h1{font-size:22px !important;text-align:left !important}
+.topo p{display:none !important}
+/* TIRAR LEGENDA DOS ÍCONES PARA ECONOMIZAR ESPAÇO */
+.menu div small{display:none !important}
+.menu div{padding:12px 4px !important}
+.menu div b{font-size:26px !important}
+#legendaTopo{background:#00A651;color:#fff;text-align:center;padding:7px;font-weight:700;font-size:14px;display:none}
+#legendaTopo.show{display:block}
+</style>
+
+<div id="legendaTopo">🏠 Home</div>
+
+<script>
+// 1. FORÇAR PT MOÇAMBIQUE 🇲🇿
+function forcarPT(){
+  var btns = document.querySelectorAll('.topo button');
+  btns.forEach(function(b){ b.textContent = 'PT 🇲🇿'; b.onclick = function(){ toast('Idioma: Português - Moçambique 🇲🇿'); } });
+  // Tirar o "From Tete..." se ainda estiver lá
+  document.querySelectorAll('.topo p').forEach(function(p){ p.style.display='none'; });
+  // Mover logo para esquerda
+  var topo = document.querySelector('.topo');
+  if(topo){ topo.style.display='flex'; topo.style.justifyContent='space-between'; topo.style.textAlign='left'; }
+}
+// 2. LEGENDA EM CIMA QUANDO CLICAS NO ÍCONE
+var nomes = ['🏠 Home','🔍 Explore','👥 Comunidade','💬 Mensagens','📅 Eventos','💰 Oportunidades','👤 Perfil'];
+function mostrarLegenda(i){
+  var leg = document.getElementById('legendaTopo');
+  if(!leg) return;
+  leg.textContent = nomes[i];
+  leg.classList.add('show');
+  // Esconder legenda depois de 2 segundos
+  clearTimeout(window._tLeg);
+  window._tLeg = setTimeout(function(){ leg.classList.remove('show'); }, 2000);
+}
+// Ligar legenda ao clique
+var irAntigo3 = window.ir;
+window.ir = function(i){
+  irAntigo3(i);
+  forcarPT();
+  mostrarLegenda(i);
+};
+// Mover a legenda para logo a seguir ao menu
+setTimeout(function(){
+  forcarPT();
+  var leg = document.getElementById('legendaTopo');
+  var menu = document.querySelector('.menu');
+  if(leg && menu){ menu.after(leg); }
+  mostrarLegenda(0);
+}, 300);
+</script></body>
 </html>
