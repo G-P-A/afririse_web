@@ -315,5 +315,21 @@ setTimeout(function(){
   if(leg && menu){ menu.after(leg); }
   mostrarLegenda(0);
 }, 300);
+</script><style>
+/* FAZER OS 7 ÍCONES CABEREM TODOS - SEM DESLIZAR */
+.menu{display:flex !important;overflow:hidden !important}
+.menu div{min-width:0 !important;flex:1 !important;padding:10px 1px !important}
+.menu div b{font-size:22px !important}
+</style>
+
+<script>
+// Garantir que o Perfil aparece
+setTimeout(function(){
+  var menu = document.querySelector('.menu');
+  if(menu){ menu.style.overflow='hidden'; }
+  // Se o Perfil ainda estiver escondido, rolar para ele uma vez para mostrar
+  var perfil = document.querySelectorAll('.menu div')[6];
+  if(perfil){ perfil.style.background='#e8f8e8'; }
+}, 500);
 </script></body>
 </html>
