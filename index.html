@@ -203,8 +203,7 @@ setInterval(function(){
     }
   });
 }, 800);
-                                          </script>/body>
-<script>
+                                         <script>
 // LIMPADOR - Tira Connect duplicado
 setInterval(function(){
   // 1. Tirar todos os botões que eu criei a mais
@@ -234,34 +233,4 @@ setInterval(function(){
     }
   });
 }, 500);
- <script>
-// LIMPADOR - Tira Connect duplicado
-setInterval(function(){
-  // 1. Tirar todos os botões que eu criei a mais
-  document.querySelectorAll('.btn-conectar').forEach(b => b.remove());
-  // 2. Se numa caixa tiver 2 botões Connect, tirar o segundo
-  document.querySelectorAll('div').forEach(card => {
-    let connects = [];
-    card.querySelectorAll('button').forEach(btn => {
-      if(btn.innerText.trim() === 'Connect' || btn.innerText.trim() === '✅ Conectado'){
-        connects.push(btn);
-      }
-    });
-    // Se tem mais de 1, deixa só o primeiro
-    if(connects.length > 1){
-      for(let i=1; i<connects.length; i++) connects[i].remove();
-    }
-  });
-  // 3. Fazer o Connect que ficou funcionar
-  document.querySelectorAll('button').forEach(btn => {
-    if(btn.innerText.trim() === 'Connect' && !btn.dataset.pronto){
-      btn.dataset.pronto='sim';
-      btn.onclick = function(e){
-        e.stopPropagation();
-        btn.innerText='✅ Conectado';
-        btn.style.background='#006400';
-      };
-    }
-  });
-}, 500);
-</script> </html>
+</script>/body
