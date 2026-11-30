@@ -331,5 +331,43 @@ setTimeout(function(){
   var perfil = document.querySelectorAll('.menu div')[6];
   if(perfil){ perfil.style.background='#e8f8e8'; }
 }, 500);
+</script><script>
+// PARTILHAR A PUBLICAÇÃO CERTA - NÃO O SITE TODO!
+var pubParaPartilhar = 'AfriRise Connect';
+
+document.addEventListener('click', function(e){
+  var btn = e.target.closest('span');
+  if(!btn) return;
+  if(!btn.textContent.includes('Partilhar')) return;
+
+  // 1. Achar a publicação onde clicaste
+  var card = btn.closest('.card');
+  if(card){
+    var titulo = card.querySelector('b') ? card.querySelector('b').textContent : '';
+    var texto = card.querySelector('p') ? card.querySelector('p').textContent : '';
+    var foto = card.querySelector('img') ? card.querySelector('img').src : '';
+    pubParaPartilhar = titulo + ' - ' + texto + ' \n' + foto;
+  }
+
+  // 2. Partilhar a matéria, não o link do site
+  if(navigator.share){
+    navigator.share({title: 'AfriRise Connect', text: pubParaPartilhar}).catch(function(){});
+  } else {
+    // Se não tiver partilha nativa, abre WhatsApp com a matéria
+    window.open('https://wa.me/?text=' + encodeURIComponent(pubParaPartilhar));
+  }
+  e.stopPropagation();
+});
+
+// Corrigir também o botão do menu antigo
+function partilharPara(onde){
+  var txt = pubParaPartilhar;
+  if(onde==='whatsapp'){ window.open('https://wa.me/?text='+encodeURIComponent(txt)); }
+  if(onde==='facebook'){ window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.href)+'&quote='+encodeURIComponent(txt)); }
+  if(onde==='tiktok'){ navigator.clipboard.writeText(txt); toast('📋 Matéria copiada! Cola no TikTok!'); }
+  if(onde==='copiar'){ navigator.clipboard.writeText(txt); toast('📋 Matéria copiada!'); }
+  var m = document.getElementById('menuPartilha');
+  if(m) m.classList.remove('show');
+}
 </script></body>
 </html>
