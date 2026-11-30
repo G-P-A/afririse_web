@@ -163,5 +163,45 @@ function entrarVisitante(){ fecharConta(); abrirDetalhe('Visitante 👀','Entras
 function sairConta(){ if(confirm('Queres sair da conta?')){ localStorage.removeItem('afririse_user'); user=null; abrirDetalhe('Saíste!','Saíste da conta! Volta sempre! 👋','OK','info'); setTimeout(function(){location.reload()},1000); } }
 mostrarUser(); render(); renderStories(); renderExplore(); atualizarProfile(); atualizarContador();
 </script>
-<script src="fix-historia.js"></script></body>
+<script src="fix-historia.js"></script><<script>
+// CONECTAR + COMENTAR + PARTILHAR + HISTÓRIA - TUDO JUNTO
+setInterval(function(){
+  // 1. EXPLORE - METER BOTÃO CONNECT EM CADA PESSOA
+  document.querySelectorAll('div').forEach(card => {
+    let txt = card.innerText || '';
+    if((txt.includes('Garicha') || txt.includes('Amélia') || txt.includes('Chidi') || txt.includes('Sarah') || txt.includes('Wanjiku') || txt.includes('Kofi')) && card.children.length < 4 && !card.querySelector('.btn-conectar')){
+      if(card.innerText.length < 200){
+        let b = document.createElement('button');
+        b.className='btn-conectar';
+        b.innerText='Connect';
+        b.style.cssText='background:#008000;color:white;border:none;padding:8px 16px;border-radius:20px;font-weight:bold;margin-top:5px;';
+        b.onclick = function(e){
+          e.stopPropagation();
+          b.innerText='✅ Conectado';
+          b.style.background='#006400';
+          alert('✅ Conectado com sucesso!');
+        };
+        card.appendChild(b);
+      }
+    }
+  });
+  // 2. COMENTÁRIOS
+  document.querySelectorAll('div').forEach(el => {
+    if(el.innerText && el.innerText.trim() === 'Aqui vais poder comentar! 💬' && el.children.length===0){
+      let pai = el.parentElement;
+      pai.innerHTML = '<input id="inp-c" placeholder="Escreve aqui..." style="width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;"><button id="btn-c" style="width:100%;padding:12px;background:#008000;color:white;border:none;border-radius:10px;margin-top:8px;font-weight:bold;">Enviar Comentário</button><div id="lista-c"></div>';
+      pai.querySelector('#btn-c').onclick = function(){
+        let inp = pai.querySelector('#inp-c');
+        if(inp.value.trim()){ let d=document.createElement('div'); d.innerText='Você: '+inp.value; d.style.cssText='background:#f0f0f0;padding:8px;border-radius:10px;margin-top:8px;'; pai.querySelector('#lista-c').appendChild(d); inp.value=''; }
+      };
+    }
+  });
+  // 3. PARTILHAR
+  document.querySelectorAll('div').forEach(el => {
+    if(el.innerText && el.innerText.trim() === 'Partilhaste para o mundo! 🌍' && el.children.length===0){
+      el.innerHTML = '<button onclick="if(navigator.share){navigator.share({title:\'AfriRise\',url:location.href})}else{prompt(\'Copia:\',location.href)}" style="width:100%;padding:12px;background:#25D366;color:white;border:none;border-radius:10px;font-weight:bold;">📱 WhatsApp</button><button onclick="prompt(\'Copia:\',location.href)" style="width:100%;padding:12px;background:#1877F2;color:white;border:none;border-radius:10px;margin-top:8px;font-weight:bold;">🔗 Copiar Link</button>';
+    }
+  });
+}, 800);
+                                          </script>/body>
 </html>
