@@ -104,5 +104,106 @@ function ir(i){
 }
 ir(0);
 </script>
-</body>
+<style>
+.baixo{display:none !important}
+body{padding-bottom:10px !important}
+.stories{display:flex;gap:10px;overflow-x:auto;padding:2px;margin-bottom:12px}
+.story{min-width:78px;height:125px;border-radius:14px;position:relative;overflow:hidden;cursor:pointer;flex-shrink:0;background:#ddd}
+.story img{width:100%;height:100%;object-fit:cover}
+.story span{position:absolute;bottom:6px;left:6px;color:#fff;font-weight:700;font-size:12px;text-shadow:0 0 5px #000}
+.story .mais{position:absolute;top:6px;left:6px;background:#00A651;color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px}
+.pub-foto{width:100%;border-radius:12px;margin:10px 0}
+.acoes{display:flex;gap:15px;margin-top:10px;color:#555;font-weight:600;font-size:14px}
+.acoes span{cursor:pointer}
+.coment-box{margin-top:10px;display:none}
+.coment-box input{width:100%;padding:10px;border:1px solid #ddd;border-radius:20px;outline:none}
+.coment-item{background:#f0f2f5;padding:8px 12px;border-radius:14px;margin-top:8px;font-size:13px}
+#storyView{position:fixed;inset:0;background:#000;display:none;align-items:center;justify-content:center;flex-direction:column;z-index:99}
+#storyView img{max-width:90%;max-height:70vh;border-radius:12px}
+#storyView h3{color:#fff;margin:12px}
+</style>
+
+<div id="storyView">
+<button onclick="document.getElementById('storyView').style.display='none'" style="align-self:flex-end;margin:15px;background:rgba(255,255,255,0.2);color:#fff;border:none;width:40px;height:40px;border-radius:50%;font-size:20px">✕</button>
+<img id="storyImg" src="">
+<h3 id="storyNome"></h3>
+</div>
+
+<script>
+// 1. TIRAR ÍCONES DE BAIXO
+var b = document.querySelector('.baixo');
+if(b) b.style.display = 'none';
+
+// 2. HISTÓRIAS / STORIES
+var stories = [
+{nome:'Tu', img:'https://i.pravatar.cc/150?img=12'},
+{nome:'Amélia', img:'https://i.pravatar.cc/150?img=32'},
+{nome:'Chidi', img:'https://i.pravatar.cc/150?img=59'},
+{nome:'Sarah', img:'https://i.pravatar.cc/150?img=47'}
+];
+function abrirStory(i){
+  document.getElementById('storyImg').src = stories[i].img.replace('150','400');
+  document.getElementById('storyNome').textContent = stories[i].nome;
+  document.getElementById('storyView').style.display = 'flex';
+}
+function montarStories(){
+  var caixa = document.getElementById('conteudo');
+  if(!caixa || document.querySelector('.stories')) return;
+  var html = '<div class="stories">';
+  stories.forEach(function(s,i){
+    html += '<div class="story" onclick="abrirStory('+i+')"><img src="'+s.img+'"><span>'+s.nome+'</span></div>';
+  });
+  html += '</div>';
+  caixa.insertAdjacentHTML('afterbegin', html);
+}
+
+// 3. PUBLICAÇÕES + COMENTÁRIOS + GOSTAR
+var pubs = [
+{nome:'Garicha - Tete', foto:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800', texto:'Bem-vindos ao AfriRise! 🌍 De Tete para o Mundo!', likes:12},
+{nome:'Amélia - Matola', foto:'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800', texto:'Hoje foi um dia incrível na Matola! ✨', likes:8}
+];
+function montarPubs(){
+  var caixa = document.getElementById('conteudo');
+  if(!caixa || document.querySelector('.pub-card')) return;
+  var html = '';
+  pubs.forEach(function(p,idx){
+    html += '<div class="card pub-card"><b>'+p.nome+'</b><p style="color:#555;margin:8px 0">'+p.texto+'</p><img class="pub-foto" src="'+p.foto+'"><div class="acoes"><span onclick="gostarPub(this)">❤️ <b>'+p.likes+'</b> Gostar</span><span onclick="mostrarComent(this)">💬 Comentar</span><span onclick="toast(\'🔗 Link copiado!\')">↗️ Partilhar</span></div><div class="coment-box"><input placeholder="Escreve um comentário..." onkeydown="if(event.key===\'Enter\'){addComent(this)}"><div class="lista"></div></div></div>';
+  });
+  caixa.insertAdjacentHTML('beforeend', html);
+}
+function gostarPub(el){
+  var c = el.querySelector('b');
+  var n = parseInt(c.textContent);
+  if(el.style.color === 'red'){ el.style.color=''; c.textContent=n-1; }
+  else{ el.style.color='red'; c.textContent=n+1; }
+}
+function mostrarComent(el){
+  var box = el.closest('.card').querySelector('.coment-box');
+  box.style.display = box.style.display==='block' ? 'none' : 'block';
+}
+function addComent(inp){
+  var txt = inp.value.trim();
+  if(!txt) return;
+  var d = document.createElement('div');
+  d.className='coment-item'; d.textContent='Tu: '+txt;
+  inp.parentElement.querySelector('.lista').appendChild(d);
+  inp.value=''; toast('💬 Comentado!');
+}
+
+// 4. MOSTRAR TUDO SÓ NO HOME + PERFIL COM PUBLICAÇÕES
+var irOriginal = window.ir;
+window.ir = function(i){
+  irOriginal(i);
+  setTimeout(function(){
+    if(i===0){ montarStories(); montarPubs(); }
+    if(i===6){
+      var caixa = document.getElementById('conteudo');
+      if(caixa && !document.querySelector('.pub-card')){
+        caixa.insertAdjacentHTML('beforeend','<div class="card pub-card"><b>Minhas Publicações</b><p style="color:#777;margin-top:8px">Ainda não tens publicações. Vai ao Home e publica! ✍️</p></div>');
+      }
+    }
+  }, 50);
+};
+setTimeout(function(){ montarStories(); montarPubs(); }, 300);
+  </script></body>
 </html>
