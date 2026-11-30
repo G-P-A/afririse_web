@@ -369,5 +369,45 @@ function partilharPara(onde){
   var m = document.getElementById('menuPartilha');
   if(m) m.classList.remove('show');
 }
+</script><script>
+// MATAR O PARTILHAR VELHO E FORÇAR O NOVO
+function corrigirTodosPartilhar(){
+  // 1. Apagar o abrirPartilha velho
+  window.abrirPartilha = function(texto){
+    // Não usa mais o link do site!
+    var t = window.pubAtual || texto || 'AfriRise Connect';
+    if(navigator.share){ navigator.share({title:'AfriRise Connect', text:t}).catch(function(){}); }
+    else { window.open('https://wa.me/?text='+encodeURIComponent(t)); }
+  };
+
+  // 2. Para cada botão Partilhar, tirar o listener velho e pôr o novo
+  document.querySelectorAll('.acoes span').forEach(function(btn){
+    if(!btn.textContent.includes('Partilhar')) return;
+    if(btn.dataset.corrigido) return;
+    btn.dataset.corrigido = '1';
+    // Clonar = apaga o clique velho
+    var novo = btn.cloneNode(true);
+    btn.parentNode.replaceChild(novo, btn);
+    novo.onclick = function(e){
+      e.stopPropagation();
+      var card = novo.closest('.card');
+      var titulo = card && card.querySelector('b') ? card.querySelector('b').textContent : '';
+      var texto = card && card.querySelector('p') ? card.querySelector('p').textContent : '';
+      var foto = card && card.querySelector('img') ? card.querySelector('img').src : '';
+      var materia = '🔥 ' + titulo + '\n' + texto + '\n' + foto;
+      window.pubAtual = materia;
+      // MOSTRA O QUE VAI PARTILHAR PARA TESTAR
+      toast('A partilhar: ' + texto.substring(0,30) + '...');
+      if(navigator.share){
+        navigator.share({title:'AfriRise Connect', text:materia}).catch(function(){ window.open('https://wa.me/?text='+encodeURIComponent(materia)); });
+      } else {
+        window.open('https://wa.me/?text='+encodeURIComponent(materia));
+      }
+    };
+  });
+}
+// Correr a cada 1 segundo para apanhar as publicações novas
+setInterval(corrigirTodosPartilhar, 1000);
+corrigirTodosPartilhar();
 </script></body>
 </html>
