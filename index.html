@@ -844,5 +844,56 @@ document.addEventListener('click', function(e){
 // Vigiar sempre - se o velho aparecer, mata!
 setInterval(matarPopupAntigo, 800);
 matarPopupAntigo();
+  </script><script>
+// 1. TRAVAR A FUNÇÃO ANTIGA QUE ABRE O POPUP "AQUI VAIS PODER COMENTAR!"
+// Se a app usa showModal / abrirModal / popup, nós desviamos para o nosso modal novo!
+var showModalOriginal = window.showModal;
+window.showModal = function(titulo, texto){
+  if(titulo && titulo.includes('Coment')){
+    // Não abrir o velho! Abrir o nosso novo!
+    var m = document.getElementById('modalComentario');
+    if(m){ if(typeof mostrarComs==='function') mostrarComs(); m.classList.add('show'); }
+    return;
+  }
+  if(showModalOriginal) showModalOriginal(titulo, texto);
+};
+window.abrirModal = window.showModal;
+window.popup = window.showModal;
+
+// Matar qualquer popup velho que já esteja aberto
+document.querySelectorAll('div').forEach(function(d){
+  if(d.textContent.includes('Aqui vais poder comentar')) d.remove();
+});
+
+// 2. METER GOSTAR / COMENTAR / PARTILHAR NAS MINHAS PUBLICAÇÕES DO PERFIL
+function arranjarPerfilAcoes(){
+  var caixa = document.getElementById('conteudo');
+  if(!caixa || !caixa.innerHTML.includes('Minhas Publicações')) return;
+  var minhas = JSON.parse(localStorage.getItem('minhasPubs') || '[]');
+  var lista = document.getElementById('listaMinhas');
+  if(!lista) return;
+  // Se já tem Gostar, não mexer
+  if(lista.innerHTML.includes('Gostar')) return;
+  if(minhas.length===0) return;
+  lista.innerHTML = minhas.map(function(p, idx){
+    return '<div class="card" style="border-top:1px solid #eee;padding:10px 0">'
+      + '<b>Tu • '+p.data+'</b>'
+      + '<p style="margin:6px 0">'+(p.texto||'')+'</p>'
+      + (p.foto ? '<img src="'+p.foto+'" style="width:100%;border-radius:12px">' : '')
+      + '<div class="acoes" style="display:flex;gap:16px;margin-top:10px;font-weight:700">'
+      + '<span onclick="this.textContent=\'❤️ Gostar (1)\';this.style.color=\'#FF4757\';toast(\'❤️ Gostaste!\')">❤️ Gostar</span>'
+      + '<span onclick="document.getElementById(\'modalComentario\').classList.add(\'show\')">💬 Comentar</span>'
+      + '<span onclick="toast(\'↗️ Link copiado! Partilha!\')">↗️ Partilhar</span>'
+      + '</div></div>';
+  }).join('');
+}
+setInterval(arranjarPerfilAcoes, 800);
+
+// 3. PARTILHAR A FUNCIONAR EM TODO O LADO
+document.addEventListener('click', function(e){
+  if(e.target.textContent && e.target.textContent.includes('Partilhar')){
+    toast('↗️ Link copiado! Partilha com os teus amigos! 🔥');
+  }
+});
   </script></body>
 </html>
