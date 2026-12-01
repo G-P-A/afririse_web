@@ -3,192 +3,259 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AfriRise</title>
+<title>AfriRise Connect</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#f0f2f5;padding-bottom:80px}
-header{background:#1877f2;color:white;padding:14px;text-align:center;font-size:22px;font-weight:900;position:sticky;top:0;z-index:10}
-header span{color:#ffd700}
+body{background:#f0f2f5;padding-bottom:70px}
+header{background:#1877f2;color:#fff;padding:10px;position:sticky;top:0;z-index:20}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:600px;margin:0 auto}
+.logo{font-size:22px;font-weight:900}.logo span{color:#ffd700}
+.topIcons{display:flex;gap:4px;position:relative}
+.iconBtn{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;border:2px solid transparent}
+.iconBtn.ativo{background:#fff;color:#1877f2}
+#legenda{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:8px 16px;border-radius:20px;font-size:14px;display:none;z-index:99}
 #conteudo{max-width:600px;margin:0 auto;padding:10px}
-.card{background:white;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
-.criar{display:flex;gap:10px;align-items:center}
-.criar img,.avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#1877f2;color:white;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}
-.criar input{flex:1;border:none;background:#f0f2f5;padding:12px;border-radius:20px;outline:none;font-size:15px}
-.btnPub{background:#1877f2;color:white;border:none;padding:10px 18px;border-radius:20px;font-weight:700;cursor:pointer}
-.btnPub:disabled{opacity:.5}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.avatar{width:44px;height:44px;border-radius:50%;background:#1877f2;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin-bottom:10px;outline:none;font-size:15px}
+.btn{background:#1877f2;color:#fff;border:none;padding:13px;border-radius:12px;font-weight:800;width:100%;cursor:pointer;font-size:15px}
+.btn2{background:#42b72a}
+.link{color:#1877f2;text-align:center;margin-top:10px;cursor:pointer;font-weight:700}
+.stories{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px}
+.story{width:68px;text-align:center;flex-shrink:0;cursor:pointer}
+.story .circ{width:62px;height:62px;border-radius:50%;border:3px solid #ff7a00;display:flex;align-items:center;justify-content:center;font-size:26px;background:#fff;overflow:hidden}
+.story img{width:100%;height:100%;object-fit:cover}
+.story p{font-size:11px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pubTop{display:flex;gap:10px;align-items:center}
-.pubTop b{font-size:15px}
 .pubTop small{color:#888}
-.pubMenu{margin-left:auto;font-size:20px;cursor:pointer;position:relative}
-.menu{position:absolute;right:0;top:24px;background:white;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.2);overflow:hidden;display:none;z-index:5;min-width:140px}
-.menu div{padding:10px 14px;font-size:14px;cursor:pointer}
-.menu div:hover{background:#f0f2f5}
+.tag{display:inline-block;background:#e7f3ff;color:#1877f2;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700;margin-right:5px}
+.tag2{background:#fff3cd;color:#b77900}
 .pubTexto{margin:10px 0;font-size:16px;line-height:1.4;white-space:pre-wrap}
-.pubFoto{width:100%;border-radius:12px;display:block;margin-top:8px}
+.pubFoto{width:100%;border-radius:12px;display:block}
+.estrelas{font-size:22px;cursor:pointer;margin:6px 0}
+.estrelas span{cursor:pointer}
 .contadores{display:flex;justify-content:space-between;color:#666;font-size:13px;padding:8px 0;border-bottom:1px solid #eee}
 .acoes{display:flex;justify-content:space-around;padding:8px 0 0}
-.acoes span{cursor:pointer;font-weight:700;font-size:14px;padding:6px 10px;border-radius:8px}
-.acoes span:active{background:#f0f2f5}
+.acoes span{cursor:pointer;font-weight:700;font-size:14px}
 .acoes .ativo{color:#1877f2}
 .comentario{background:#f0f2f5;padding:10px;border-radius:12px;margin-top:8px}
-.comentario b{font-size:14px}
-.comentario p{margin:4px 0;font-size:14px}
-.comAcoes{display:flex;gap:14px;font-size:12px;font-weight:700;margin-top:6px;flex-wrap:wrap}
+.comAcoes{display:flex;gap:12px;font-size:12px;font-weight:700;margin-top:6px;flex-wrap:wrap}
 .comAcoes span{cursor:pointer}
-.resposta{margin-left:20px;background:#e8f5e9;padding:8px;border-radius:10px;margin-top:6px;font-size:14px}
-.resposta span{color:red;cursor:pointer;font-size:12px;font-weight:700}
-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #ddd;z-index:10}
-nav div{text-align:center;font-size:12px;cursor:pointer;color:#666}
-nav div.ativo{color:#1877f2;font-weight:900}
-nav div i{display:block;font-size:22px}
-input[type=file]{display:none}
-.fotoPreview{width:100%;border-radius:12px;margin-top:8px;display:none}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;z-index:20}
+.menu{position:absolute;right:0;top:24px;background:#fff;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.25);display:none;z-index:5;min-width:160px}
+.menu div{padding:11px 14px;font-size:14px;cursor:pointer}
+.pubMenu{margin-left:auto;font-size:22px;cursor:pointer;position:relative}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:50;flex-direction:column;color:#fff}
 .modal.open{display:flex}
-.modalBox{background:white;width:100%;max-height:85vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px}
-.modalBox h3{margin-bottom:10px}
-.caixaComentar{display:flex;gap:8px;margin-top:12px;position:sticky;bottom:0;background:white;padding:10px 0}
-.caixaComentar input{flex:1;padding:12px;border-radius:20px;border:1px solid #ddd;outline:none}
-.caixaComentar button{background:#1877f2;color:white;border:none;padding:10px 16px;border-radius:20px;font-weight:700}
-.perfilTop{text-align:center;padding:20px 0}
-.perfilTop .avatar{width:90px;height:90px;font-size:40px;margin:0 auto 10px}
-.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#222;color:white;padding:10px 18px;border-radius:20px;font-size:14px;display:none;z-index:99}
+.modalBox{background:#fff;width:100%;max-height:85vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px;color:#000}
+.modalBox2{background:#fff;width:92%;max-width:500px;border-radius:16px;padding:16px;color:#000;max-height:85vh;overflow:auto}
+.chatItem{display:flex;gap:10px;padding:12px;border-bottom:1px solid #eee;cursor:pointer;align-items:center}
+.msg{padding:8px 12px;border-radius:14px;margin:6px 0;max-width:80%}
+.msg.eu{background:#1877f2;color:#fff;margin-left:auto}
+.msg.outro{background:#eee}
+.notif{padding:12px;border-bottom:1px solid #eee;display:flex;gap:10px;align-items:center}
+.badge{background:red;color:#fff;font-size:11px;padding:2px 6px;border-radius:10px;margin-left:4px}
+.filtros{display:flex;gap:8px;overflow-x:auto;margin-bottom:10px}
+.filtros button{border:1px solid #ddd;background:#fff;padding:8px 14px;border-radius:20px;white-space:nowrap;cursor:pointer}
+.filtros button.ativo{background:#1877f2;color:#fff}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;display:none;z-index:99}
 </style>
 </head>
 <body>
-<header>Afri<span>Rise</span> 🌍</header>
-<div id="conteudo"></div>
-<nav>
-<div onclick="ir('home')" id="navHome" class="ativo"><i>🏠</i>Home</div>
-<div onclick="ir('perfil')" id="navPerfil"><i>👤</i>Perfil</div>
-</nav>
+<div id="legenda"></div>
+<div id="app"></div>
 <div id="toast" class="toast"></div>
 
-<!-- MODAL COMENTÁRIOS -->
-<div id="modalCom" class="modal" onclick="if(event.target==this) fecharModal()">
-<div class="modalBox">
-<h3>💬 Comentários <span onclick="fecharModal()" style="float:right;cursor:pointer">✖️</span></h3>
-<div id="listaComentariosModal"></div>
-<div class="caixaComentar">
-<input id="inputComentarioModal" placeholder="Escreve um comentário...">
-<button onclick="enviarComentarioModal()">Enviar</button>
+<div id="modalStory" class="modal" onclick="if(event.target==this) fecharStory()">
+<div style="text-align:center;max-width:400px;width:92%">
+<div id="storyConteudo" style="background:#fff;color:#000;border-radius:16px;padding:20px;min-height:300px"></div>
+<div style="display:flex;gap:10px;margin-top:12px">
+<button class="btn" onclick="storyAnt()" style="background:#666">⬅ Anterior</button>
+<button class="btn" onclick="storySeg()">Ver a Seguir ➡</button>
 </div>
+<button onclick="fecharStory()" style="background:none;border:none;color:#fff;margin-top:10px;font-size:16px;cursor:pointer">Fechar X</button>
+</div>
+</div>
+
+<div id="modalCom" class="modal" style="background:rgba(0,0,0,.5);align-items:flex-end">
+<div class="modalBox">
+<h3>Comentarios <span onclick="fecharModalCom()" style="float:right;cursor:pointer">X</span></h3>
+<div id="listaComModal"></div>
+<div style="display:flex;gap:8px;margin-top:12px"><input id="inputComModal" placeholder="Escreve..."><button class="btn" onclick="enviarComModal()" style="width:90px">Enviar</button></div>
 </div>
 </div>
 
 <script>
-let pubs = JSON.parse(localStorage.getItem('afririse_pubs')||'[]');
-let aba = 'home';
-let pubAberta = -1;
+var users = JSON.parse(localStorage.getItem('afri_users')||'[]');
+var user = JSON.parse(localStorage.getItem('afri_user')||'null');
+var posts = JSON.parse(localStorage.getItem('afri_posts')||'[]');
+var stories = JSON.parse(localStorage.getItem('afri_stories')||'[]');
+var msgs = JSON.parse(localStorage.getItem('afri_msgs')||'[]');
+var notifs = JSON.parse(localStorage.getItem('afri_notifs')||'[]');
+var aba = 'home';
+var filtro = 'Todos';
+var pubAberta = -1;
+var storyIdx = 0;
+var fotoTemp = '';
+var paises = ['Moçambique','Angola','África do Sul','Nigéria','Quénia','Gana','Etiópia','Tanzânia','Zâmbia','Zimbabué','Botswana','Namíbia','Outro'];
 
-function salvar(){ localStorage.setItem('afririse_pubs', JSON.stringify(pubs)); }
-function toast(m){ let t=document.getElementById('toast'); t.textContent=m; t.style.display='block'; setTimeout(()=>t.style.display='none',2000); }
-function dataHoje(){ return new Date().toLocaleDateString('pt-MZ')+' '+new Date().toLocaleTimeString('pt-MZ',{hour:'2-digit',minute:'2-digit'}); }
-function esc(s){ return (s||'').replace(/</g,'&lt;'); }
+function salvar(){ localStorage.setItem('afri_users',JSON.stringify(users)); localStorage.setItem('afri_user',JSON.stringify(user)); localStorage.setItem('afri_posts',JSON.stringify(posts)); localStorage.setItem('afri_stories',JSON.stringify(stories)); localStorage.setItem('afri_msgs',JSON.stringify(msgs)); localStorage.setItem('afri_notifs',JSON.stringify(notifs)); }
+function toast(m){ var t=document.getElementById('toast'); t.textContent=m; t.style.display='block'; setTimeout(function(){t.style.display='none'},2000); }
+function esc(s){ return String(s||'').split('<').join('&lt;'); }
+function agora(){ var d=new Date(); return d.toLocaleDateString('pt-MZ')+' '+d.toLocaleTimeString('pt-MZ',{hour:'2-digit',minute:'2-digit'}); }
+function mostrarLegenda(txt){ var l=document.getElementById('legenda'); l.textContent=txt; l.style.display='block'; setTimeout(function(){l.style.display='none'},1000); }
+function addNotif(txt){ notifs.unshift({texto:txt,data:agora(),lida:false}); salvar(); }
 
-// SE VAZIO, CRIAR 2 EXEMPLOS
-if(pubs.length===0){
-  pubs=[
-    {id:1,texto:'Bem-vindo ao AfriRise! 🌍 A rede social de África! Partilha, comenta e cresce connosco! 🔥',foto:'',data:dataHoje(),gostar:5,partilhas:2,comentarios:[{id:11,texto:'Bem-vindo! Top! 🔥',autor:'Garicha',data:dataHoje(),gostar:2,respostas:[{texto:'Obrigado! 🙏',autor:'Tu'}]}]},
-    {id:2,texto:'Moçambique no topo! 🇲🇿 Quem é de Maputo, Matola? ✋',foto:'',data:dataHoje(),gostar:3,partilhas:1,comentarios:[]}
-  ]; salvar();
+if(posts.length==0){
+  posts=[
+    {id:1,autor:'AfriRise',tipo:'Organizador',pais:'Moçambique',texto:'PRECISO de programador para ajudar no AfriRise! Quem sabe HTML?',tipoPost:'PRECISO',foto:'',data:agora(),likes:12,euGostei:false,partilhas:3,estrelas:5,totalEstrelas:5,comentarios:[{autor:'Garicha',texto:'Eu quero ajudar!',data:agora(),likes:2}]},
+    {id:2,autor:'Maria',tipo:'Empresário',pais:'Angola',texto:'OFEREÇO aulas de inglês online - 500 Kz/hora. Manda mensagem!',tipoPost:'OFEREÇO',foto:'',data:agora(),likes:8,euGostei:false,partilhas:1,estrelas:4,totalEstrelas:4,comentarios:[]}
+  ];
+  stories=[
+    {autor:'AfriRise',texto:'Bom dia África! Hoje vamos crescer juntos!',foto:''},
+    {autor:'Maria',texto:'Nova turma de inglês aberta!',foto:''}
+  ];
+  msgs=[
+    {de:'Maria',texto:'Olá! Vi teu post no AfriRise',data:agora()},
+    {de:'AfriRise',texto:'Bem-vindo ao AfriRise Connect!',data:agora()}
+  ];
+  salvar();
 }
 
-function ir(a){ aba=a; document.getElementById('navHome').className = a=='home'?'ativo':''; document.getElementById('navPerfil').className = a=='perfil'?'ativo':''; render(); }
+function telaLogin(){
+  var paisOpt = paises.map(function(p){ return '<option>'+p+'</option>'; }).join('');
+  document.getElementById('app').innerHTML = '<div style="max-width:420px;margin:30px auto;padding:20px"><div style="text-align:center"><h1 style="color:#1877f2;font-size:36px">Afri<span style="color:#ff7a00">Rise</span> Connect</h1><p style="color:#666;margin:8px 0 20px">Eu sou porque nós somos - Ubuntu</p></div><div class="card"><h2 style="margin-bottom:12px">Criar Conta</h2><input id="fNome" placeholder="Nome completo"><input id="fEmail" placeholder="Email" type="email"><input id="fTel" placeholder="Número - ex: 840000000"><input id="fPass" placeholder="Palavra-passe" type="password"><select id="fPais">'+paisOpt+'</select><select id="fTipo"><option>Estudante</option><option>Empresário</option><option>Investidor</option><option>Organizador</option></select><button class="btn" onclick="criarConta()">Criar Conta Grátis</button><div class="link" onclick="telaEntrar()">Já tens conta? Entrar</div></div></div>';
+}
+function telaEntrar(){
+  document.getElementById('app').innerHTML = '<div style="max-width:420px;margin:30px auto;padding:20px"><div style="text-align:center"><h1 style="color:#1877f2;font-size:36px">Afri<span style="color:#ff7a00">Rise</span></h1><p>Entrar no AfriRise Connect</p></div><div class="card" style="margin-top:16px"><input id="lEmail" placeholder="Email"><input id="lPass" placeholder="Palavra-passe" type="password"><button class="btn" onclick="entrar()">Entrar</button><div class="link" onclick="telaLogin()">Criar conta nova</div><p style="text-align:center;color:#888;font-size:13px;margin-top:12px">Teste: usa qualquer email e passe 1234<br>Ex: teste@teste.com / 1234</p></div></div>';
+}
+function criarConta(){
+  var nome=document.getElementById('fNome').value.trim();
+  var email=document.getElementById('fEmail').value.trim();
+  var tel=document.getElementById('fTel').value.trim();
+  var pass=document.getElementById('fPass').value;
+  var pais=document.getElementById('fPais').value;
+  var tipo=document.getElementById('fTipo').value;
+  if(!nome||!email||!tel||!pass) return toast('Preenche tudo: nome, email, número e palavra-passe!');
+  if(pass.length<4) return toast('Palavra-passe tem que ter 4+ letras!');
+  user={nome:nome,email:email,tel:tel,pass:pass,pais:pais,tipo:tipo};
+  users.push(user); salvar(); toast('Bem-vindo '+nome+'!'); ir('home');
+}
+function entrar(){
+  var email=document.getElementById('lEmail').value.trim();
+  var pass=document.getElementById('lPass').value;
+  var achado=null; users.forEach(function(u){ if(u.email==email && u.pass==pass) achado=u; });
+  if(achado){ user=achado; salvar(); ir('home'); toast('Bem-vindo de volta '+user.nome+'!'); }
+  else if(email && pass){ user={nome:email.split('@')[0],email:email,tel:'',pass:pass,pais:'Moçambique',tipo:'Estudante'}; users.push(user); salvar(); ir('home'); toast('Conta criada e entraste!'); }
+  else toast('Escreve email e palavra-passe');
+}
+function sair(){ user=null; localStorage.removeItem('afri_user'); telaLogin(); }
 
+function ir(a){
+  aba=a;
+  var nomes={home:'Home',explore:'Explorar',msg:'Mensagens',oportunidades:'Oportunidades',perfil:'Perfil',notif:'Notificações'};
+  mostrarLegenda(nomes[a]||a);
+  render();
+}
 function render(){
-  let c=document.getElementById('conteudo');
-  if(aba=='home'){
-    c.innerHTML = `
-    <div class="card">
-      <div class="criar"><div class="avatar">T</div><input id="textoNovo" placeholder="No que estás a pensar, Tu?" oninput="document.getElementById('btnPub').disabled=!this.value.trim() && !window.fotoTemp"><label for="fotoInput" style="cursor:pointer;font-size:22px">📷</label><input type="file" id="fotoInput" accept="image/*" onchange="lerFoto(event)"></div>
-      <img id="fotoPreview" class="fotoPreview">
-      <button id="btnPub" class="btnPub" style="margin-top:10px;width:100%" onclick="publicar()" disabled>Publicar</button>
-    </div>
-    <div id="listaPubs"></div>`;
-    renderPubs(document.getElementById('listaPubs'), pubs);
-  } else {
-    let minhas = pubs.filter(p=>p.autor=='Tu');
-    c.innerHTML = `
-    <div class="card perfilTop"><div class="avatar">T</div><h2>Tu</h2><p style="color:#888">Matola, Moçambique 🇲🇿</p><p style="margin-top:8px"><b>${minhas.length}</b> publicações • <b>${minhas.reduce((s,p)=>s+(p.gostar||0),0)}</b> gostos</p></div>
-    <h3 style="margin:8px 4px">Minhas Publicações</h3>
-    <div id="listaMinhas"></div>`;
-    if(minhas.length==0) document.getElementById('listaMinhas').innerHTML='<div class="card" style="text-align:center;color:#888">Ainda não tens publicações.</div>';
-    else {
-      // render com índices reais
-      let div=document.getElementById('listaMinhas');
-      let html='';
-      pubs.forEach((p,i)=>{ if(p.autor=='Tu') html+=cardPub(p,i); });
-      div.innerHTML=html;
-    }
-  }
+  if(!user) return telaLogin();
+  var nNaoLidas = notifs.filter(function(n){return !n.lida}).length;
+  var header = '<header><div class="top"><div class="logo">Afri<span>Rise</span></div><div class="topIcons">'
+  +'<div class="iconBtn '+(aba=='home'?'ativo':'')+'" onclick="ir(\'home\')">🏠</div>'
+  +'<div class="iconBtn '+(aba=='explore'?'ativo':'')+'" onclick="ir(\'explore\')">🔍</div>'
+  +'<div class="iconBtn '+(aba=='msg'?'ativo':'')+'" onclick="ir(\'msg\')">💬</div>'
+  +'<div class="iconBtn '+(aba=='oportunidades'?'ativo':'')+'" onclick="ir(\'oportunidades\')">💼</div>'
+  +'<div class="iconBtn '+(aba=='notif'?'ativo':'')+'" onclick="ir(\'notif\')">🔔'+(nNaoLidas?'<span class="badge">'+nNaoLidas+'</span>':'')+'</div>'
+  +'<div class="iconBtn '+(aba=='perfil'?'ativo':'')+'" onclick="ir(\'perfil\')">👤</div>'
+  +'</div></div></header>';
+  var conteudo = '';
+  if(aba=='home') conteudo = telaHome();
+  if(aba=='explore') conteudo = telaExplore();
+  if(aba=='msg') conteudo = telaMsg();
+  if(aba=='oportunidades') conteudo = telaOportunidades();
+  if(aba=='perfil') conteudo = telaPerfil();
+  if(aba=='notif') conteudo = telaNotif();
+  document.getElementById('app').innerHTML = header + '<div id="conteudo">'+conteudo+'</div>';
+  if(aba=='home') renderPosts();
 }
-
-function cardPub(p,i){
-  let coms = p.comentarios||[];
-  return `<div class="card">
-    <div class="pubTop"><div class="avatar">${esc(p.autor[0])}</div><div><b>${esc(p.autor)}</b><br><small>${p.data}</small></div>
-    <div class="pubMenu" onclick="event.stopPropagation();toggleMenu(${i},this)">⋯<div class="menu" id="menu${i}"><div onclick="editarPub(${i})">✏️ Editar publicação</div><div onclick="apagarPub(${i})" style="color:red">🗑️ Apagar publicação</div></div></div></div>
-    <div class="pubTexto">${esc(p.texto)}</div>
-    ${p.foto?`<img src="${p.foto}" class="pubFoto">`:''}
-    <div class="contadores"><span>❤️ ${p.gostar||0} gostos</span><span>${coms.length} comentários • ${p.partilhas||0} partilhas</span></div>
-    <div class="acoes">
-      <span onclick="gostarPub(${i},this)" class="${p.euGostei?'ativo':''}">❤️ Gostar ${p.gostar? '('+p.gostar+')':''}</span>
-      <span onclick="abrirModal(${i})">💬 Comentar ${coms.length? '('+coms.length+')':''}</span>
-      <span onclick="partilharPub(${i},this)">↗️ Partilhar ${p.partilhas? '('+p.partilhas+')':''}</span>
-    </div>
-    <div id="comsInline${i}">${coms.slice(0,2).map((cm,ci)=>htmlComentario(p,i,cm,ci,true)).join('')}
-    ${coms.length>2?`<div style="color:#1877f2;font-weight:700;font-size:13px;margin-top:8px;cursor:pointer" onclick="abrirModal(${i})">Ver todos os ${coms.length} comentários</div>`:''}
-    </div>
-  </div>`;
+function telaHome(){
+  var storiesHtml = '<div class="card"><div class="stories">'
+  +'<div class="story" onclick="addStory()"><div class="circ" style="border-color:#1877f2">+</div><p>Minha História</p></div>'
+    + stories.map(function(s,i){ return '<div class="story" onclick="verStory('+i+')"><div class="circ">'+(s.foto?'<img src="'+s.foto+'">':'📸')+'</div><p>'+esc(s.autor)+'</p></div>'; }).join('')
+  +'</div></div>';
+  return storiesHtml
+  +'<div class="card"><div style="display:flex;gap:10px;align-items:center"><div class="avatar">'+esc(user.nome.charAt(0))+'</div><input id="textoNovo" placeholder="No que estás a pensar, '+esc(user.nome.split(' ')[0])+'?"><label for="fotoInput" style="cursor:pointer;font-size:24px">📷</label><input type="file" id="fotoInput" accept="image/*" onchange="lerFoto(event)" style="display:none"></div>'
+  +'<select id="tipoPost" style="margin-top:10px"><option>IDEIA</option><option>PRECISO</option><option>OFEREÇO</option></select>'
+  +'<img id="fotoPreview" style="width:100%;border-radius:12px;margin-top:8px;display:none">'
+  +'<button class="btn" style="margin-top:8px" onclick="publicar()">Publicar</button></div>'
+  +'<div id="listaPosts"></div>';
 }
-
-function renderPubs(div, lista){
-  // lista é pubs, mas precisamos do índice real
-  div.innerHTML = pubs.map((p,i)=>cardPub(p,i)).join('');
+function renderPosts(){
+  var div=document.getElementById('listaPosts'); if(!div) return;
+  var lista = posts;
+  if(lista.length==0) div.innerHTML='<div class="card" style="text-align:center;color:#888">Ainda não há publicações. Seja o primeiro!</div>';
+  else div.innerHTML = lista.map(function(p,i){ return cardPost(p,i); }).join('');
 }
-
-function htmlComentario(p,pi,cm,ci,inline){
-  let resp = (cm.respostas||[]).map((r,ri)=>`<div class="resposta">↩️ <b>${esc(r.autor)}</b>: ${esc(r.texto)} <span onclick="apagarResposta(${pi},${ci},${ri})">🗑️</span></div>`).join('');
-  return `<div class="comentario"><b>${esc(cm.autor)}</b> <small style="color:#888">${cm.data}</small><p>${esc(cm.texto)}</p>
-  <div class="comAcoes"><span onclick="gostarComentario(${pi},${ci})">❤️ ${cm.gostar||0}</span><span onclick="responderComentario(${pi},${ci})">↩️ Responder</span><span onclick="editarComentario(${pi},${ci})" style="color:#1877f2">✏️ Editar</span><span onclick="apagarComentario(${pi},${ci})" style="color:red">🗑️ Apagar</span></div>${resp}</div>`;
+function cardPost(p,i){
+  var coms=p.comentarios||[];
+  var estrelasHtml=''; for(var s=1;s<=5;s++){ estrelasHtml+='<span onclick="darEstrela('+i+','+s+')">'+(s<=p.estrelas?'⭐':'☆')+'</span>'; }
+  var fotoHtml = p.foto?'<img src="'+p.foto+'" class="pubFoto">':'';
+  var comsHtml = coms.slice(0,2).map(function(cm,ci){ return '<div class="comentario"><b>'+esc(cm.autor)+'</b> <small style="color:#888">'+cm.data+'</small><p>'+esc(cm.texto)+'</p><div class="comAcoes"><span onclick="gostarCom('+i+','+ci+')">❤️ '+cm.likes+'</span><span onclick="editarCom('+i+','+ci+')">✏️ Editar</span><span onclick="apagarCom('+i+','+ci+')" style="color:red">🗑️ Apagar</span></div></div>'; }).join('');
+  return '<div class="card"><div class="pubTop"><div class="avatar">'+esc(p.autor.charAt(0))+'</div><div><b>'+esc(p.autor)+'</b> <span class="tag">'+esc(p.tipo||'')+'</span><br><small>'+esc(p.pais||'')+' - '+p.data+'</small></div><div class="pubMenu" onclick="event.stopPropagation();toggleMenu('+i+')">...<div class="menu" id="menu'+i+'"><div onclick="editarPost('+i+')">✏️ Editar publicação</div><div onclick="apagarPost('+i+')" style="color:red">🗑️ Apagar publicação</div></div></div></div>'
+  +'<div style="margin-top:8px"><span class="tag '+(p.tipoPost=='PRECISO'?'tag2':'')+'">'+esc(p.tipoPost||'IDEIA')+'</span></div>'
+  +'<div class="pubTexto">'+esc(p.texto)+'</div>'+fotoHtml
+  +'<div class="estrelas">'+estrelasHtml+' <small style="font-size:13px;color:#666">('+p.estrelas+'/5 - '+p.totalEstrelas+' votos)</small></div>'
+  +'<div class="contadores"><span>❤️ '+p.likes+' gostos</span><span>'+coms.length+' comentários - '+p.partilhas+' partilhas</span></div>'
+  +'<div class="acoes"><span onclick="gostarPost('+i+')" class="'+(p.euGostei?'ativo':'')+'">❤️ Gostar ('+p.likes+')</span><span onclick="abrirCom('+i+')">💬 Comentar ('+coms.length+')</span><span onclick="partilharPost('+i+')">↗️ Partilhar ('+p.partilhas+')</span></div>'
+  +'<div>'+comsHtml+(coms.length>2?'<div style="color:#1877f2;font-weight:700;font-size:13px;margin-top:8px;cursor:pointer" onclick="abrirCom('+i+')">Ver todos os '+coms.length+' comentários</div>':'')+'</div></div>';
 }
-
-function toggleMenu(i,el){ document.querySelectorAll('.menu').forEach(m=>m.style.display='none'); let m=document.getElementById('menu'+i); m.style.display=m.style.display=='block'?'none':'block'; }
-document.addEventListener('click',e=>{ if(!e.target.closest('.pubMenu')) document.querySelectorAll('.menu').forEach(m=>m.style.display='none'); });
-
-function lerFoto(e){ let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=()=>{ window.fotoTemp=r.result; let img=document.getElementById('fotoPreview'); img.src=r.result; img.style.display='block'; document.getElementById('btnPub').disabled=false; }; r.readAsDataURL(f); }
-function publicar(){
-  let txt=document.getElementById('textoNovo').value.trim();
-  if(!txt && !window.fotoTemp) return;
-  pubs.unshift({id:Date.now(),texto:txt,foto:window.fotoTemp||'',data:dataHoje(),autor:'Tu',gostar:0,partilhas:0,comentarios:[]});
-  window.fotoTemp=''; salvar(); render(); toast('✅ Publicado!');
+function telaExplore(){
+  var filtrosHtml = ['Todos','PRECISO','OFEREÇO','IDEIA','Estudante','Empresário','Investidor','Organizador'].map(function(f){ return '<button class="'+(filtro==f?'ativo':'')+'" onclick="setFiltro(\''+f+'\')">'+f+'</button>'; }).join('');
+  var lista = posts.filter(function(p){ if(filtro=='Todos') return true; if(filtro==p.tipoPost) return true; if(filtro==p.tipo) return true; return false; });
+  return '<div class="card"><h3>🔍 Explorar</h3><input placeholder="Pesquisar... (ex: inglês, estágio)" oninput="pesquisar(this.value)"><div class="filtros" style="margin-top:10px">'+filtrosHtml+'</div></div><div id="listaExplore">'+lista.map(function(p){ var idx=posts.indexOf(p); return cardPost(p,idx); }).join('')+'</div>';
 }
-function gostarPub(i,el){ pubs[i].gostar=(pubs[i].gostar||0)+1; pubs[i].euGostei=true; salvar(); render(); }
-function partilharPub(i,el){ pubs[i].partilhas=(pubs[i].partilhas||0)+1; salvar(); render(); toast('↗️ Partilhaste! Total: '+pubs[i].partilhas); if(navigator.share) navigator.share({title:'AfriRise',text:pubs[i].texto}).catch(()=>{}); }
-function editarPub(i){ let n=prompt('✏️ Editar publicação:',pubs[i].texto); if(n===null) return; pubs[i].texto=n; salvar(); render(); toast('✏️ Publicação editada!'); }
-function apagarPub(i){ if(!confirm('🗑️ Apagar esta publicação?')) return; pubs.splice(i,1); salvar(); render(); toast('🗑️ Publicação apagada!'); }
-
-// COMENTÁRIOS
-function abrirModal(i){ pubAberta=i; document.getElementById('modalCom').classList.add('open'); renderModal(); document.getElementById('inputComentarioModal').focus(); }
-function fecharModal(){ document.getElementById('modalCom').classList.remove('open'); render(); }
-function renderModal(){
-  if(pubAberta<0) return;
-  let p=pubs[pubAberta];
-  document.getElementById('listaComentariosModal').innerHTML = p.comentarios.length==0 ? '<p style="color:#888;text-align:center;padding:20px">Seja o primeiro a comentar! 💬</p>' : p.comentarios.map((cm,ci)=>htmlComentario(p,pubAberta,cm,ci,false)).join('');
+function telaMsg(){
+  var lista = msgs.map(function(m,i){ return '<div class="chatItem" onclick="abrirChat(\''+esc(m.de)+'\')"><div class="avatar">'+esc(m.de.charAt(0))+'</div><div><b>'+esc(m.de)+'</b><br><small>'+esc(m.texto)+'</small></div></div>'; }).join('');
+  return '<div class="card"><h3>💬 Mensagens</h3><input id="msgPara" placeholder="Para quem? Nome da pessoa"><input id="msgTexto" placeholder="Escreve a mensagem..."><button class="btn" onclick="enviarMsg()">Enviar Mensagem</button></div><div class="card">'+(lista||'<p style="color:#888">Sem mensagens ainda</p>')+'</div>';
 }
-function enviarComentarioModal(){
-  let inp=document.getElementById('inputComentarioModal'); let txt=inp.value.trim(); if(!txt) return;
-  pubs[pubAberta].comentarios.push({id:Date.now(),texto:txt,autor:'Tu',data:dataHoje(),gostar:0,respostas:[]});
-  salvar(); inp.value=''; renderModal(); toast('💬 Comentário enviado!');
+function telaOportunidades(){
+  var lista = posts.filter(function(p){ return p.tipoPost=='PRECISO' || p.tipoPost=='OFEREÇO'; });
+  return '<div class="card"><h3>💼 Oportunidades</h3><p style="color:#666">PRECISO e OFEREÇO da comunidade</p></div>'+lista.map(function(p){ var idx=posts.indexOf(p); return cardPost(p,idx); }).join('');
 }
-document.getElementById('inputComentarioModal').addEventListener('keydown',e=>{ if(e.key=='Enter') enviarComentarioModal(); });
-function gostarComentario(pi,ci){ pubs[pi].comentarios[ci].gostar=(pubs[pi].comentarios[ci].gostar||0)+1; salvar(); render(); renderModal(); }
-function responderComentario(pi,ci){ let r=prompt('↩️ Responder a '+pubs[pi].comentarios[ci].autor+':'); if(!r) return; if(!pubs[pi].comentarios[ci].respostas) pubs[pi].comentarios[ci].respostas=[]; pubs[pi].comentarios[ci].respostas.push({texto:r,autor:'Tu'}); salvar(); render(); renderModal(); toast('↩️ Resposta enviada!'); }
-function editarComentario(pi,ci){ let c=pubs[pi].comentarios[ci]; let n=prompt('✏️ Editar comentário:',c.texto); if(n===null) return; c.texto=n; salvar(); render(); renderModal(); toast('✏️ Comentário editado!'); }
-function apagarComentario(pi,ci){ if(!confirm('🗑️ Apagar este comentário?')) return; pubs[pi].comentarios.splice(ci,1); salvar(); render(); renderModal(); toast('🗑️ Comentário apagado!'); }
-function apagarResposta(pi,ci,ri){ if(!confirm('🗑️ Apagar esta resposta?')) return; pubs[pi].comentarios[ci].respostas.splice(ri,1); salvar(); render(); renderModal(); }
-
+function telaPerfil(){
+  var minhas = posts.filter(function(p){ return p.autor==user.nome; });
+  return '<div class="card" style="text-align:center"><div class="avatar" style="width:90px;height:90px;font-size:40px;margin:0 auto 10px">'+esc(user.nome.charAt(0))+'</div><h2>'+esc(user.nome)+'</h2><p style="color:#888">'+esc(user.tipo)+' - '+esc(user.pais)+'</p><p style="color:#888">'+esc(user.email)+' - '+esc(user.tel)+'</p><p style="margin-top:8px"><b>'+minhas.length+'</b> publicações</p><button class="btn" style="margin-top:12px;background:#e74c3c" onclick="sair()">Sair da Conta</button></div><h3 style="margin:8px 4px">Minhas Publicações</h3>'+(minhas.length==0?'<div class="card" style="text-align:center;color:#888">Ainda não publicaste nada.</div>':minhas.map(function(p){ var idx=posts.indexOf(p); return cardPost(p,idx); }).join(''));
+}
+function telaNotif(){
+  notifs.forEach(function(n){ n.lida=true; }); salvar();
+  var html = notifs.length==0?'<div class="card" style="text-align:center;color:#888">Sem notificações ainda. Quando alguém gostar ou comentar, aparece aqui!</div>':notifs.map(function(n){ return '<div class="notif">🔔<div><b>'+esc(n.texto)+'</b><br><small>'+n.data+'</small></div></div>'; }).join('');
+  return '<div class="card"><h3>🔔 Notificações</h3></div><div class="card">'+html+'</div>';
+}
+function setFiltro(f){ filtro=f; render(); }
+function pesquisar(v){ var div=document.getElementById('listaExplore'); if(!div) return; var lista=posts.filter(function(p){ return p.texto.toLowerCase().includes(v.toLowerCase()) || p.autor.toLowerCase().includes(v.toLowerCase()); }); div.innerHTML=lista.map(function(p){ return cardPost(p,posts.indexOf(p)); }).join(''); }
+function lerFoto(e){ var f=e.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(){ fotoTemp=r.result; var img=document.getElementById('fotoPreview'); img.src=r.result; img.style.display='block'; }; r.readAsDataURL(f); }
+function publicar(){ var txt=document.getElementById('textoNovo').value.trim(); var tp=document.getElementById('tipoPost').value; if(!txt && !fotoTemp) return toast('Escreve algo ou escolhe uma foto!'); posts.unshift({id:Date.now(),autor:user.nome,tipo:user.tipo,pais:user.pais,texto:txt,tipoPost:tp,foto:fotoTemp,data:agora(),likes:0,euGostei:false,partilhas:0,estrelas:0,totalEstrelas:0,comentarios:[]}); fotoTemp=''; salvar(); render(); toast('Publicado!'); }
+function toggleMenu(i){ document.querySelectorAll('.menu').forEach(function(m){m.style.display='none'}); var m=document.getElementById('menu'+i); if(m) m.style.display=m.style.display=='block'?'none':'block'; }
+function gostarPost(i){ if(posts[i].euGostei){ posts[i].likes--; posts[i].euGostei=false; } else { posts[i].likes++; posts[i].euGostei=true; addNotif(user.nome+' gostou da tua publicação'); } salvar(); render(); }
+function partilharPost(i){ posts[i].partilhas++; addNotif(user.nome+' partilhou a tua publicação'); salvar(); render(); toast('Partilhaste! Total: '+posts[i].partilhas); }
+function editarPost(i){ var n=prompt('Editar publicação:',posts[i].texto); if(n===null) return; posts[i].texto=n; salvar(); render(); toast('Publicação editada!'); }
+function apagarPost(i){ if(!confirm('Apagar publicação?')) return; posts.splice(i,1); salvar(); render(); toast('Apagada!'); }
+function darEstrela(i,s){ posts[i].estrelas=s; posts[i].totalEstrelas++; addNotif(user.nome+' deu '+s+' estrelas à tua ideia'); salvar(); render(); toast('Deste '+s+' estrelas!'); }
+function abrirCom(i){ pubAberta=i; document.getElementById('modalCom').classList.add('open'); renderComModal(); }
+function fecharModalCom(){ document.getElementById('modalCom').classList.remove('open'); render(); }
+function renderComModal(){ var p=posts[pubAberta]; var div=document.getElementById('listaComModal'); if(p.comentarios.length==0) div.innerHTML='<p style="color:#888;text-align:center">Seja o primeiro!</p>'; else div.innerHTML=p.comentarios.map(function(cm,ci){ return '<div class="comentario"><b>'+esc(cm.autor)+'</b><p>'+esc(cm.texto)+'</p><div class="comAcoes"><span onclick="gostarCom('+pubAberta+','+ci+')">❤️ '+cm.likes+'</span><span onclick="editarCom('+pubAberta+','+ci+')">✏️ Editar</span><span onclick="apagarCom('+pubAberta+','+ci+')" style="color:red">🗑️ Apagar</span></div></div>'; }).join(''); }
+function enviarComModal(){ var inp=document.getElementById('inputComModal'); var txt=inp.value.trim(); if(!txt) return; posts[pubAberta].comentarios.push({autor:user.nome,texto:txt,data:agora(),likes:0}); addNotif(user.nome+' comentou na tua publicação'); salvar(); inp.value=''; renderComModal(); toast('Comentário enviado!'); }
+function gostarCom(pi,ci){ posts[pi].comentarios[ci].likes++; salvar(); render(); renderComModal(); }
+function editarCom(pi,ci){ var n=prompt('Editar comentário:',posts[pi].comentarios[ci].texto); if(n===null) return; posts[pi].comentarios[ci].texto=n; salvar(); render(); renderComModal(); }
+function apagarCom(pi,ci){ if(!confirm('Apagar comentário?')) return; posts[pi].comentarios.splice(ci,1); salvar(); render(); renderComModal(); }
+function addStory(){ var txt=prompt('O que queres mostrar na tua História?'); if(!txt) return; stories.unshift({autor:user.nome,texto:txt,foto:fotoTemp}); salvar(); render(); toast('História publicada!'); }
+function verStory(i){ storyIdx=i; mostrarStory(); document.getElementById('modalStory').classList.add('open'); }
+function mostrarStory(){ var s=stories[storyIdx]; if(!s) return fecharStory(); document.getElementById('storyConteudo').innerHTML='<div style="text-align:center"><div style="font-size:50px">📸</div><h3>'+esc(s.autor)+'</h3><p style="margin-top:12px;font-size:18px">'+esc(s.texto)+'</p>'+(s.foto?'<img src="'+s.foto+'" style="width:100%;border-radius:12px;margin-top:10px">':'')+'<p style="color:#888;margin-top:10px">'+(storyIdx+1)+' de '+stories.length+'</p></div>'; }
+function storySeg(){ if(storyIdx < stories.length-1){ storyIdx++; mostrarStory(); } else { toast('Fim das histórias!'); fecharStory(); } }
+function storyAnt(){ if(storyIdx>0){ storyIdx--; mostrarStory(); } }
+function fecharStory(){ document.getElementById('modalStory').classList.remove('open'); }
+function enviarMsg(){ var para=document.getElementById('msgPara').value.trim(); var txt=document.getElementById('msgTexto').value.trim(); if(!para||!txt) return toast('Escreve para quem e a mensagem!'); msgs.unshift({de:para,texto:txt,data:agora()}); salvar(); render(); toast('Mensagem enviada para '+para+'!'); }
+function abrirChat(nome){ document.getElementById('msgPara').value=nome; toast('A escrever para '+nome); }
+document.addEventListener('click',function(e){ if(!e.target.closest('.pubMenu')) document.querySelectorAll('.menu').forEach(function(m){m.style.display='none'}); });
 render();
 </script>
 </body>
