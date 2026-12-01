@@ -1232,5 +1232,35 @@ document.addEventListener('click', function(e){
 // Vigilante corre de 1 em 1 seg, mas só redesenha se mudou - NÃO PISCA!
 setInterval(vigilante, 1000);
 vigilante();
+  </script><script>
+// === GUARDAR NA HORA - ANTES DO CÓDIGO VELHO APAGAR ===
+document.addEventListener('click', function(e){
+  var btn = e.target.closest ? e.target.closest('button') : null;
+  if(!btn) return;
+  if(!btn.textContent.includes('Publicar')) return;
+
+  // LER AGORA MESMO, NÃO ESPERAR!
+  var caixa = document.getElementById('conteudo');
+  var campo = caixa ? caixa.querySelector('input[placeholder*="pensar"]') : null;
+  var texto = campo ? campo.value.trim() : '';
+  var foto = window.fotoEscolhida2 || window.fotoEscolhida || '';
+
+  console.log('A GUARDAR:', texto, foto ? 'com foto' : 'sem foto');
+
+  if(!texto && !foto) return; // não guardar vazio
+
+  var nova = {texto:texto, foto:foto, data:new Date().toLocaleDateString('pt-MZ')};
+  var a = JSON.parse(localStorage.getItem('minhasPubs')||'[]');
+  a.unshift(nova);
+  localStorage.setItem('minhasPubs', JSON.stringify(a));
+  localStorage.setItem('publicacoes', JSON.stringify(a));
+  window.fotoEscolhida2 = ''; window.fotoEscolhida = '';
+  window.ultimoHashPerfil = ''; // forçar perfil a mostrar
+
+  // Mostrar na hora em baixo, para teres a certeza
+  setTimeout(function(){
+    alert('✅ GUARDADO! Texto: ' + texto + ' | Total guardado: ' + a.length + ' publicações. Agora vai ao Perfil!');
+  }, 300);
+}, true); // <-- true = apanhar ANTES do código velho!
   </script></body>
 </html>
