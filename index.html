@@ -1262,5 +1262,76 @@ document.addEventListener('click', function(e){
     alert('✅ GUARDADO! Texto: ' + texto + ' | Total guardado: ' + a.length + ' publicações. Agora vai ao Perfil!');
   }, 300);
 }, true); // <-- true = apanhar ANTES do código velho!
+  </script><script>
+// === PERFIL A PROCURAR PELO TEXTO, NÃO PELO ID ===
+function mostrarPerfilPorTexto(){
+  var caixa = document.getElementById('conteudo');
+  if(!caixa) return;
+  if(!caixa.innerHTML.includes('Minhas Publicações')) return;
+
+  var minhas = JSON.parse(localStorage.getItem('minhasPubs')||'[]');
+  console.log('PERFIL - guardados:', minhas.length);
+
+  // 1. Achar onde estão as publicações - pelo texto "Ainda não"
+  var paragrafos = caixa.querySelectorAll('p');
+  var alvo = null;
+  for(var i=0;i<paragrafos.length;i++){
+    if(paragrafos[i].textContent.includes('Ainda não tens')){
+      alvo = paragrafos[i];
+      break;
+    }
+  }
+
+  // 2. Se já mostramos antes, achar a div que criámos
+  var jaMostrado = document.getElementById('minhasPubsMostradas');
+  if(jaMostrado){
+    alvo = jaMostrado;
+  }
+
+  if(minhas.length===0){
+    if(alvo && !jaMostrado) alvo.textContent = 'Ainda não tens publicações. Vai ao Home e publica! ✍️';
+    return;
+  }
+
+  var html = minhas.map(function(p){
+    return '<div style="border-top:1px solid #eee;padding:12px 0"><b>Tu • '+(p.data||'')+'</b><p style="margin:6px 0">'+(p.texto||'')+'</p>' + (p.foto?'<img src="'+p.foto+'" style="width:100%;border-radius:12px;display:block">':'') + '<div style="display:flex;gap:16px;margin-top:10px;font-weight:700"><span>❤️ Gostar</span><span>💬 Comentar</span><span>↗️ Partilhar</span></div></div>';
+  }).join('');
+
+  if(jaMostrado){
+    // Só atualizar se mudou, para não piscar
+    if(jaMostrado.innerHTML !== html) jaMostrado.innerHTML = html;
+  } else if(alvo){
+    var div = document.createElement('div');
+    div.id = 'minhasPubsMostradas';
+    div.innerHTML = html;
+    alvo.replaceWith(div);
+  } else {
+    // Se não achou o "Ainda não", meter no fim do perfil
+    var div2 = document.createElement('div');
+    div2.id = 'minhasPubsMostradas';
+    div2.innerHTML = html;
+    caixa.appendChild(div2);
+  }
+}
+
+// Botão de teste no Perfil para ver se guardou
+function meterBotaoTeste(){
+  var caixa = document.getElementById('conteudo');
+  if(!caixa || !caixa.innerHTML.includes('Minhas Publicações')) return;
+  if(document.getElementById('btnVerGuardados')) return;
+  var btn = document.createElement('button');
+  btn.id = 'btnVerGuardados';
+  btn.textContent = '🔍 Ver quantas guardei';
+  btn.style.cssText = 'width:100%;padding:10px;background:#ffcc00;border:none;border-radius:10px;font-weight:800;margin:10px 0';
+  btn.onclick = function(){
+    var m = JSON.parse(localStorage.getItem('minhasPubs')||'[]');
+    alert('Guardadas: ' + m.length + ' \nPrimeira: ' + (m[0]?m[0].texto:'nenhuma'));
+    mostrarPerfilPorTexto();
+  };
+  caixa.appendChild(btn);
+}
+
+setInterval(function(){ mostrarPerfilPorTexto(); meterBotaoTeste(); }, 1000);
+mostrarPerfilPorTexto();
   </script></body>
 </html>
