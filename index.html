@@ -1089,5 +1089,71 @@ document.addEventListener('click', function(e){
 // Correr agora
 meterBotaoFoto();
 mostrarPerfilFinal();
-</script></body>
+</script><script>
+// 1. TIRAR O BOTÃO DUPLICADO - FICAR SÓ COM 1
+function limparFotoDuplicado(){
+  var caixa = document.getElementById('conteudo');
+  if(!caixa) return;
+  var todos = Array.from(caixa.querySelectorAll('button'));
+  var fotos = todos.filter(function(b){ return b.textContent.includes('Foto'); });
+  // Se tem 2 ou mais, apagar todos menos o primeiro
+  for(var i=1; i<fotos.length; i++){ fotos[i].remove(); }
+  var primeiro = fotos[0];
+  if(!primeiro) return;
+  primeiro.id = 'btnFotoUnico';
+  primeiro.onclick = function(){ document.getElementById('fotoUnica').click(); };
+}
+
+// Criar 1 input de foto só, para toda a app
+if(!document.getElementById('fotoUnica')){
+  var inp = document.createElement('input');
+  inp.type = 'file'; inp.id = 'fotoUnica'; inp.accept = 'image/*'; inp.style.display='none';
+  document.body.appendChild(inp);
+  inp.addEventListener('change', function(e){
+    var f = e.target.files[0]; if(!f) return;
+    var r = new FileReader();
+    r.onload = function(){
+      window.fotoEscolhida = r.result;
+      toast('📷 Foto pronta! Agora escreve e clica Publicar!');
+    };
+    r.readAsDataURL(f);
+  });
+}
+
+// 2. PUBLICAR A FUNCIONAR - GUARDAR NOS 2 SÍTIOS
+window.publicar = function(){
+  var caixa = document.getElementById('conteudo');
+  var campo = caixa ? caixa.querySelector('input[placeholder*="pensar"]') || caixa.querySelector('textarea') : null;
+  var texto = campo ? campo.value.trim() : '';
+  var foto = window.fotoEscolhida || '';
+  if(!texto && !foto){ toast('✍️ Escreve algo ou escolhe foto!'); return; }
+  var nova = {texto:texto, foto:foto, data:new Date().toLocaleDateString('pt-MZ')};
+  // Guardar nas 2 chaves para o Perfil achar de certeza
+  var a = JSON.parse(localStorage.getItem('minhasPubs') || '[]'); a.unshift(nova); localStorage.setItem('minhasPubs', JSON.stringify(a));
+  var b = JSON.parse(localStorage.getItem('publicacoes') || '[]'); b.unshift(nova); localStorage.setItem('publicacoes', JSON.stringify(b));
+  if(campo) campo.value=''; window.fotoEscolhida='';
+  toast('✅ Publicado! Vai ao Perfil ver!');
+};
+
+// 3. PERFIL MOSTRAR - PROCURAR NAS 2 CHAVES
+function mostrarPerfilAgora(){
+  var caixa = document.getElementById('conteudo');
+  if(!caixa || !caixa.innerHTML.includes('Minhas Publicações')) return;
+  var lista = document.getElementById('listaMinhas') || document.getElementById('listaMinhasCongelada');
+  if(!lista) return;
+  if(lista.id==='listaMinhasCongelada') lista.id='listaMinhas';
+  var minhas = JSON.parse(localStorage.getItem('minhasPubs') || '[]');
+  if(minhas.length===0) minhas = JSON.parse(localStorage.getItem('publicacoes') || '[]');
+  if(minhas.length===0){ lista.innerHTML='<p style="color:#777">Ainda não tens publicações. Vai ao Home e publica! ✍️</p>'; return; }
+  lista.innerHTML = minhas.map(function(p){
+    return '<div style="border-top:1px solid #eee;padding:10px 0"><b>Tu • '+p.data+'</b><p style="margin:6px 0">'+(p.texto||'')+'</p>' + (p.foto ? '<img src="'+p.foto+'" style="width:100%;border-radius:12px;display:block">' : '') + '<div style="display:flex;gap:16px;margin-top:10px;font-weight:700"><span>❤️ Gostar</span><span>💬 Comentar</span><span>↗️ Partilhar</span></div></div>';
+  }).join('');
+}
+
+document.addEventListener('click', function(){
+  setTimeout(function(){ limparFotoDuplicado(); mostrarPerfilAgora(); }, 300);
+});
+limparFotoDuplicado();
+mostrarPerfilAgora();
+  </script></body>
 </html>
