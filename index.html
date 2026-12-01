@@ -1425,5 +1425,121 @@ setInterval(function(){
   var btnTeste = document.getElementById('btnVerGuardados');
   if(btnTeste) btnTeste.style.display='none';
 }, 1000);
+  </script><script>
+// === SISTEMA COMPLETO - COMENTÁRIOS + EDITAR + APAGAR ===
+function lerPubs(){ return JSON.parse(localStorage.getItem('minhasPubs')||'[]'); }
+function guardarPubs(m){ localStorage.setItem('minhasPubs', JSON.stringify(m)); localStorage.setItem('publicacoes', JSON.stringify(m)); window.ultimoHtmlContadores=''; }
+
+// Migrar comentários antigos (texto) para objetos
+(function migrar(){
+  var m = lerPubs(); var mudou=false;
+  m.forEach(function(p){
+    if(!p.id){ p.id = 'pub_'+Date.now()+'_'+Math.floor(Math.random()*9999); mudou=true; }
+    if(p.listaComentarios){
+      p.listaComentarios = p.listaComentarios.map(function(c){
+        if(typeof c === 'string') return {id:'c_'+Date.now()+'_'+Math.floor(Math.random()*9999), texto:c, autor:'Tu', data:new Date().toLocaleDateString('pt-MZ'), gostar:0, respostas:[]};
+        if(!c.respostas) c.respostas=[];
+        if(c.gostar===undefined) c.gostar=0;
+        return c;
+      });
+      mudou=true;
+    } else p.listaComentarios=[];
+  });
+  if(mudou) guardarPubs(m);
+})();
+
+// --- PUBLICAÇÃO: EDITAR / APAGAR ---
+window.editarPub = function(idx){
+  var m = lerPubs(); var p = m[idx]; if(!p) return;
+  var novo = prompt('✏️ Editar publicação:', p.texto||'');
+  if(novo===null) return;
+  p.texto = novo; guardarPubs(m); toast('✏️ Publicação editada!');
+  document.getElementById('minhasPubsMostradas').innerHTML='';
+};
+window.apagarPub = function(idx){
+  if(!confirm('🗑️ Tens a certeza que queres apagar esta publicação?')) return;
+  var m = lerPubs(); m.splice(idx,1); guardarPubs(m); toast('🗑️ Publicação apagada!');
+};
+
+// --- COMENTÁRIO: GOSTAR / RESPONDER / EDITAR / APAGAR ---
+window.gostarComentario = function(pubIdx, comIdx){
+  var m = lerPubs(); var c = m[pubIdx].listaComentarios[comIdx]; c.gostar=(c.gostar||0)+1; guardarPubs(m); toast('❤️ Gostaste do comentário!');
+};
+window.responderComentario = function(pubIdx, comIdx){
+  var resp = prompt('↩️ Responder a este comentário:');
+  if(!resp) return;
+  var m = lerPubs(); var c = m[pubIdx].listaComentarios[comIdx];
+  if(!c.respostas) c.respostas=[];
+  c.respostas.push({id:'r_'+Date.now(), texto:resp, autor:'Tu', data:new Date().toLocaleDateString('pt-MZ')});
+  guardarPubs(m); toast('↩️ Resposta enviada!');
+};
+window.editarComentario = function(pubIdx, comIdx){
+  var m = lerPubs(); var c = m[pubIdx].listaComentarios[comIdx];
+  var novo = prompt('✏️ Editar comentário:', c.texto);
+  if(novo===null) return; c.texto=novo; guardarPubs(m); toast('✏️ Comentário editado!');
+};
+window.apagarComentario = function(pubIdx, comIdx){
+  if(!confirm('🗑️ Apagar este comentário?')) return;
+  var m = lerPubs(); m[pubIdx].listaComentarios.splice(comIdx,1);
+  m[pubIdx].comentarios = m[pubIdx].listaComentarios.length;
+  guardarPubs(m); toast('🗑️ Comentário apagado!');
+};
+window.apagarResposta = function(pubIdx, comIdx, respIdx){
+  if(!confirm('🗑️ Apagar esta resposta?')) return;
+  var m = lerPubs(); m[pubIdx].listaComentarios[comIdx].respostas.splice(respIdx,1); guardarPubs(m);
+};
+
+// --- COMENTAR NOVO - ABRIR CAIXA BONITA ---
+window.clicarComentar = function(idx){
+  var texto = prompt('💬 Escreve o teu comentário:');
+  if(!texto) return;
+  var m = lerPubs(); var p = m[idx];
+  if(!p.listaComentarios) p.listaComentarios=[];
+  p.listaComentarios.push({id:'c_'+Date.now(), texto:texto, autor:'Tu', data:new Date().toLocaleDateString('pt-MZ'), gostar:0, respostas:[]});
+  p.comentarios = p.listaComentarios.length;
+  guardarPubs(m); toast('💬 Comentário guardado!');
+};
+
+// --- RENDER COM TUDO ---
+function htmlComentario(p, pubIdx, c, comIdx){
+  var respHtml = (c.respostas||[]).map(function(r, ri){
+    return '<div style="margin-left:20px;background:#e8f5e9;padding:8px;border-radius:10px;margin-top:6px">↩️ <b>'+r.autor+'</b> • '+r.data+'<br>'+r.texto+'<br><span onclick="apagarResposta('+pubIdx+','+comIdx+','+ri+')" style="color:red;cursor:pointer;font-size:12px">🗑️ Apagar resposta</span></div>';
+  }).join('');
+  return '<div style="background:#f0f0f0;padding:10px;border-radius:12px;margin-top:8px">'
+    + '<b>'+c.autor+'</b> <span style="color:#888;font-size:12px">'+c.data+'</span><br>'+c.texto
+    + '<div style="display:flex;gap:12px;margin-top:6px;font-size:13px;font-weight:700;flex-wrap:wrap">'
+    + '<span onclick="gostarComentario('+pubIdx+','+comIdx+')" style="cursor:pointer">❤️ '+(c.gostar||0)+'</span>'
+    + '<span onclick="responderComentario('+pubIdx+','+comIdx+')" style="cursor:pointer">↩️ Responder</span>'
+    + '<span onclick="editarComentario('+pubIdx+','+comIdx+')" style="cursor:pointer">✏️ Editar</span>'
+    + '<span onclick="apagarComentario('+pubIdx+','+comIdx+')" style="cursor:pointer;color:red">🗑️ Apagar</span>'
+    + '</div>' + respHtml + '</div>';
+}
+
+window.botaoComNumero = function(p, idx){
+  return '<div style="display:flex;gap:16px;margin-top:10px;font-weight:700">'
+    + '<span onclick="clicarGostar('+idx+',this)" style="cursor:pointer">❤️ Gostar '+(p.gostar?'('+p.gostar+')':'')+'</span>'
+    + '<span onclick="clicarComentar('+idx+')" style="cursor:pointer">💬 Comentar '+(p.comentarios?'('+p.comentarios+')':'')+'</span>'
+    + '<span onclick="clicarPartilhar('+idx+',this)" style="cursor:pointer">↗️ Partilhar '+(p.partilhas?'('+p.partilhas+')':'')+'</span>'
+    + '</div>';
+};
+
+// Atualizar o render do Perfil a cada 1s
+var ultimoHtmlFull = '';
+setInterval(function(){
+  var caixa = document.getElementById('conteudo');
+  if(!caixa || !caixa.innerHTML.includes('Minhas Publicações')) return;
+  var div = document.getElementById('minhasPubsMostradas');
+  if(!div) return;
+  var m = lerPubs();
+  if(m.length===0){ if(div.innerHTML!=='<p style="color:#777">Ainda não tens publicações.</p>') div.innerHTML='<p style="color:#777">Ainda não tens publicações.</p>'; return; }
+  var html = m.map(function(p, idx){
+    var comHtml = (p.listaComentarios||[]).map(function(c, ci){ return htmlComentario(p, idx, c, ci); }).join('');
+    return '<div style="border-top:1px solid #eee;padding:12px 0">'
+        + '<div style="display:flex;justify-content:space-between"><b>Tu • '+(p.data||'')+'</b><span style="cursor:pointer">⋯ <span onclick="editarPub('+idx+')" style="color:#007bff">✏️</span> <span onclick="apagarPub('+idx+')" style="color:red">🗑️</span></span></div>'
+        + '<p style="margin:6px 0">'+(p.texto||'')+'</p>' + (p.foto?'<img src="'+p.foto+'" style="width:100%;border-radius:12px;display:block">':'')
+        + window.botaoComNumero(p, idx) + comHtml + '</div>';
+  }).join('');
+  if(html !== ultimoHtmlFull){ ultimoHtmlFull = html; div.innerHTML = html; }
+}, 1000);
   </script></body>
 </html>
