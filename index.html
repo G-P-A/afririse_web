@@ -1155,5 +1155,82 @@ document.addEventListener('click', function(){
 });
 limparFotoDuplicado();
 mostrarPerfilAgora();
+  </script><script>
+// === VIGILANTE - LIMPA DUPLICADO SEMPRE, SEM PISCAR ===
+var ultimoHashPerfil = '';
+var fotoEscolhida2 = '';
+
+if(!document.getElementById('fotoUnica2')){
+  var inp2 = document.createElement('input');
+  inp2.type='file'; inp2.id='fotoUnica2'; inp2.accept='image/*'; inp2.style.display='none';
+  document.body.appendChild(inp2);
+  inp2.onchange = function(e){
+    var f=e.target.files[0]; if(!f) return;
+    var r=new FileReader();
+    r.onload=function(){ fotoEscolhida2=r.result; toast('📷 Foto pronta! Escreve e clica Publicar!'); };
+    r.readAsDataURL(f);
+  };
+}
+
+function vigilante(){
+  var caixa = document.getElementById('conteudo');
+  if(!caixa) return;
+
+  // 1. HOME - DEIXAR SÓ 1 BOTÃO FOTO
+  if(caixa.innerHTML.includes('No que estás a pensar')){
+    var fotos = Array.from(caixa.querySelectorAll('button')).filter(function(b){ return b.textContent.trim().includes('Foto'); });
+    // Apagar do 2º em diante
+    for(var i=1;i<fotos.length;i++){ fotos[i].remove(); }
+    if(fotos[0]){
+      fotos[0].onclick = function(){ document.getElementById('fotoUnica2').click(); };
+    }
+  }
+
+  // 2. PERFIL - MOSTRAR SÓ SE MUDOU, PARA NÃO PISCAR
+  if(caixa.innerHTML.includes('Minhas Publicações')){
+    var lista = document.getElementById('listaMinhas');
+    if(lista){
+      var minhas = JSON.parse(localStorage.getItem('minhasPubs')||'[]');
+      if(minhas.length===0) minhas = JSON.parse(localStorage.getItem('publicacoes')||'[]');
+      var hash = JSON.stringify(minhas);
+      if(hash !== ultimoHashPerfil){
+        ultimoHashPerfil = hash;
+        if(minhas.length===0){
+          lista.innerHTML = '<p style="color:#777">Ainda não tens publicações. Vai ao Home e publica! ✍️</p>';
+        } else {
+          lista.innerHTML = minhas.map(function(p){
+            return '<div style="border-top:1px solid #eee;padding:10px 0"><b>Tu • '+p.data+'</b><p style="margin:6px 0">'+(p.texto||'')+'</p>' + (p.foto?'<img src="'+p.foto+'" style="width:100%;border-radius:12px;display:block">':'') + '<div style="display:flex;gap:16px;margin-top:10px;font-weight:700"><span>❤️ Gostar</span><span>💬 Comentar</span><span>↗️ Partilhar</span></div></div>';
+          }).join('');
+        }
+      }
+    }
+  }
+}
+
+// 3. INTERCETAR O CLIQUE EM + PUBLICAR - MESMO QUE A FUNÇÃO ANTIGA TENTE
+document.addEventListener('click', function(e){
+  if(e.target.textContent && e.target.textContent.includes('Publicar')){
+    setTimeout(function(){
+      var caixa=document.getElementById('conteudo');
+      var campo=caixa?caixa.querySelector('input[placeholder*="pensar"]'):null;
+      var texto=campo?campo.value.trim():'';
+      // Se o código antigo já publicou, não duplicar - verificar se texto ainda lá
+      if(!texto && !fotoEscolhida2) return;
+      // Se já guardou há 2 seg, não guardar de novo
+      if(window.ultimaPub===texto+fotoEscolhida2) return;
+      window.ultimaPub=texto+fotoEscolhida2;
+      var nova={texto:texto,foto:fotoEscolhida2,data:new Date().toLocaleDateString('pt-MZ')};
+      var a=JSON.parse(localStorage.getItem('minhasPubs')||'[]'); a.unshift(nova); localStorage.setItem('minhasPubs',JSON.stringify(a));
+      var b=JSON.parse(localStorage.getItem('publicacoes')||'[]'); b.unshift(nova); localStorage.setItem('publicacoes',JSON.stringify(b));
+      if(campo) campo.value=''; fotoEscolhida2='';
+      ultimoHashPerfil=''; // forçar mostrar no perfil
+      toast('✅ Publicado! Vai ao Perfil!');
+    }, 500);
+  }
+}, true);
+
+// Vigilante corre de 1 em 1 seg, mas só redesenha se mudou - NÃO PISCA!
+setInterval(vigilante, 1000);
+vigilante();
   </script></body>
 </html>
