@@ -1333,5 +1333,97 @@ function meterBotaoTeste(){
 
 setInterval(function(){ mostrarPerfilPorTexto(); meterBotaoTeste(); }, 1000);
 mostrarPerfilPorTexto();
+  </script><script>
+// === CONTADORES - GOSTAR / COMENTAR / PARTILHAR COM NÚMERO ===
+
+// 1. Garantir que cada publicação tem contadores
+function garantirContadores(){
+  var m = JSON.parse(localStorage.getItem('minhasPubs')||'[]');
+  var mudou = false;
+  m.forEach(function(p){
+    if(p.gostar===undefined){ p.gostar=0; mudou=true; }
+    if(p.comentarios===undefined){ p.comentarios=0; mudou=true; }
+    if(p.partilhas===undefined){ p.partilhas=0; mudou=true; }
+    if(!p.listaComentarios) p.listaComentarios=[];
+  });
+  if(mudou){ localStorage.setItem('minhasPubs', JSON.stringify(m)); localStorage.setItem('publicacoes', JSON.stringify(m)); }
+}
+garantirContadores();
+
+// 2. Desenhar os botões COM NÚMERO - esta função vai ser usada no Perfil
+window.botaoComNumero = function(p, idx){
+  return '<div style="display:flex;gap:16px;margin-top:10px;font-weight:700">'
+    + '<span onclick="clicarGostar('+idx+',this)" style="cursor:pointer">❤️ Gostar ' + (p.gostar? '('+p.gostar+')' : '') + '</span>'
+    + '<span onclick="clicarComentar('+idx+',this)" style="cursor:pointer">💬 Comentar ' + (p.comentarios? '('+p.comentarios+')' : '') + '</span>'
+    + '<span onclick="clicarPartilhar('+idx+',this)" style="cursor:pointer">↗️ Partilhar ' + (p.partilhas? '('+p.partilhas+')' : '') + '</span>'
+    + '</div>';
+};
+
+window.clicarGostar = function(idx, el){
+  var m = JSON.parse(localStorage.getItem('minhasPubs')||'[]');
+  if(!m[idx]) return;
+  m[idx].gostar = (m[idx].gostar||0) + 1;
+  localStorage.setItem('minhasPubs', JSON.stringify(m));
+  localStorage.setItem('publicacoes', JSON.stringify(m));
+  el.textContent = '❤️ Gostar ('+m[idx].gostar+')';
+  el.style.color = 'red';
+  toast('❤️ Gostaste! Total: '+m[idx].gostar);
+};
+
+window.clicarComentar = function(idx, el){
+  var texto = prompt('💬 Escreve o teu comentário:');
+  if(!texto) return;
+  var m = JSON.parse(localStorage.getItem('minhasPubs')||'[]');
+  if(!m[idx]) return;
+  m[idx].comentarios = (m[idx].comentarios||0) + 1;
+  if(!m[idx].listaComentarios) m[idx].listaComentarios=[];
+  m[idx].listaComentarios.push(texto);
+  localStorage.setItem('minhasPubs', JSON.stringify(m));
+  localStorage.setItem('publicacoes', JSON.stringify(m));
+  el.textContent = '💬 Comentar ('+m[idx].comentarios+')';
+  toast('💬 Comentário guardado!');
+  // Mostrar o comentário em baixo do botão
+  var div = document.createElement('div');
+  div.style.cssText = 'background:#f0f0f0;padding:8px;border-radius:10px;margin-top:8px';
+  div.textContent = '💬 Tu: ' + texto;
+  el.parentNode.after(div);
+};
+
+window.clicarPartilhar = function(idx, el){
+  var m = JSON.parse(localStorage.getItem('minhasPubs')||'[]');
+  if(!m[idx]) return;
+  m[idx].partilhas = (m[idx].partilhas||0) + 1;
+  localStorage.setItem('minhasPubs', JSON.stringify(m));
+  localStorage.setItem('publicacoes', JSON.stringify(m));
+  el.textContent = '↗️ Partilhar ('+m[idx].partilhas+')';
+  toast('↗️ Partilhaste! Total: '+m[idx].partilhas);
+  if(navigator.share){
+    navigator.share({title:'AfriRise', text:m[idx].texto||''}).catch(function(){});
+  }
+};
+
+// 3. Atualizar o Perfil para mostrar os números - sem piscar
+var ultimoHtmlContadores = '';
+setInterval(function(){
+  var caixa = document.getElementById('conteudo');
+  if(!caixa || !caixa.innerHTML.includes('Minhas Publicações')) return;
+  var div = document.getElementById('minhasPubsMostradas');
+  if(!div) return;
+  var m = JSON.parse(localStorage.getItem('minhasPubs')||'[]');
+  if(m.length===0) return;
+  var html = m.map(function(p, idx){
+    var comentariosHtml = (p.listaComentarios||[]).map(function(c){
+      return '<div style="background:#f0f0f0;padding:8px;border-radius:10px;margin-top:8px">💬 Tu: '+c+'</div>';
+    }).join('');
+    return '<div style="border-top:1px solid #eee;padding:12px 0"><b>Tu • '+(p.data||'')+'</b><p style="margin:6px 0">'+(p.texto||'')+'</p>' + (p.foto?'<img src="'+p.foto+'" style="width:100%;border-radius:12px;display:block">':'') + window.botaoComNumero(p, idx) + comentariosHtml + '</div>';
+  }).join('');
+  if(html !== ultimoHtmlContadores){
+    ultimoHtmlContadores = html;
+    div.innerHTML = html;
+  }
+  // Esconder o botão amarelo de teste, já não precisamos
+  var btnTeste = document.getElementById('btnVerGuardados');
+  if(btnTeste) btnTeste.style.display='none';
+}, 1000);
   </script></body>
 </html>
