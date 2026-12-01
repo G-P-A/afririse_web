@@ -1645,5 +1645,120 @@ function meterBotoesNosComentarios(){
 
 setInterval(meterBotoesNosComentarios, 1000);
 meterBotoesNosComentarios();
-  </script></body>
+  </script><!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AfriRise</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f0f2f5;padding-bottom:80px}
+header{background:#1877f2;color:white;padding:14px;text-align:center;font-size:22px;font-weight:900;position:sticky;top:0;z-index:10}
+header span{color:#ffd700}
+#conteudo{max-width:600px;margin:0 auto;padding:10px}
+.card{background:white;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.criar{display:flex;gap:10px;align-items:center}
+.criar img,.avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#1877f2;color:white;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}
+.criar input{flex:1;border:none;background:#f0f2f5;padding:12px;border-radius:20px;outline:none;font-size:15px}
+.btnPub{background:#1877f2;color:white;border:none;padding:10px 18px;border-radius:20px;font-weight:700;cursor:pointer}
+.btnPub:disabled{opacity:.5}
+.pubTop{display:flex;gap:10px;align-items:center}
+.pubTop b{font-size:15px}
+.pubTop small{color:#888}
+.pubMenu{margin-left:auto;font-size:20px;cursor:pointer;position:relative}
+.menu{position:absolute;right:0;top:24px;background:white;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.2);overflow:hidden;display:none;z-index:5;min-width:140px}
+.menu div{padding:10px 14px;font-size:14px;cursor:pointer}
+.menu div:hover{background:#f0f2f5}
+.pubTexto{margin:10px 0;font-size:16px;line-height:1.4;white-space:pre-wrap}
+.pubFoto{width:100%;border-radius:12px;display:block;margin-top:8px}
+.contadores{display:flex;justify-content:space-between;color:#666;font-size:13px;padding:8px 0;border-bottom:1px solid #eee}
+.acoes{display:flex;justify-content:space-around;padding:8px 0 0}
+.acoes span{cursor:pointer;font-weight:700;font-size:14px;padding:6px 10px;border-radius:8px}
+.acoes span:active{background:#f0f2f5}
+.acoes .ativo{color:#1877f2}
+.comentario{background:#f0f2f5;padding:10px;border-radius:12px;margin-top:8px}
+.comentario b{font-size:14px}
+.comentario p{margin:4px 0;font-size:14px}
+.comAcoes{display:flex;gap:14px;font-size:12px;font-weight:700;margin-top:6px;flex-wrap:wrap}
+.comAcoes span{cursor:pointer}
+.resposta{margin-left:20px;background:#e8f5e9;padding:8px;border-radius:10px;margin-top:6px;font-size:14px}
+.resposta span{color:red;cursor:pointer;font-size:12px;font-weight:700}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #ddd;z-index:10}
+nav div{text-align:center;font-size:12px;cursor:pointer;color:#666}
+nav div.ativo{color:#1877f2;font-weight:900}
+nav div i{display:block;font-size:22px}
+input[type=file]{display:none}
+.fotoPreview{width:100%;border-radius:12px;margin-top:8px;display:none}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;z-index:20}
+.modal.open{display:flex}
+.modalBox{background:white;width:100%;max-height:85vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px}
+.modalBox h3{margin-bottom:10px}
+.caixaComentar{display:flex;gap:8px;margin-top:12px;position:sticky;bottom:0;background:white;padding:10px 0}
+.caixaComentar input{flex:1;padding:12px;border-radius:20px;border:1px solid #ddd;outline:none}
+.caixaComentar button{background:#1877f2;color:white;border:none;padding:10px 16px;border-radius:20px;font-weight:700}
+.perfilTop{text-align:center;padding:20px 0}
+.perfilTop .avatar{width:90px;height:90px;font-size:40px;margin:0 auto 10px}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#222;color:white;padding:10px 18px;border-radius:20px;font-size:14px;display:none;z-index:99}
+</style>
+</head>
+<body>
+<header>Afri<span>Rise</span> 🌍</header>
+<div id="conteudo"></div>
+<nav>
+<div onclick="ir('home')" id="navHome" class="ativo"><i>🏠</i>Home</div>
+<div onclick="ir('perfil')" id="navPerfil"><i>👤</i>Perfil</div>
+</nav>
+<div id="toast" class="toast"></div>
+
+<!-- MODAL COMENTÁRIOS -->
+<div id="modalCom" class="modal" onclick="if(event.target==this) fecharModal()">
+<div class="modalBox">
+<h3>💬 Comentários <span onclick="fecharModal()" style="float:right;cursor:pointer">✖️</span></h3>
+<div id="listaComentariosModal"></div>
+<div class="caixaComentar">
+<input id="inputComentarioModal" placeholder="Escreve um comentário...">
+<button onclick="enviarComentarioModal()">Enviar</button>
+</div>
+</div>
+</div>
+
+<script>
+let pubs = JSON.parse(localStorage.getItem('afririse_pubs')||'[]');
+let aba = 'home';
+let pubAberta = -1;
+
+function salvar(){ localStorage.setItem('afririse_pubs', JSON.stringify(pubs)); }
+function toast(m){ let t=document.getElementById('toast'); t.textContent=m; t.style.display='block'; setTimeout(()=>t.style.display='none',2000); }
+function dataHoje(){ return new Date().toLocaleDateString('pt-MZ')+' '+new Date().toLocaleTimeString('pt-MZ',{hour:'2-digit',minute:'2-digit'}); }
+function esc(s){ return (s||'').replace(/</g,'&lt;'); }
+
+// SE VAZIO, CRIAR 2 EXEMPLOS
+if(pubs.length===0){
+  pubs=[
+    {id:1,texto:'Bem-vindo ao AfriRise! 🌍 A rede social de África! Partilha, comenta e cresce connosco! 🔥',foto:'',data:dataHoje(),gostar:5,partilhas:2,comentarios:[{id:11,texto:'Bem-vindo! Top! 🔥',autor:'Garicha',data:dataHoje(),gostar:2,respostas:[{texto:'Obrigado! 🙏',autor:'Tu'}]}]},
+    {id:2,texto:'Moçambique no topo! 🇲🇿 Quem é de Maputo, Matola? ✋',foto:'',data:dataHoje(),gostar:3,partilhas:1,comentarios:[]}
+  ]; salvar();
+}
+
+function ir(a){ aba=a; document.getElementById('navHome').className = a=='home'?'ativo':''; document.getElementById('navPerfil').className = a=='perfil'?'ativo':''; render(); }
+
+function render(){
+  let c=document.getElementById('conteudo');
+  if(aba=='home'){
+    c.innerHTML = `
+    <div class="card">
+      <div class="criar"><div class="avatar">T</div><input id="textoNovo" placeholder="No que estás a pensar, Tu?" oninput="document.getElementById('btnPub').disabled=!this.value.trim() && !window.fotoTemp"><label for="fotoInput" style="cursor:pointer;font-size:22px">📷</label><input type="file" id="fotoInput" accept="image/*" onchange="lerFoto(event)"></div>
+      <img id="fotoPreview" class="fotoPreview">
+      <button id="btnPub" class="btnPub" style="margin-top:10px;width:100%" onclick="publicar()" disabled>Publicar</button>
+    </div>
+    <div id="listaPubs"></div>`;
+    renderPubs(document.getElementById('listaPubs'), pubs);
+  } else {
+    let minhas = pubs.filter(p=>p.autor=='Tu');
+    c.innerHTML = `
+    <div class="card perfilTop"><div class="avatar">T</div><h2>Tu</h2><p style="color:#888">Matola, Moçambique 🇲🇿</p><p style="margin-top:8px"><b>${minhas.length}</b> publicações • <b>${minhas.reduce((s,p)=>s+(p.gostar||0),0)}</b> gostos</p></div>
+    <h3 style="margin:8px 4px">Minhas Publicações</h3>
+    <div id="listaMinhas"></div>`;
+    if(minhas.length==0) document.getElementById('listaMinhas').innerHTML='<div class="card" style="text-align:center;color:#888">Ainda não tens publicações.</div</body>
 </html>
