@@ -1541,5 +1541,109 @@ setInterval(function(){
   }).join('');
   if(html !== ultimoHtmlFull){ ultimoHtmlFull = html; div.innerHTML = html; }
 }, 1000);
+  </script><script>
+// === BOTÕES NOS COMENTÁRIOS DO MODAL - DIRETO NO ECRÃ ===
+function meterBotoesNosComentarios(){
+  // Achar o modal de comentários - é o que tem "Comentários" e "Escreve um comentário"
+  var todos = document.querySelectorAll('div');
+  var modal = null;
+  for(var i=0;i<todos.length;i++){
+    if(todos[i].textContent.includes('Escreve um comentário') && todos[i].textContent.includes('Comentários')){
+      modal = todos[i]; break;
+    }
+  }
+  if(!modal) return;
+
+  // Achar cada cartão de comentário - tem nome + data + texto
+  // São divs cinzentas com "Garicha" ou "Tu"
+  var cartoes = modal.querySelectorAll('div');
+  cartoes.forEach(function(card){
+    // Só os cartões que têm nome e texto, e ainda não têm botões nossos
+    if(card.dataset.jaTemBotoes) return;
+    var txt = card.textContent || '';
+    // Tem que parecer comentário: tem data 01/12/2026 e não é o modal inteiro
+    if(!txt.includes('/2026')) return;
+    if(txt.length > 300) return; // modal inteiro é muito grande
+    if(txt.includes('Escreve um comentário')) return;
+
+    card.dataset.jaTemBotoes = '1';
+
+    // Criar barra de botões
+    var barra = document.createElement('div');
+    barra.style.cssText = 'display:flex;gap:10px;margin-top:8px;font-size:13px;font-weight:700;flex-wrap:wrap';
+    barra.innerHTML =
+      '<span class="btn-gostar-com" style="cursor:pointer">❤️ <b class="num-gostar">0</b></span>' +
+      '<span class="btn-resp-com" style="cursor:pointer">↩️ Responder</span>' +
+      '<span class="btn-edit-com" style="cursor:pointer;color:#007bff">✏️ Editar</span>' +
+      '<span class="btn-del-com" style="cursor:pointer;color:red">🗑️ Apagar</span>';
+    card.appendChild(barra);
+
+    // GOSTAR
+    barra.querySelector('.btn-gostar-com').onclick = function(){
+      var num = barra.querySelector('.num-gostar');
+      num.textContent = parseInt(num.textContent) + 1;
+      this.style.color = 'red';
+    };
+    // RESPONDER
+    barra.querySelector('.btn-resp-com').onclick = function(){
+      var r = prompt('↩️ Responder:');
+      if(!r) return;
+      var div = document.createElement('div');
+      div.style.cssText = 'margin-left:16px;background:#e8f5e9;padding:8px;border-radius:10px;margin-top:6px';
+      div.innerHTML = '↩️ <b>Tu</b>: ' + r + ' <span style="color:red;cursor:pointer;font-size:12px">🗑️ Apagar</span>';
+      div.querySelector('span').onclick = function(){ div.remove(); };
+      card.appendChild(div);
+    };
+    // EDITAR
+    barra.querySelector('.btn-edit-com').onclick = function(){
+      // O texto do comentário é o 2º elemento (depois do nome)
+      // Vamos pedir o novo texto
+      var novo = prompt('✏️ Editar comentário:', card.textContent);
+      if(novo===null) return;
+      // Substituir só o texto, manter botões
+      // Criar um novo texto no início
+      var partes = card.childNodes;
+      // Simples: mostrar o novo texto numa div nova em cima da barra
+      var divNovo = document.createElement('div');
+      divNovo.textContent = '✏️ Editado: ' + novo;
+      divNovo.style.cssText = 'font-weight:700;margin-top:6px';
+      card.insertBefore(divNovo, barra);
+      alert('✅ Comentário editado! Fecha e abre o modal para ver.');
+    };
+    // APAGAR
+    barra.querySelector('.btn-del-com').onclick = function(){
+      if(!confirm('🗑️ Apagar este comentário?')) return;
+      card.remove();
+      alert('🗑️ Comentário apagado do ecrã!');
+    };
+  });
+
+  // === TAMBÉM METER EDITAR / APAGAR NAS PUBLICAÇÕES DO FEED ===
+  var pubs = document.querySelectorAll('#conteudo > div');
+  pubs.forEach(function(pub){
+    if(pub.dataset.jaTemPubBtn) return;
+    // Só publicações que têm Gostar / Comentar
+    if(!pub.textContent.includes('Comentar')) return;
+    pub.dataset.jaTemPubBtn = '1';
+    var barraPub = document.createElement('div');
+    barraPub.style.cssText = 'display:flex;gap:12px;margin-top:6px;font-size:13px;font-weight:700';
+    barraPub.innerHTML = '<span class="btn-edit-pub" style="cursor:pointer;color:#007bff">✏️ Editar Pub</span><span class="btn-del-pub" style="cursor:pointer;color:red">🗑️ Apagar Pub</span>';
+    pub.appendChild(barraPub);
+    barraPub.querySelector('.btn-edit-pub').onclick = function(){
+      var novo = prompt('✏️ Editar publicação:');
+      if(novo===null) return;
+      var p = pub.querySelector('p');
+      if(p) p.textContent = novo;
+      alert('✅ Publicação editada!');
+    };
+    barraPub.querySelector('.btn-del-pub').onclick = function(){
+      if(!confirm('🗑️ Apagar esta publicação?')) return;
+      pub.remove();
+    };
+  });
+}
+
+setInterval(meterBotoesNosComentarios, 1000);
+meterBotoesNosComentarios();
   </script></body>
 </html>
