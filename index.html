@@ -86,7 +86,7 @@ button{cursor:pointer;border:none;padding:12px;border-radius:10px;font-weight:bo
 <div style="background:#f9f9f9;padding:12px;border-radius:10px"><b>📝 Biografia</b><p id="perfilBio"></p><button class="btn-cinza" onclick="abrirEditar()">✏️ Editar Biografia</button></div>
 <div style="display:flex;gap:8px"><button class="btn-laranja" style="flex:1" onclick="abrirEditar()">✏️ Editar Perfil</button><button class="btn-azul" style="flex:1" onclick="trocarFoto()">📷 Mudar Foto</button></div>
 <button class="btn-cinza" onclick="trocarFoto()">🖼️ Editar Foto de Perfil</button>
-<button class="btn-vermelho" onclick="sairDaConta()">Sair da Conta</button></div>
+<button class="btn-vermelho" function abrirFotoGrande(){let img=document.getElementById('fotoGrandeImg');if(!usuarioAtual.foto)return alert('Ainda não tens foto!');img.src=usuarioAtual.foto;document.getElementById('fotoGrande').style.display='flex';}onclick="sairDaConta()">Sair da Conta</button></div>
 <div class="card"><h3>📸 As Minhas Publicações</h3><div id="meusPosts"></div><p>Publicações: <b id="meusPostsCount">0</b> • Total usuários: <b id="totalPerfil">0</b></p></div></div>
 
 <div id="abaEditar" class="hidden"><div class="card"><h3>✏️ Editar Perfil</h3><label>Nome:</label><input id="editNome"><label>Biografia:</label><textarea id="editBio" rows="3"></textarea><label>Telefone:</label><input id="editTel"><button class="btn-laranja" onclick="salvarPerfil()">💾 Guardar</button><button class="btn-cinza" onclick="mostrar('Perfil')">Cancelar</button></div></div>
@@ -131,4 +131,7 @@ function renderChat(){let para=document.getElementById('msgPara').value;let div=
 function sairDaConta(){if(!confirm('Queres sair?'))return;localStorage.removeItem('ac_user');location.reload();}
 atualizar();if(usuarioAtual){document.getElementById('telaAuth').classList.add('hidden');document.getElementById('telaApp').classList.remove('hidden');carregarPerfil();renderPosts();renderExplore();renderConversas();mostrar('Home');}
 if(posts.length===0&&!usuarioAtual){posts=[{autor:'AfriRise Connect',texto:'🌍 Bem-vindo ao AfriRise Connect! Juntos pela África! Mostra o mundo o que fazes!',likes:12,estrelas:5,foto:'',fotoPost:'',comentarios:[{autor:'AfriRise Connect',texto:'Bem-vindo! 🎉',likes:3,respostas:[]}],data:'Hoje'}];salvarTudo();}
-</script></body></html>
+</script><div id="fotoGrande" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:200;align-items:center;justify-content:center;flex-direction:column" onclick="this.style.display='none'">
+<img id="fotoGrandeImg" style="width:95%;max-height:85%;object-fit:contain;border-radius:10px">
+<p style="color:white;margin-top:10px">👆 Clica para fechar</p>
+  </div></body></html>
