@@ -275,6 +275,21 @@ function salvarPerfil(){
   localStorage.setItem('meuPerfilAfriRise', JSON.stringify({nome,talento,preciso,local}));
   fecharEditar();
   alert('Perfil guardado! ✅');
-</script>
+// VERSÃO SEGURA - Só lê quando a página já abriu
+document.addEventListener('DOMContentLoaded', function(){
+  try{
+    let perfilSalvo = JSON.parse(localStorage.getItem('meuPerfilAfriRise') || 'null');
+    if(perfilSalvo){
+      if(document.getElementById('nomePerfil')) document.getElementById('nomePerfil').innerText = perfilSalvo.nome;
+      if(document.getElementById('talentoPerfil')) document.getElementById('talentoPerfil').innerText = perfilSalvo.talento;
+      if(document.getElementById('precisoPerfil')) document.getElementById('precisoPerfil').innerText = perfilSalvo.preciso;
+      if(document.getElementById('localPerfil')) document.getElementById('localPerfil').innerText = perfilSalvo.local;
+    }
+    let fotoSalva = localStorage.getItem('minhaFotoAfriRise');
+    if(fotoSalva && document.getElementById('fotoPerfil')){
+      document.getElementById('fotoPerfil').src = fotoSalva;
+    }
+  }catch(e){ console.log('Sem perfil guardado ainda'); }
+});</script>
 </body>
 </html>
