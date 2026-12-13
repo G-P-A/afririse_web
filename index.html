@@ -175,7 +175,20 @@ input,select{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px 
     <p><span data-pt="🚀 Talento:" data-en="🚀 Talent:">🚀 Talento:</span> <span data-pt="Faço Apps e Negócios" data-en="I make Apps and Businesses">Faço Apps e Negócios</span></p>
     <p><span data-pt="🎯 Preciso:" data-en="🎯 I Need:">🎯 Preciso:</span> <span data-pt="Investidor ou Mentoria" data-en="Investor or Mentorship">Investidor ou Mentoria</span></p>
     <p style="font-size:11px;color:#888" data-pt="Email e telefone só tu vês - escondido para visitantes" data-en="Email and phone only you see - hidden for visitors">Email e telefone só tu vês - escondido para visitantes</p>
-    <button class="btn btn-orange btn-full" data-pt="✏️ Editar Perfil" data-en="✏️ Edit Profile">✏️ Editar Perfil</button>
+    <button class="btn btn-orange btn-full" onclick="abrirEditar()">✏️ Editar Perfil</button>
+
+<div id="editarBox" style="display:none;background:#f5f5f5;padding:15px;border-radius:10px;margin-top:10px;text-align:left">
+  <p><b>Nome:</b></p>
+  <input id="editNome" placeholder="Teu nome">
+  <p><b>🚀 Talento:</b></p>
+  <input id="editTalento" placeholder="Ex: Faço Apps">
+  <p><b>🎯 Preciso:</b></p>
+  <input id="editPreciso" placeholder="Ex: Investidor">
+  <p><b>📍 Onde moras:</b></p>
+  <input id="editLocal" placeholder="Ex: Matola">
+  <button class="btn btn-green btn-full" onclick="salvarPerfil()">💾 Guardar</button>
+  <button class="btn btn-blue btn-full" onclick="fecharEditar()">Fechar</button>
+  </div>
     <button class="btn btn-blue btn-full" onclick="show('carteira')" data-pt="💰 Minha Carteira" data-en="💰 My Wallet">💰 Minha Carteira</button>
   </div>
 </div>
@@ -236,6 +249,37 @@ window.onload = function(){
   if(fotoSalva){
     document.getElementById('fotoPerfil').src = fotoSalva;
   }
+  }function abrirEditar(){
+  document.getElementById('editarBox').style.display='block';
+  document.getElementById('editNome').value = document.getElementById('nomePerfil').innerText;
+  document.getElementById('editTalento').value = document.getElementById('talentoPerfil').innerText;
+  document.getElementById('editPreciso').value = document.getElementById('precisoPerfil').innerText;
+  document.getElementById('editLocal').value = document.getElementById('localPerfil').innerText;
+}
+function fecharEditar(){
+  document.getElementById('editarBox').style.display='none';
+}
+function salvarPerfil(){
+  let nome = document.getElementById('editNome').value;
+  let talento = document.getElementById('editTalento').value;
+  let preciso = document.getElementById('editPreciso').value;
+  let local = document.getElementById('editLocal').value;
+  if(nome) document.getElementById('nomePerfil').innerText = nome;
+  if(talento) document.getElementById('talentoPerfil').innerText = talento;
+  if(preciso) document.getElementById('precisoPerfil').innerText = preciso;
+  if(local) document.getElementById('localPerfil').innerText = local;
+  // Guardar para não apagar quando fechar o app
+  localStorage.setItem('meuPerfilAfriRise', JSON.stringify({nome,talento,preciso,local}));
+  fecharEditar();
+  alert('Perfil guardado! ✅');
+}
+// Quando abrir o app, mostrar o perfil guardado
+let perfilSalvo = JSON.parse(localStorage.getItem('meuPerfilAfriRise') || 'null');
+if(perfilSalvo){
+  document.getElementById('nomePerfil').innerText = perfilSalvo.nome;
+  document.getElementById('talentoPerfil').innerText = perfilSalvo.talento;
+  document.getElementById('precisoPerfil').innerText = perfilSalvo.preciso;
+  document.getElementById('localPerfil').innerText = perfilSalvo.local;
   }</script>
 </body>
 </html>
