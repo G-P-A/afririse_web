@@ -277,10 +277,7 @@ function salvarPerfil(){
   alert('Perfil guardado! ✅');
 }
 // Quando abrir o app, mostrar o perfil guardado
-let perfilSalvo = JSON.parse(localStorage.getItem('meuPerfilAfriRise') || 'null');
-if(perfilSalvo){
-  document.getElementById('nomePerfil').innerText = perfilSalvo.nome;
-  document.getElementById('talentoPerfil').innerText = perfilSalvo.talento;
+
   document.getElementById('precisoPerfil').innerText = perfilSalvo.preciso;
   document.getElementById('localPerfil').innerText = perfilSalvo.local;
   }</script>
