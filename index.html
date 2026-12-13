@@ -166,7 +166,7 @@ input,select{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px 
 <!-- PERFIL -->
 <div id="perfil" class="section">
   <div class="card" style="text-align:center">
-    <img id="fotoPerfil" src="https://via.placeholder.com/80" ...>
+    <img id="fotoPerfil" src="https://via.placeholder.com/80" onclick="document.getElementById('escolherFoto').click()" style="cursor:pointer" ...>
     <h2>Garicha P. Alguineiro</h2>
     <p>✅ <span data-pt="Verificado" data-en="Verified">Verificado</span> | 🇲🇿 Matola, Moçambique</p>
     <p>⭐ 5.0 | <span data-pt="12 negócios fechados" data-en="12 deals closed">12 negócios fechados</span></p>
@@ -216,6 +216,16 @@ function fecharNegocio(){ document.getElementById('fecharBox').style.display='bl
 function confirmarNegocio(){ let v=document.getElementById('valorNegocio').value||'3000'; alert(currentLang==='pt' ? 'Negócio de '+v+' MT confirmado! ✅ Dinheiro no Cofre + Estrelas dadas!' : 'Deal of '+v+' MT confirmed! ✅ Money in Vault + Stars given!'); document.getElementById('fecharBox').style.display='none'; }
 function mostrarCarregar(){ document.getElementById('carregarBox').style.display='block'; document.getElementById('levantarBox').style.display='none'; }
 function mostrarLevantar(){ document.getElementById('levantarBox').style.display='block'; document.getElementById('carregarBox').style.display='none'; }
-</script>
+document.getElementById('escolherFoto').addEventListener('change', function(e){
+  let ficheiro = e.target.files[0];
+  if(!ficheiro) return;
+  let leitor = new FileReader();
+  leitor.onload = function(ev){
+    document.getElementById('fotoPerfil').src = ev.target.result;
+    localStorage.setItem('minhaFotoAfriRise', ev.target.result);
+    alert('Foto trocada! ✅');
+  };
+  leitor.readAsDataURL(ficheiro);
+});</script>
 </body>
 </html>
