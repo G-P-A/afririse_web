@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AfriRise Connect</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f0f7f0;color:#111}
+.green{background:#0a7a3d;color:#fff}.card{background:#fff;border-radius:16px;padding:16px;margin:12px;box-shadow:0 2px 8px #0001}
+input,select,button{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc;font-size:15px}
+button{background:#0a7a3d;color:#fff;border:0;font-weight:bold;cursor:pointer}button:active{opacity:.8}
+.hidden{display:none}.top{display:flex;align-items:center;gap:10px;padding:10px;background:#0a7a3d;color:#fff;position:sticky;top:0;z-index:10}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:250px;background:#063d20;color:#fff;transform:translateX(-100%);transition:.3s;z-index:20;padding:16px}
+.sidebar.open{transform:none}.iconbar{position:fixed;left:0;top:60px;bottom:0;width:58px;background:#0a7a3d;display:flex;flex-direction:column;align-items:center;padding-top:10px;gap:8px;z-index:5}
+.ibtn{width:44px;height:44px;border-radius:12px;background:#fff;color:#0a7a3d;font-size:22px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.main{margin-left:58px;padding:10px}.lang{display:flex;gap:6px;flex-wrap:wrap}.lang button{width:auto;background:#e8f5ee;color:#111;border:1px solid #0a7a3d}
+.lang button.sel{background:#0a7a3d;color:#fff}.roles{display:flex;flex-wrap:wrap;gap:6px}.roles button{width:auto;background:#eee;color:#111}.roles button.sel{background:#0a7a3d;color:#fff}
+.dots{display:flex;justify-content:center;gap:8px;margin:12px}.dot{width:10px;height:10px;border-radius:50%;background:#ccc}.dot.on{background:#0f0;box-shadow:0 0 8px #0f0}
+.tag{font-size:12px;background:#e8f5ee;color:#0a7a3d;padding:4px 8px;border-radius:20px}.stars{color:#ffb400;font-size:22px;cursor:pointer}
+.toast{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:20px;z-index:99}
+img{max-width:100%;border-radius:12px}.postimg{width:100%;max-height:280px;object-fit:cover}
+</style></head>
+<body>
+
+<!-- TELA 1: CRIAR CONTA / ENTRAR -->
+<div id="authScreen">
+<div class="top"><b>🌍 AfriRise Connect</b></div>
+<div class="card">
+<h2 id="authTitle">Criar Conta</h2>
+<label>Nome Completo</label><input id="fName" placeholder="Ex: Garicha Patrício">
+<label>E-mail</label><input id="fEmail" type="email" placeholder="exemplo@gmail.com">
+<label>Senha (mín. 8 caracteres)</label><input id="fPass" type="password" placeholder="Mínimo 8: letras, números e pontos">
+<small id="passMsg" style="color:red"></small>
+<label>Telefone</label>
+<div style="display:flex;gap:6px"><select id="fCode" style="width:110px">
+<option value="+258">🇲🇿 +258</option><option value="+244">🇦🇴 +244</option><option value="+27">🇿🇦 +27</option><option value="+234">🇳🇬 +234</option><option value="+254">🇰🇪 +254</option><option value="+55">🇧🇷 +55</option><option value="+351">🇵🇹 +351</option><option value="+1">🇺🇸 +1</option><option value="+33">🇫🇷 +33</option><option value="+86">🇨🇳 +86</option><option value="+91">🇮🇳 +91</option><option value="+966">🇸🇦 +966</option>
+</select><input id="fPhone" placeholder="842075429"></div>
+
+<label>Língua / Language</label>
+<div class="lang" id="langBtns">
+<button onclick="setLang('pt',this)" class="sel">🇲🇿 Português</button>
+<button onclick="setLang('en',this)">🇬🇧 English</button>
+<button onclick="setLang('sw',this)">🇹🇿 Swahili</button>
+<button onclick="setLang('fr',this)">🇫🇷 Français</button>
+<button onclick="setLang('zh',this)">🇨🇳 Mandarim</button>
+<button onclick="setLang('hi',this)">🇮🇳 Hindu</button>
+<button onclick="setLang('ar',this)">🇸🇦 Árabe</button>
+</div>
+
+<label>Quem és tu?</label>
+<div class="roles" id="roleBtns">
+<button onclick="setRole('Empresário',this)">💼 Empresário</button>
+<button onclick="setRole('Empreendedor',this)">🚀 Empreendedor</button>
+<button onclick="setRole('Estudante',this)">🎓 Estudante</button>
+<button onclick="setRole('Organização',this)">🏢 Organização</button>
+<button onclick="setRole('Vendedor',this)">🛍️ Vendedor</button>
+</div>
+<label><input type="checkbox" id="fTerms" style="width:auto"> Aceito os Termos e Condições <a href="#" onclick="showTerms();return false">Ler</a></label>
+<button onclick="doCreate()" id="btnCreate">Criar Conta</button>
+<p style="text-align:center">Já tenho conta - <b style="color:#0a7a3d;cursor:pointer" onclick="toggleAuth()">Entrar</b></p>
+<p id="welcomeMsg" style="text-align:center;color:#0a7a3d;font-weight:bold"></p>
+</div>
+<div class="card hidden" id="termsBox"><h3>Termos e Condições AfriRise Connect</h3><p>1. Respeita todos. Sem burla, sem ódio, sem spam.<br>2. Não é caridade. É talento. Negocia com honestidade.<br>3. Os teus dados são teus. Podes apagar a conta quando quiseres.<br>4. AfriRise não é responsável por acordos entre utilizadores, usa sempre o chat com respeito.<br>5. Ao usar, aceitas a nossa comunidade Ubuntu: Eu sou porque nós somos.</p><button onclick="document.getElementById('termsBox').classList.add('hidden')">Fechar</button></div>
+</div>
+
+<!-- TELA 2: BEM VINDO -->
+<div id="welcomeScreen" class="hidden" style="text-align:center;padding:20px">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/World_map_-_low_resolution.svg/1200px-World_map_-_low_resolution.svg.png" style="width:100%;max-width:500px">
+<h1 id="wTitle">Bem Vindo no AfriRise Connect</h1>
+<p id="wSub" style="font-size:20px;font-weight:bold;color:#0a7a3d">Conecte, Vende e Cresce</p>
+<div class="dots"><div class="dot" id="d1"></div><div class="dot" id="d2"></div><div class="dot" id="d3"></div></div>
+</div>
+
+<!-- TELA 3: APP -->
+<div id="appScreen" class="hidden">
+<div class="top"><span style="font-size:24px;cursor:pointer" onclick="toggleSide()">☰</span><b>🌍 AfriRise Connect</b><span style="margin-left:auto" onclick="showToast('Notificações')">🔔</span></div>
+
+<div class="sidebar" id="sidebar">
+<h3>☰ Menu</h3>
+<p onclick="switchAcc()">🔄 Trocar de Conta</p>
+<p onclick="changeLang()">🌍 Mudar Língua</p>
+<p onclick="showTerms()">📄 Termos e Condições</p>
+<p onclick="showToast('Definições abertas')">⚙️ Definições</p>
+<p onclick="showToast('Ajuda: fala connosco no WhatsApp')">❓ Ajuda</p>
+<p onclick="logout()" style="color:#ff9a9a">🚪 Sair da Conta</p>
+<button onclick="toggleSide()">Fechar</button>
+</div>
+
+<div class="iconbar">
+<div class="ibtn" onclick="showTab('home','Home')">🏠</div>
+<div class="ibtn" onclick="showTab('explore','Explore')">🔍</div>
+<div class="ibtn" onclick="showTab('op','Oportunidades')">💼</div>
+<div class="ibtn" onclick="showTab('op','Candidatar-me')">📝</div>
+<div class="ibtn" onclick="showTab('notif','Notificações')">🔔</div>
+<div class="ibtn" onclick="showTab('perfil','Perfil')">👤</div>
+</div>
+
+<div class="main">
+<div id="toastName"></div>
+<!-- HOME -->
+<div id="tab-home">
+<div class="card"><b id="helloUser">Olá, Garicha!</b><p>Publica o que PRECISAS ou OFERECES!</p>
+<input id="postText" placeholder="O que precisas ou ofereces hoje?">
+<input type="file" id="postFile" accept="image/*">
+<button onclick="publishPost()">📢 Publicar</button>
+<button onclick="showToast('Conexões: pessoas que querem falar contigo')" style="background:#111">🤝 Conexões</button>
+</div>
+<div id="feed"></div>
+</div>
+<!-- OUTRAS ABAS -->
+<div id="tab-other" class="hidden"><div class="card"><h2 id="otherTitle">Explore</h2><p id="otherDesc">Aqui vais ver oportunidades, pessoas e negócios de toda África!</p><button onclick="showToast('Candidatura enviada com sucesso!')">Candidatar-me</button></div></div>
+<!-- PERFIL -->
+<div id="tab-perfil" class="hidden"><div class="card">
+<img id="profilePic" src="https://via.placeholder.com/120" style="width:100px;height:100px;border-radius:50%;object-fit:cover"><br>
+<input type="file" accept="image/*" onchange="changePic(event)">
+<h3 id="profileName">Garicha</h3><p id="profileRole">Empreendedor • Matola</p>
+<p>Classifica o AfriRise:</p><div class="stars" id="starBox">☆☆☆☆☆</div>
+<p id="starMsg"></p>
+<button onclick="switchAcc()">🔄 Trocar de Conta</button>
+</div></div>
+</div></div>
+
+<div id="toast" class="toast hidden"></div>
+<script>
+let lang='pt', role='Empreendedor', isLogin=false, userName='Garicha';
+const T={
+pt:{welcome:'Bem Vindo no AfriRise Connect',sub:'Conecte, Vende e Cresce',create:'Criar Conta',hello:'Olá'},
+en:{welcome:'Welcome to AfriRise Connect',sub:'Connect, Sell and Grow',create:'Create Account',hello:'Hello'},
+sw:{welcome:'Karibu AfriRise Connect',sub:'Unganisha, Uza na Kua',create:'Unda Akaunti',hello:'Habari'},
+fr:{welcome:'Bienvenue sur AfriRise Connect',sub:'Connecte, Vends et Grandis',create:'Créer un Compte',hello:'Bonjour'},
+zh:{welcome:'欢迎来到 AfriRise Connect',sub:'连接、销售、成长',create:'创建账户',hello:'你好'},
+hi:{welcome:'AfriRise Connect में आपका स्वागत है',sub:'जुड़ें, बेचें और बढ़ें',create:'खाता बनाएं',hello:'नमस्ते'},
+ar:{welcome:'مرحباً بك في AfriRise Connect',sub:'تواصل، بع، وانمو',create:'إنشاء حساب',hello:'مرحباً'}
+};
+function setLang(l,el){lang=l;document.querySelectorAll('.lang button').forEach(b=>b.classList.remove('sel'));el.classList.add('sel');document.getElementById('wTitle').innerText=T[l].welcome;document.getElementById('wSub').innerText=T[l].sub;document.getElementById('btnCreate').innerText=T[l].create;showToast('Língua: '+l)}
+function setRole(r,el){role=r;document.querySelectorAll('.roles button').forEach(b=>b.classList.remove('sel'));el.classList.add('sel')}
+function showToast(m){let t=document.getElementById('toast');t.innerText=m;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),3000)}
+function showTerms(){document.getElementById('termsBox').classList.remove('hidden');window.scrollTo(0,0)}
+function toggleAuth(){isLogin=!isLogin;document.getElementById('authTitle').innerText=isLogin?'Entrar':'Criar Conta';document.getElementById('btnCreate').innerText=isLogin?'Entrar':'Criar Conta'}
+function toggleSide(){document.getElementById('sidebar').classList.toggle('open')}
+function doCreate(){
+let n=document.getElementById('fName').value.trim(),e=document.getElementById('fEmail').value.trim(),p=document.getElementById('fPass').value,ph=document.getElementById('fPhone').value.trim();
+if(n.length<3) return showToast('Escreve o nome completo');
+if(!e.includes('@')) return showToast('E-mail inválido');
+if(p.length<8) return showToast('Senha tem que ter 8 caracteres no mínimo!');
+if(!document.getElementById('fTerms').checked) return showToast('Aceita os Termos!');
+userName=n; localStorage.setItem('afri_user',JSON.stringify({n,e,ph,role,lang}));
+// MENSAGEM DE BOAS VINDAS
+document.getElementById('welcomeMsg').innerText='✅ Bem-vindo no AfriRise Connect (Conecte, Vende e Cresce)! Enviámos mensagem no teu e-mail '+e+' e no número '+document.getElementById('fCode').value+ph+'!';
+showToast('Bem-vindo '+n+'! Mensagem enviada no e-mail e telefone!');
+document.getElementById('authScreen').classList.add('hidden');
+document.getElementById('welcomeScreen').classList.remove('hidden');
+let i=1; let iv=setInterval(()=>{document.getElementById('d'+i).classList.add('on');i++;if(i>3){clearInterval(iv);setTimeout(openApp,500)}},1000);
+}
+function openApp(){document.getElementById('welcomeScreen').classList.add('hidden');document.getElementById('appScreen').classList.remove('hidden');document.getElementById('helloUser').innerText=T[lang].hello+', '+userName+'!';document.getElementById('profileName').innerText=userName;document.getElementById('profileRole').innerText=role+' • África';loadFeed()}
+function showTab(tab,name){showToast(name);document.getElementById('tab-home').classList.add('hidden');document.getElementById('tab-perfil').classList.add('hidden');document.getElementById('tab-other').classList.add('hidden');if(tab=='home')document.getElementById('tab-home').classList.remove('hidden');else if(tab=='perfil')document.getElementById('tab-perfil').classList.remove('hidden');else{document.getElementById('tab-other').classList.remove('hidden');document.getElementById('otherTitle').innerText=name}}
+function changeLang(){let l=prompt('Escolhe língua: pt, en, sw, fr, zh, hi, ar');if(T[l]){lang=l;showToast('Língua mudada para '+l)}}
+function switchAcc(){if(confirm('Trocar de conta?')){location.reload()}}
+function logout(){if(confirm('Sair da conta?')){localStorage.removeItem('afri_user');location.reload()}}
+function changePic(e){let r=new FileReader();r.onload=()=>document.getElementById('profilePic').src=r.result;r.readAsDataURL(e.target.files[0]);showToast('Foto do perfil mudada!')}
+let posts=[{name:'Carlos - Matola',role:'Empreendedor',text:'OFEREÇO: 30 galinhas caipiras, preço justo! Quem quer?',likes:12,stars:5},{name:'Maria - Maputo',role:'Estudante',text:'PRECISO: Estágio em contabilidade, tenho computador e vontade!',likes:8,stars:4}];
+function loadFeed(){let f=document.getElementById('feed');f.innerHTML='';posts.forEach((p,idx)=>{f.innerHTML+=`<div class="card"><b>${p.name}</b> <span class="tag">${p.role}</span><p>${p.text}</p><p>⭐ ${'★'.repeat(p.stars)}${'☆'.repeat(5-p.stars)}</p><div style="display:flex;gap:6px"><button onclick="likePost(${idx})" style="width:auto">❤️ ${p.likes}</button><button onclick="commentPost(${idx})" style="width:auto;background:#111">💬 Comentar</button><button onclick="sharePost(${idx})" style="width:auto;background:#555">↗️ Partilhar</button><button onclick="showToast('Pedido de conexão enviado!')" style="width:auto;background:#ff8c00">🤝 Conectar</button></div><div id="cmt-${idx}"></div></div>`})}
+function publishPost(){let t=document.getElementById('postText').value;if(!t) return showToast('Escreve algo primeiro!');let file=document.getElementById('postFile').files[0];posts.unshift({name:userName,role:role,text:t,likes:0,stars:5});loadFeed();document.getElementById('postText').value='';showToast('Publicado com sucesso!')}
+function likePost(i){posts[i].likes++;loadFeed();showToast('Gostaste!')}
+function commentPost(i){let c=prompt('Escreve o teu comentário:');if(c){document.getElementById('cmt-'+i).innerHTML+=`<p><b>Tu:</b> ${c} <button onclick="showToast('Resposta enviada!')" style="width:auto;padding:4px">↩️ Responder</button></p>`;showToast('Comentário publicado!')}}
+function sharePost(i){showToast('Link copiado! Partilha no WhatsApp!')}
+document.getElementById('starBox').onclick=(e)=>{let s=e.target;document.getElementById('starMsg').innerText='Obrigado! Classificaste com estrelas!';showToast('Obrigado pela classificação!')}
+let startX=0;document.addEventListener('touchstart',e=>startX=e.touches[0].clientX);document.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-startX;if(dx>80) toggleSide()});
+</script></body></html>
