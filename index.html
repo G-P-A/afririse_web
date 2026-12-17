@@ -519,16 +519,25 @@ nav button.active {
   </button>
 </nav>
 
-<script>
-  src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
 const SUPABASE_URL = "https://ykpamkxxkpxhyqdnoctg.supabase.co";
 const SUPABASE_KEY = "sb_publishable_hhxyW_6XbYTz-0jK6O7rBQ_mIzna6-K";
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+async function criarConta(email, password) {
+  const { data, error } = await supabaseClient.auth.signUp({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    alert("Erro ao criar conta: " + error.message);
+    return;
+  }
+
+  alert("Registo enviado! Verifica o teu email para confirmar a conta.");
+    }
     
 function showPage(id, button) {
   document.querySelectorAll('.page').forEach(page => {
