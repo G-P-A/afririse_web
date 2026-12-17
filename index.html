@@ -521,12 +521,12 @@ nav button.active {
 
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-const SUPABASE_URL = "https://ykpamkxxkpxhyqdnoctg.supabase.co";
-const SUPABASE_KEY = "sb_publishable_hhxyW_6XbYTz-0jK6O7rBQ_mIzna6-K";
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
+<script>
+const SUPABASE_URL = "COLA AQUI O TEU PROJECT URL";
+const SUPABASE_KEY = "COLA AQUI O TEU sb_publish...";
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+console.log("AfriRise ligado! ✅");
+  </script>
 
 async function criarConta(email, password) {
   const { data, error } = await supabaseClient.auth.signUp({
