@@ -527,11 +527,6 @@ const SUPABASE_KEY = "sb_publishable_hhxyW_6XbYTz-0jK6O7rBQ_mIzna6-K";
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
-);
-    const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
 
 async function criarConta(email, password) {
   const { data, error } = await supabaseClient.auth.signUp({
