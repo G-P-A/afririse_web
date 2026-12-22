@@ -121,8 +121,10 @@ function toggleDots(btn){let m=btn.nextElementSibling;m.style.display=m.style.di
 function savePost(btn){showToast('Publicação salva!');btn.parentElement.style.display='none';}
 function reportPost(btn){showToast('Denúncia enviada!');btn.parentElement.style.display='none';}
 function hidePost(btn){btn.closest('.post').style.display='none';showToast('Publicação ocultada!');}
-function openChat(name){currentChat=name;document.getElementById('chatBox').style.display='block';document.getElementById('chatName').innerText='💬 '+name;document.getElementById('chatMsgs').innerHTML='<p>Olá! Vamos conversar sobre AfriRise?</p>';}
-function sendChat(){let inp=document.getElementById('chatInput');if(!inp.value.trim())return;document.getElementById('chatMsgs').innerHTML+='<p><b>Tu:</b> '+inp.value+'</p>';inp.value='';showToast('Mensagem enviada!');}
+let chatOther='';
+async function openChat(name){chatOther=name;currentChat=name;document.getElementById('chatBox').style.display='block';document.getElementById('chatName').innerText='💬 '+name;document.getElementById('chatMsgs').innerHTML='<p>A carregar...</p>';await loadMessages();}
+async function loadMessages(){let res=await supabaseClient.from('messages').select('*').order('created_at',{ascending:true}).limit(50);let msgs=res.data||[];let box=document.getElementById('chatMsgs');box.innerHTML='';let f=msgs.filter(m=>(m.sender_name===userName && m.receiver_name===chatOther)||(m.sender_name===chatOther && m.receiver_name===userName));if(f.length===0){box.innerHTML='<p>👋 Começa a conversa com '+chatOther+'!</p>';return;}f.forEach(m=>{box.innerHTML+='<p><b>'+(m.sender_name===userName?'Tu':m.sender_name)+':</b> '+m.text+'</p>';});}
+async function sendChat(){let inp=document.getElementById('chatInput');let t=inp.value.trim();if(!t) return;inp.value='';let res=await supabaseClient.from('messages').insert([{sender_name:userName,sender_email:userEmail,receiver_name:chatOther,text:t}]);if(res.error){showToast('Erro: '+res.error.message);}else{document.getElementById('chatMsgs').innerHTML+='<p><b>Tu:</b> '+t+'</p>';showToast('Mensagem enviada para '+chatOther+'!');}}
 function changePic(e){let r=new FileReader();r.onload=function(){document.getElementById('profileAvatar').innerHTML='<img src="'+r.result+'">';document.getElementById('composerAvatar').innerHTML='<img src="'+r.result+'">';showToast('Foto mudada!')};r.readAsDataURL(e.target.files[0])}
 function switchAcc(){if(confirm('Trocar de conta?')){localStorage.removeItem('afririse_user');location.reload()}}
 async function loadPosts(){
