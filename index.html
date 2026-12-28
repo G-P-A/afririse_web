@@ -123,7 +123,49 @@ function reportPost(btn){showToast('Denúncia enviada!');btn.parentElement.style
 function hidePost(btn){btn.closest('.post').style.display='none';showToast('Publicação ocultada!');}
 function openChat(name){currentChat=name;document.getElementById('chatBox').style.display='block';document.getElementById('chatName').innerText='💬 '+name;document.getElementById('chatMsgs').innerHTML='<p>Olá! Vamos conversar sobre AfriRise?</p>';}
 function sendChat(){let inp=document.getElementById('chatInput');if(!inp.value.trim())return;document.getElementById('chatMsgs').innerHTML+='<p><b>Tu:</b> '+inp.value+'</p>';inp.value='';showToast('Mensagem enviada!');}
-function changePic(e){let r=new FileReader();r.onload=function(){document.getElementById('profileAvatar').innerHTML='<img src="'+r.result+'">';document.getElementById('composerAvatar').innerHTML='<img src="'+r.result+'">';showToast('Foto mudada!')};r.readAsDataURL(e.target.files[0])}
+async function changePic(e){
+  const file = e.target.files[0];
+  if(!file) return;
+
+  // 1. Mostrar na hora, como antes
+  let r = new FileReader();
+  r.onload = function(){
+    document.getElementById('profileAvatar').innerHTML = '<img src="'+r.result+'">';
+    const c = document.getElementById('composerAvatar');
+    if(c) c.innerHTML = '<img src="'+r.result+'">';
+  };
+  r.readAsDataURL(file);
+
+  showToast('A guardar foto...');
+
+  // 2. Ver quem está com login
+  const { data: { user } } = await supabaseClient.auth.getUser();
+  if(!user){ showToast('Faz login primeiro!'); return; }
+
+  // 3. Enviar para a pasta avatars
+  const ext = file.name.split('.').pop();
+  const path = user.id + '/avatar.' + ext;
+
+  const { error: upError } = await supabaseClient.storage
+    .from('avatars')
+    .upload(path, file, { upsert: true });
+
+  if(upError){ showToast('Erro ao enviar foto'); console.log(upError); return; }
+
+  // 4. Pegar o link público
+  const { data } = supabaseClient.storage.from('avatars').getPublicUrl(path);
+  const fotoUrl = data.publicUrl + '?t=' + Date.now();
+
+  // 5. Guardar o link no profiles para sempre
+  const { error } = await supabaseClient
+    .from('profiles')
+    .update({ avatar_url: fotoUrl })
+    .eq('id', user.id);
+
+  if(error){ showToast('Erro ao guardar no perfil'); console.log(error); return; }
+
+  showToast('Foto guardada para sempre! ✅');
+  }
 function switchAcc(){if(confirm('Trocar de conta?')){localStorage.removeItem('afririse_user');location.reload()}}
 async function loadPosts(){
 try{
