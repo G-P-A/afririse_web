@@ -57,11 +57,78 @@ input,select{width:100%;padding:13px;margin:6px 0;border-radius:10px;border:1px 
 <section id="conexoes" class="page"><h2 class="section-title">🌍 Conexões</h2><div class="opportunity"><div class="avatar">👩🏿</div><div><strong>Amina Diallo</strong><small>Estudante · Senegal</small><button class="primary-button" onclick="showToast('Pedido enviado!')">Conectar</button></div></div><div class="opportunity"><div class="avatar">👨🏿</div><div><strong>João Matias</strong><small>Empresário · Moçambique</small><button class="primary-button" onclick="showToast('Pedido enviado!')">Conectar</button></div></div></section>
 <section id="oportunidades" class="page"><h2 class="section-title">⭐ Descubra oportunidades</h2><div class="opportunity"><div class="opp-icon">🎓</div><div><strong>Bolsas de estudo</strong><small>Oportunidades de formação</small><div class="tag">Estudos</div><button class="primary-button" onclick="showToast('Candidatura enviada!')">Candidatar-me</button></div></div><div class="opportunity"><div class="opp-icon">💼</div><div><strong>Empregos e estágios</strong><small>Oportunidades profissionais</small><div class="tag">Emprego</div><button class="primary-button" onclick="showToast('Candidatura enviada!')">Candidatar-me</button></div></div><div class="opportunity"><div class="opp-icon">📅</div><div><strong>Eventos em Tete</strong><small>Feira de Empreendedorismo - Tete</small><div class="tag">Eventos</div><button class="primary-button" onclick="showToast('Inscrição feita!')">Participar</button></div></div></section>
 <section id="mensagens" class="page"><h2 class="section-title">💬 Mensagens</h2><div class="opportunity" onclick="openChat('Amina Diallo')"><div class="avatar">👩🏿</div><div><strong>Amina Diallo</strong><small>Olá! Vamos conversar?</small></div></div><div class="opportunity" onclick="openChat('João Matias')"><div class="avatar">👨🏿</div><div><strong>João Matias</strong><small>Tenho uma proposta de negócio.</small></div></div><div id="chatBox" style="background:white;margin:12px;padding:12px;border-radius:12px;display:none"><h3 id="chatName"></h3><div id="chatMsgs" style="min-height:80px"></div><div class="cmt-input"><input id="chatInput" placeholder="Escreve..."><button onclick="sendChat()">Enviar</button></div></div></section>
-<section id="perfil" class="page"><div class="cover"></div><div class="profile-avatar" id="profileAvatar">👨🏿</div><div style="text-align:center;padding:10px"><h2 id="profileName">Bem-vindo à AfriRise!</h2><p id="profileRole" style="color:#777">Empreendedor</p><p id="profileInfo" style="margin-top:8px;font-size:14px"></p><p style="margin-top:6px">⭐⭐⭐⭐⭐</p><label class="file-btn">📷 Mudar foto<input type="file" accept="image/*" onchange="changePic(event)" style="display:none"></label><br><button class="primary-button" onclick="showToast('Perfil editado!')">Editar perfil</button><button class="primary-button" style="background:#111" onclick="switchAcc()">🔄 Trocar de Conta</button><button class="primary-button" style="background:#eee;color:#111" onclick="openTerms()">📄 Termos</button></div><h3 style="padding:12px">📸 Minhas Publicações</h3><div id="myPosts"></div></section></div>
-<nav><button class="active" onclick="showPage('inicio',this)"><span class="nav-icon">🏠</span>Início</button><button onclick="showPage('conexoes',this)"><span class="nav-icon">👥</span>Conexões</button><button onclick="showPage('oportunidades',this)"><span class="nav-icon">💼</span>Oportunidades</button><button onclick="showPage('mensagens',this)"><span class="nav-icon">✉️</span>Mensagens<span class="nav-badge">5</span></button><button onclick="showPage('perfil',this)"><span class="nav-icon">👤</span>Perfil</button></nav></div>
-<div id="toast" class="toast hidden"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<section id="perfil" class="page">
+<div class="cover"></div>
+<div class="profile-avatar" id="profileAvatar">👨🏿</div>
+<div style="text-align:center;padding:10px">
+<h2 id="profileName">Bem-vindo à AfriRise!</h2>
+<p id="profileRole" style="color:#777">Empreendedor</p>
+<p id="profileInfo" style="margin-top:8px;font-size:14px"></p>
+<p id="profileBio" style="margin-top:8px;font-size:14px"></p>
+<p style="margin-top:6px">⭐⭐⭐⭐⭐</p>
+<label class="file-btn">📷 Mudar foto<input type="file" accept="image/*" onchange="changePic(event)" style="display:none"></label><br>
+<button class="primary-button" onclick="openEditProfile()">Editar perfil</button>
+
+<div id="editForm" style="display:none;text-align:left;margin:12px 0">
+<input id="editName" placeholder="Nome completo" style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box">
+<input id="editProfession" placeholder="Profissão" style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box">
+<input id="editEducation" placeholder="Educação" style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box">
+<input id="editCity" placeholder="Cidade" style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box">
+<input id="editCountry" placeholder="País" style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box">
+<textarea id="editBio" placeholder="Bio: fala de ti" style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box"></textarea>
+<select id="editType" style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box">
+<option value="student">Estudante</option>
+<option value="entrepreneur">Empreendedor</option>
+<option value="investor">Investidor</option>
+<option value="seller">Vendedor</option>
+<option value="organization">Organização</option>
+</select>
+<button class="primary-button" onclick="saveProfile()">Guardar perfil</button>
+</div>
+
+<button class="primary-button" style="background:#111" onclick="switchAcc()">🔄 Trocar de Conta</button>
+<button class="primary-button" style="background:#eee;color:#111" onclick="openTerms()">📄 Termos</button>
+</div>
+<h3 style="padding:12px">📸 Minhas Publicações</h3>
+<div id="myPosts"></div>
+</section>
+
 <script>
+function getDb(){
+  if(typeof supabase!=='undefined' && supabase.from) return supabase;
+  if(typeof sb!=='undefined' && sb.from) return sb;
+  if(typeof client!=='undefined' && client.from) return client;
+  if(typeof supabaseClient!=='undefined' && supabaseClient.from) return supabaseClient;
+  return null;
+}
+function openEditProfile(){
+  var f=document.getElementById('editForm');
+  f.style.display = f.style.display==='none' ? 'block' : 'none';
+}
+async function saveProfile(){
+  var db=getDb();
+  if(!db){ showToast('Erro: Supabase não encontrado'); return; }
+  var res=await db.auth.getUser();
+  var user=res.data.user;
+  if(!user){ showToast('Entra primeiro na conta'); return; }
+  var dados={
+    full_name:document.getElementById('editName').value,
+    profession:document.getElementById('editProfession').value,
+    education:document.getElementById('editEducation').value,
+    city:document.getElementById('editCity').value,
+    country:document.getElementById('editCountry').value,
+    bio:document.getElementById('editBio').value,
+    user_type:document.getElementById('editType').value
+  };
+  var up=await db.from('profiles').update(dados).eq('id',user.id);
+  if(up.error){ showToast('Erro: '+up.error.message); return; }
+  document.getElementById('profileName').textContent=dados.full_name;
+  document.getElementById('profileRole').textContent=dados.profession+' • '+dados.city;
+  document.getElementById('profileBio').textContent=dados.bio;
+  document.getElementById('editForm').style.display='none';
+  showToast('Perfil editado!');
+}
+</script>
 const SUPABASE_URL="https://ykpamkxxkpxhyqdnoctg.supabase.co";
 const SUPABASE_KEY="sb_publishable_hhxyW_6XbYTz-0jK6O7rBQ_mIzna6-K";
 const supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
