@@ -105,28 +105,7 @@ function openEditProfile(){
   var f=document.getElementById('editForm');
   f.style.display = f.style.display==='none' ? 'block' : 'none';
 }
-async function saveProfile(){
-  var db=getDb();
-  if(!db){ showToast('Erro: Supabase não encontrado'); return; }
-  var res=await db.auth.getUser();
-  var user=res.data.user;
-  if(!user){ showToast('Entra primeiro na conta'); return; }
-  var dados={
-    full_name:document.getElementById('editName').value,
-    profession:document.getElementById('editProfession').value,
-    education:document.getElementById('editEducation').value,
-    city:document.getElementById('editCity').value,
-    country:document.getElementById('editCountry').value,
-    bio:document.getElementById('editBio').value,
-    user_type:document.getElementById('editType').value
-  };
-  var up=await db.from('profiles').update(dados).eq('id',user.id);
-  if(up.error){ showToast('Erro: '+up.error.message); return; }
-  document.getElementById('profileName').textContent=dados.full_name;
-  document.getElementById('profileRole').textContent=dados.profession+' • '+dados.city;
-  document.getElementById('profileBio').textContent=dados.bio;
-  document.getElementById('editForm').style.display='none';
-  showToast('Perfil editado!');
+async function saveProfile(){ alert('A guardar...'); try{ var res=await supabaseClient.auth.getUser(); var user=res.data.user; if(!user){ alert('Entra primeiro na conta'); return; } var dados={ id:user.id, full_name:document.getElementById('editName').value, profession:document.getElementById('editProfession').value, education:document.getElementById('editEducation').value, city:document.getElementById('editCity').value, country:document.getElementById('editCountry').value, bio:document.getElementById('editBio').value, user_type:document.getElementById('editType').value }; var up=await supabaseClient.from('profiles').upsert(dados); if(up.error){ alert('Erro: '+up.error.message); return; } document.getElementById('profileName').textContent=dados.full_name; document.getElementById('profileRole').textContent=dados.profession+' • '+dados.city; document.getElementById('profileBio').textContent=dados.bio; document.getElementById('editForm').style.display='none'; alert('Perfil editado!'); }catch(e){ alert('Erro: '+e.message); } }
 }
 </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
