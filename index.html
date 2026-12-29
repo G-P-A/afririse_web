@@ -92,7 +92,7 @@ input,select{width:100%;padding:13px;margin:6px 0;border-radius:10px;border:1px 
 <h3 style="padding:12px">📸 Minhas Publicações</h3>
 <div id="myPosts"></div>
 </section>
-
+<nav><button class="active" onclick="showPage('inicio',this)"><span class="nav-icon">🏠</span>Início</button><button onclick="showPage('conexoes',this)"><span class="nav-icon">👥</span>Conexões</button><button onclick="showPage('oportunidades',this)"><span class="nav-icon">💼</span>Oportunidades</button><button onclick="showPage('mensagens',this)"><span class="nav-icon">✉️</span>Mensagens</button><button onclick="showPage('perfil',this)"><span class="nav-icon">👤</span>Perfil</button></nav>
 <script>
 function getDb(){
   if(typeof supabase!=='undefined' && supabase.from) return supabase;
