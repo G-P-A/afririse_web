@@ -65,6 +65,7 @@ input,select{width:100%;padding:13px;margin:6px 0;border-radius:10px;border:1px 
 const SUPABASE_URL="https://ykpamkxxkpxhyqdnoctg.supabase.co";
 const SUPABASE_KEY="sb_publishable_hhxyW_6XbYTz-0jK6O7rBQ_mIzna6-K";
 const supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  supabaseClient.auth.onAuthStateChange(async(event,session)=>{if(event==='PASSWORD_RECOVERY'){let np=prompt('Escreve a senha nova, 8 ou mais letras:');if(np&&np.length>=8){let r=await supabaseClient.auth.updateUser({password:np});alert(r.error?('ERRO SENHA: '+r.error.message):'Senha nova guardada! Agora entra com ela.');}else{alert('Senha curta! Pede outro email de reset.');}}});
 let lang='pt',role='Empreendedor',userName='Garicha',userEmail='',userPhone='',userDob='',userLoc='Tete, Moçambique',isLogin=false,selectedImageData=null,currentChat='';
 const T={pt:['Bem Vindo no AfriRise Connect','Conecte, Vende e Cresce'],en:['Welcome to AfriRise Connect','Connect, Sell and Grow'],sw:['Karibu AfriRise Connect','Unganisha, Uza na Kua'],fr:['Bienvenue sur AfriRise Connect','Connecte, Vends et Grandis'],zh:['Welcome AfriRise Connect','Connect, Sell, Grow'],hi:['AfriRise Connect me swagat','Jude, Beche, Badhe'],ar:['Marhaba AfriRise Connect','Tawasol, Be3, Enmo']};
 function togglePass(){let p=document.getElementById('fPass');let b=document.getElementById('eyeBtn');if(p.type==='password'){p.type='text';b.innerText='🙈';}else{p.type='password';b.innerText='👁️';}}
