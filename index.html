@@ -89,7 +89,7 @@ if(isLogin){
 if(!e.includes('@')) return showToast('Escreve o email!');
 if(p.length<8) return showToast('Senha tem que ter 8!');
 showToast('A entrar...');
-try{let res=await supabaseClient.auth.signInWithPassword({email:e,password:p});if(res.error){let saved=localStorage.getItem('afririse_user');if(saved){let u=JSON.parse(saved);if(u.email===e){userName=u.name;userEmail=e;userPhone=u.phone;role=u.role;saveUser();enterApp();return;}} return showToast('Email ou senha errada!');}userName=n||e.split('@')[0];userEmail=e;userPhone=code+' '+ph;userDob=dob;userLoc=loc||'Tete, Moçambique';saveUser();enterApp();return;}catch(err){return showToast('Erro ao entrar!')}
+try{let res=await supabaseClient.auth.signInWithPassword({email:e,password:p});if(res.error){alert('ERRO LOGIN: '+res.error.message);let saved=localStorage.getItem('afririse_user');if(saved){let u=JSON.parse(saved);if(u.email===e){userName=u.name;userEmail=e;userPhone=u.phone;role=u.role;saveUser();enterApp();return;}} return showToast('Email ou senha errada!');}userName=n||e.split('@')[0];userEmail=e;userPhone=code+' '+ph;userDob=dob;userLoc=loc||'Tete, Moçambique';saveUser();enterApp();return;}catch(err){return showToast('Erro ao entrar!')} }
 }
 if(n.length<3) return showToast('Escreve o nome completo!');
 if(!e.includes('@')) return showToast('E-mail invalido!');
